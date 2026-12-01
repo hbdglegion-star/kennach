@@ -1081,6 +1081,8 @@ html body.sa .stat b.late{color:var(--late)!important}
 html body.sa .stat span{display:block;font:400 12px/16px var(--f-ui);letter-spacing:0;text-transform:none;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:820px){html body.sa .stats{grid-template-columns:1fr 1fr}html body.sa .stats .stat:nth-child(3){border-left:0}html body.sa .stats .stat:nth-child(n+3){border-top:1px solid var(--border)}}
 html body.sa .widg{gap:12px}
+/* [B313] dans la colonne de droite d'Aujourd'hui (PC), les widgets s'empilent au lieu de 3 colonnes de 100 px */
+html body.sa .k27c2 .widg{grid-template-columns:1fr}
 html body.sa .wg{padding:16px 18px;min-height:0;display:flex;flex-direction:column}
 html body.sa .wl .ic2,html body.sa .wl svg{color:var(--text-3)}
 html body.sa .wi{font-size:14px;color:var(--text)}
@@ -3532,7 +3534,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="29";
+const KVER="30";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -3709,7 +3711,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.c
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-act=writetask]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();openComposer({task:true,space:U.view==="space"?U.space:null})},true);
 {const _vtk=V.tasks;V.tasks=()=>_vtk().replace(/(<div class="hdr"><div><h1>[^<]*<\/h1><div class="sub">)[^<]*(<\/div><\/div>)(<div class="act">)?/,(m0,a,b,c)=>a+"Ce qui est à faire, par projet."+b+(c||'<div class="act">')+`<button class="btn pri" data-act="writetask">${ICN.edit} Nouvelle tâche</button>`+(c?"":"</div>"))}
 /* --- Aujourd'hui : widget fiches seulement si les fiches sont branchées, Boîte seulement si non vide --- */
-{const _vt15=V.today;V.today=()=>{let h=_vt15();if(!accounts().some(a=>a.roles&&a.roles.fiches))h=h.replace(/<div class="wg"><div class="wl">[^<]*<svg[\s\S]*?Dernière fiche[\s\S]*?<\/div><\/div>(?=<\/div>)/,"");if(!counts().inbox)h=h.replace(/<button class="qk" data-nav="inbox">[\s\S]*?<\/button>/,"");return h}}
+{const _vt15=V.today;V.today=()=>{let h=_vt15();if(!accounts().some(a=>a.roles&&a.roles.fiches))h=h.replace(/<div class="wg"><div class="wl">(?:(?!<div class="wg">)[\s\S])*?Dernière fiche[\s\S]*?<\/div><\/div>(?=<\/div>)/,""); /* [B315] ne retire que « Dernière fiche » (avant : les 3 widgets) */if(!counts().inbox)h=h.replace(/<button class="qk" data-nav="inbox">[\s\S]*?<\/button>/,"");return h}}
 /* --- Brief : ne pas reprocher l'absence de tâche à un projet de notes --- */
 {const _vt16=V.today;V.today=()=>_vt16().replace(/ Projet sans prochaine action : <b>([^<]*)<\/b>\./,(m0,list)=>{const keep=list.split(", ").filter(n=>{const s=spaces().find(x=>esc(x.name)===n);return s&&items().some(i=>i.space===s.id&&i.type==="task")});return keep.length?` Projet sans prochaine action : <b>${keep.join(", ")}</b>.`:""})}
 /* --- Corbeille : vider en un clic --- */
@@ -4435,7 +4437,7 @@ function k27Empty(text,btn){return `<div class="empty"><b>${text}</b>${btn||""}<
 function k27Empties(){const v=$("#view");if(!v)return;v.querySelectorAll(".empty:not(.cd)").forEach(e=>{if(e.dataset.k27)return;e.dataset.k27="1";
  const b=e.querySelector("b");let main=(b?b.textContent:e.textContent)||"";main=main.replace(/[🎉✨📥🗑️]/gu,"").trim().split(/(?<=[.!?])\s+/)[0].replace(/[.!]+\s*$/,"").trim();if(!main||/^Rien$/i.test(main))main="Rien pour l'instant";
  const own=e.querySelector("button,.btn,a");const near=(e.parentElement&&e.parentElement!==v&&e.parentElement.querySelector(":scope>button,:scope>.btn"))||v.querySelector(".k27back")||U.view==="person"||U.view==="space";
- e.innerHTML=`<b>${esc(main)}</b>`;if(own&&!near)e.appendChild(own);else if(!own&&!near){const a=K27_EMPTY[U.view]===undefined?["Retour à Aujourd'hui","today"]:K27_EMPTY[U.view];if(a)e.insertAdjacentHTML("beforeend",`<button class="btn" data-nav="${a[1]}">${a[0]}</button>`)}})}
+ e.innerHTML=`<b>${esc(main)}</b>`;if(own&&!near)e.appendChild(own);else if(!own&&!near){const a=K27_EMPTY[U.view]===undefined?["Retour à Aujourd'hui","today"]:K27_EMPTY[U.view];if(a&&a[1]!==U.view) /* [B314] pas de « Retour à » la page où l'on est déjà */e.insertAdjacentHTML("beforeend",`<button class="btn" data-nav="${a[1]}">${a[0]}</button>`)}})}
 /* [B229] une info dite une seule fois : la pastille ne répète pas le groupe, plus de pastille « Note » */
 function k27Dedupe(){const v=$("#view");if(!v)return;
  v.querySelectorAll(".kk-note").forEach(x=>x.remove());
@@ -4837,7 +4839,9 @@ window.addEventListener("pagehide",()=>k28Flush());
 document.addEventListener("visibilitychange",()=>{if(document.hidden)k28Flush()});
 
 /* [B294] carte de note : la barre de progression est cachée, il restait « à l'instant1/2 » collé → séparateur « · » */
-function k28CardMeta(){const v=$("#view");if(!v)return;v.querySelectorAll(".ncard-m .ncard-p").forEach(s=>s.replaceWith(" · "))}
+function k28CardMeta(){const v=$("#view");if(!v)return;v.querySelectorAll(".ncard-m .ncard-p").forEach(s=>s.replaceWith(" · "));
+ /* [B316] agenda pas branché : le widget « Prochaine réunion » le propose déjà, la 2e invitation part */
+ if(U.view==="today"&&v.querySelector('.widg [data-act="calon"]'))v.querySelectorAll(".calcta").forEach(x=>x.remove())}
 {const _r28=render;render=function(){const r=_r28.apply(this,arguments);try{k28CardMeta()}catch(e){}return r}}
 
 /* [B295/B310] « note ouverte » posé en classe sur body (plutôt qu'un :has, qui fait tout recalculer à chaque frappe) */
