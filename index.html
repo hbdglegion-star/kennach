@@ -862,7 +862,7 @@ html body.sa[data-view=search] #mtop [data-nav="search"]{display:none!important}
  html body.sa .wrap{padding:8px 20px calc(60px + 24px + var(--lift,0px) + env(safe-area-inset-bottom,0px))}
  html body.sa .toast{bottom:calc(var(--toastb,76px) + var(--lift,0px) + env(safe-area-inset-bottom,0px))!important}
  /* [B295] note ouverte : la bulle passe au-dessus de la barre d'outils de la note */
- html body.sa:has(#drawer.on.compose){--toastb:104px}
+ html body.sa.k28cmp{--toastb:104px}
  html body.sa #koff{top:auto!important;bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}}
 
 /* ---------- 4. composants ---------- */
@@ -969,7 +969,7 @@ html body.sa .pal input{font:400 18px/24px var(--f-ui)!important;font-style:norm
 html body.sa .toast,html body.sa .toast.on{background:var(--text)!important;color:var(--bg)!important;border:0!important;border-radius:12px;padding:12px 16px;box-shadow:var(--float);font:500 14px/20px var(--f-ui);white-space:nowrap;max-width:calc(100% - 32px);pointer-events:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body.sa .toast span{overflow:hidden;text-overflow:ellipsis}
 /* [B295] PC, note ouverte : la bulle remonte au-dessus de la barre d'outils */
-@media (min-width:821px){html body.sa:has(#drawer.on.compose) .toast{bottom:108px}}
+@media (min-width:821px){html body.sa.k28cmp .toast{bottom:108px}}
 html body.sa .toast span::before{content:none!important}
 html body.sa .toast #tu,html body.sa .toast button{pointer-events:auto!important;color:var(--bg)!important;opacity:.85;text-transform:none!important;letter-spacing:0!important;font:600 14px/20px var(--f-ui)!important}
 #koff{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:95;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:10px;background:var(--text,#1B2436);color:var(--bg,#F7F6F2);border:0;font:500 13px/18px "Instrument Sans",system-ui,sans-serif;box-shadow:0 12px 32px rgba(13,17,26,.2)}#koff .koff-d{width:7px;height:7px;border-radius:50%;background:#E3B15C}
@@ -3532,7 +3532,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="28";
+const KVER="29";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -4658,10 +4658,21 @@ U.k27tick=0;
 /* [B287] écrire long : cmpGrow remettait la hauteur à « auto » → le panneau remontait d'un coup ;
    on garde la position, puis on ramène la ligne du curseur au-dessus de la barre d'outils (et du clavier) */
 function k28Scroller(el){let s=el&&el.parentElement;while(s&&s!==document.body){const o=getComputedStyle(s).overflowY;if((o==="auto"||o==="scroll")&&s.scrollHeight>s.clientHeight+4)return s;s=s.parentElement}return document.scrollingElement}
-function k28CaretY(t){const cs=getComputedStyle(t);const m=document.createElement("div");
+/* [B310] mesure de la ligne du curseur : la hauteur du texte AVANT la ligne courante est gardée en mémoire ;
+   en tapant, on ne mesure plus que la ligne courante (et rien du tout quand le curseur est au bout) */
+/* la mesure se fait dans une boîte isolée (contain) : elle ne force pas le recalcul de toute la page */
+function k28Host(){let h=document.getElementById("k28mh");if(!h){h=document.createElement("div");h.id="k28mh";h.setAttribute("aria-hidden","true");h.style.cssText="position:fixed;left:-10000px;top:0;width:2000px;height:10px;overflow:hidden;visibility:hidden;contain:strict;pointer-events:none";document.body.appendChild(h)}return h}
+function k28Mirror(t,text,noTop){const cs=getComputedStyle(t);const m=document.createElement("div");
  ["fontFamily","fontSize","fontWeight","fontStyle","lineHeight","letterSpacing","wordSpacing","paddingTop","paddingRight","paddingBottom","paddingLeft","borderTopWidth","borderRightWidth","borderBottomWidth","borderLeftWidth","boxSizing","tabSize","textIndent","textTransform"].forEach(p=>{m.style[p]=cs[p]});
- m.style.position="absolute";m.style.visibility="hidden";m.style.top="0";m.style.left="-9999px";m.style.whiteSpace="pre-wrap";m.style.overflowWrap="break-word";m.style.width=t.getBoundingClientRect().width+"px";
- m.textContent=t._k26?k26Raw(t).slice(0,K26E.get.call(t)):t.value.slice(0,t.selectionEnd);const s=document.createElement("span");s.textContent="​";m.appendChild(s);document.body.appendChild(m);const y={top:s.offsetTop,bottom:s.offsetTop+s.offsetHeight};m.remove();return y}
+ if(noTop){m.style.paddingTop="0";m.style.borderTopWidth="0"}
+ m.style.position="absolute";m.style.top="0";m.style.left="0";m.style.whiteSpace="pre-wrap";m.style.overflowWrap="break-word";m.style.width=t.getBoundingClientRect().width+"px";
+ m.textContent=text;const s=document.createElement("span");s.textContent="​";m.appendChild(s);k28Host().appendChild(m);const y={top:s.offsetTop,bottom:s.offsetTop+s.offsetHeight};m.remove();return y}
+let K28_PRE=null;
+function k28CaretY(t){const raw=t._k26?k26Raw(t):K26V.get.call(t),pos=t._k26?K26E.get.call(t):t.selectionEnd;
+ if(pos>=raw.length){const cs=getComputedStyle(t),lh=parseFloat(cs.lineHeight)||24,pb=(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderBottomWidth)||0);const h=t.getBoundingClientRect().height;return {top:h-pb-lh,bottom:h-pb}}
+ const ls=raw.lastIndexOf("\n",pos-1)+1,pre=raw.slice(0,ls),w=t.getBoundingClientRect().width;
+ if(!K28_PRE||K28_PRE.w!==w||K28_PRE.pre!==pre)K28_PRE={w,pre,top:k28Mirror(t,pre,false).top};
+ const l=k28Mirror(t,raw.slice(ls,pos),true);return {top:K28_PRE.top+l.top,bottom:K28_PRE.top+l.bottom}}
 function k28Reveal(t){if(!t||document.activeElement!==t)return;const sc=k28Scroller(t);if(!sc)return;const r=t.getBoundingClientRect(),y=k28CaretY(t);const top=r.top+y.top,bot=r.top+y.bottom;
  const bar=t.closest("#drawer")&&t.closest("#drawer").querySelector(".cmp-tools");const vv=window.visualViewport;let lim=vv?vv.offsetTop+vv.height:innerHeight;
  if(bar){const br=bar.getBoundingClientRect();if(br.height&&br.top<lim)lim=br.top}
@@ -4677,6 +4688,9 @@ function k28LineTask(){const c=U.cmp,b=$("#cmpb");if(!c||!b)return null;k26Hook(
  const ls=v.lastIndexOf("\n",s-1)+1;let le=v.indexOf("\n",Math.max(s,e));if(le<0)le=v.length;
  const raw=e>s?v.slice(s,e).split("\n")[0]:v.slice(ls,le).split("\n")[0];const text=raw.replace(K28_LINE,"").trim();
  if(!text){toast("Écris d'abord la tâche sur la ligne, puis « À faire »");return null}
+ /* [B306] une ligne déjà liée, ou identique à une ligne liée : pas de 2e tâche */
+ {const whole=v.slice(ls,le).split("\n")[0].replace(K28_LINE,"").trim();const n0=c.id&&ST.items.get(c.id);const L=Object.values((n0&&n0.lineTasks)||{});
+  if(L.includes(whole)){toast(/^[ \t]*[-*] \[[ xX]\] /.test(v.slice(ls,le))?"Cette ligne est déjà une tâche":"Une ligne identique est déjà une tâche dans cette note");return null}}
  cmpSave(false);const nid=c.id;const t=newItem({type:"task",status:"todo",title:text.slice(0,200),space:c.space||null,src:"note",fromNote:nid});putItem(t);
  /* la ligne entière (pas seulement la sélection) devient une case liée */
  const m=v.slice(ls,le).match(K28_LINE),ind=m?m[1]:"";const line=v.slice(ls,le).split("\n")[0];const nl=ind+"- [ ] "+line.replace(K28_LINE,"").trim();
@@ -4703,22 +4717,37 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.match
 /* ===== [v28 §1] un sujet au même endroit : la page projet liste les mentions, partout dans les notes ===== */
 function k28Norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 /* termes d'un projet : son nom (3 lettres et plus) + ses alias (« Aussi appelé », séparés par des virgules) */
-function k28Terms(s){const T=[];const n=k28Norm(s.name).trim();if(n.replace(/[^a-z0-9]/g,"").length>=3)T.push(n);String(s.alias||"").split(",").map(x=>k28Norm(x).trim()).filter(Boolean).forEach(x=>T.push(x));return [...new Set(T)]}
+/* [B308] alias de 3 lettres et plus : comme le nom ; alias de 2 lettres (« RH », « IT ») : en majuscules seulement ; 1 lettre : ignoré */
+const K28_AL=a=>a.replace(/[^\p{L}\p{N}]/gu,"").length;
+function k28Terms(s){const T=[];const n=k28Norm(s.name).trim();if(n.replace(/[^a-z0-9]/g,"").length>=3)T.push(n);String(s.alias||"").split(",").map(x=>x.trim()).filter(x=>K28_AL(x)>=3).map(k28Norm).forEach(x=>T.push(x));return [...new Set(T)]}
+function k28Short(s){const S=String(s.alias||"").split(",").map(x=>x.trim().toUpperCase()).filter(x=>K28_AL(x)===2).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));return S.length?new RegExp("(^|[^\\p{L}\\p{N}])("+[...new Set(S)].join("|")+")(?![\\p{L}\\p{N}])","gu"):null}
+function k28Hit(re,sh,t){if(re){re.lastIndex=0;if(re.test(k28Norm(t)))return true}if(sh){sh.lastIndex=0;if(sh.test(t))return true}return false}
 function k28Re(terms){if(!terms.length)return null;const alt=terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/[\s\-_]+/g,"[\\s\\-_]+")).join("|");return new RegExp("(^|[^a-z0-9])("+alt+")(?![a-z0-9])","g")}
-/* une mention = un paragraphe (bloc séparé par une ligne vide) ; on garde la 1re ligne qui contient le mot (pour ouvrir dessus) */
-function k28Mentions(spaceId){const s=sp(spaceId);if(!s)return [];const re=k28Re(k28Terms(s));if(!re)return [];const out=[];
- items().forEach(it=>{if(it.space===spaceId||(it.noLink||[]).includes(spaceId))return;const body=String(it.body||"");const lines=body.split("\n");let start=0;
-  const paras=[];lines.forEach((l,i)=>{if(!l.trim()){start=i+1;return}if(!paras.length||paras[paras.length-1].s!==start)paras.push({s:start,ls:[]});paras[paras.length-1].ls.push([i,l])});
-  /* [B296] à l'écran : ☐ ☑ • comme dans la note, jamais la syntaxe « - [ ] » */
-  let found=false;paras.forEach(P=>{const txt=P.ls.map(x=>k26Disp(x[1]).trim()).join(" ");re.lastIndex=0;if(!re.test(k28Norm(txt)))return;const hit=P.ls.find(x=>{re.lastIndex=0;return re.test(k28Norm(x[1]))});found=true;
-   out.push({id:it.id,title:it.title||"Sans titre",para:txt,line:hit?hit[0]:P.s,at:k28LineDate(it,hit?hit[1]:"")})});
-  re.lastIndex=0;if(!found&&re.test(k28Norm(it.title)))out.push({id:it.id,title:it.title,para:(lines.find(l=>l.trim())||""),line:0,at:it.updatedAt||it.createdAt})});
+/* une mention = un paragraphe (bloc séparé par une ligne vide) ; on garde la 1re ligne qui contient le mot (pour ouvrir dessus)
+   [B310] les paragraphes déjà découpés et normalisés sont gardés en mémoire tant que la note ne change pas */
+const K28_PC=new Map();
+function k28Paras(it){const body=String(it.body||""),k=it.updatedAt+"|"+body.length+"|"+(it.title||"");const c=K28_PC.get(it.id);if(c&&c.k===k)return c;
+ const lines=body.split("\n");let start=0;const paras=[];lines.forEach((l,i)=>{if(!l.trim()){start=i+1;return}if(!paras.length||paras[paras.length-1].s!==start)paras.push({s:start,ls:[]});paras[paras.length-1].ls.push([i,l,k28Norm(l)])});
+ /* [B296] à l'écran : ☐ ☑ • comme dans la note, jamais la syntaxe « - [ ] » */
+ paras.forEach(P=>{P.txt=P.ls.map(x=>k26Disp(x[1]).trim()).join(" ");P.n=k28Norm(P.txt)});const r={k,lines,paras,nt:k28Norm(it.title||"")};K28_PC.set(it.id,r);return r}
+function k28Mentions(spaceId){const s=sp(spaceId);if(!s)return [];const re=k28Re(k28Terms(s)),sh=k28Short(s);if(!re&&!sh)return [];const out=[];
+ const T=(n,raw)=>{if(re){re.lastIndex=0;if(re.test(n))return true}if(sh){sh.lastIndex=0;if(sh.test(raw))return true}return false};
+ items().forEach(it=>{if(it.space===spaceId||(it.noLink||[]).includes(spaceId))return;const C=k28Paras(it),lines=C.lines;
+  let found=false;C.paras.forEach(P=>{if(!T(P.n,P.txt))return;const hit=P.ls.find(x=>T(x[2],x[1]));found=true;
+   out.push({id:it.id,title:it.title||"Sans titre",para:P.txt,line:hit?hit[0]:P.s,at:k28LineDate(it,hit?hit[1]:"")})});
+  if(!found&&T(C.nt,it.title||""))out.push({id:it.id,title:it.title,para:(lines.find(l=>l.trim())||""),line:0,at:it.updatedAt||it.createdAt})});
  return out.sort((a,b)=>new Date(b.at)-new Date(a.at))}
 /* date d'une ligne : §2 (lineAt) si connue, sinon la note */
 function k28LineDate(it,line){const k=typeof k28LineKey==="function"&&line?k28LineKey(line):null;return (k&&it.lineAt&&it.lineAt[k])||it.updatedAt||it.createdAt}
 /* surligne le mot dans l'extrait (≤ 200 caractères autour du mot) */
-function k28Snip(txt,s){const re=k28Re(k28Terms(s));const N=k28Norm(txt);re.lastIndex=0;const m=re.exec(N);let a=0;if(m&&m.index>90)a=m.index-60;const cut=txt.slice(a,a+200);const nc=N.slice(a,a+200);
- let h="",last=0;re.lastIndex=0;let x;while((x=re.exec(nc))){const st=x.index+x[1].length,en=st+x[2].length;h+=esc(cut.slice(last,st))+"<mark>"+esc(cut.slice(st,en))+"</mark>";last=en}h+=esc(cut.slice(last));return (a?"… ":"")+h+(a+200<txt.length?" …":"")}
+/* [B309] la recherche se fait sur le texte normalisé ; une table renvoie chaque position au texte d'origine (accents décomposés, coréen…) */
+function k28Snip(txt,s){const re=k28Re(k28Terms(s)),sh=k28Short(s);let N="";const map=[];
+ for(let i=0;i<txt.length;){const ch=String.fromCodePoint(txt.codePointAt(i));const n=k28Norm(ch);for(let j=0;j<n.length;j++)map.push(i);N+=n;i+=ch.length}map.push(txt.length);
+ const R=[];const add=(st,en)=>{let e=en;while(e<txt.length&&k28Norm(txt[e])==="")e++;R.push([st,e])};let x;
+ if(re){re.lastIndex=0;while((x=re.exec(N))){const a=x.index+x[1].length,b=a+x[2].length;add(map[a],map[b]);if(!x[0].length)re.lastIndex++}}
+ if(sh){sh.lastIndex=0;while((x=sh.exec(txt))){const a=x.index+x[1].length;add(a,a+x[2].length);if(!x[0].length)sh.lastIndex++}}
+ R.sort((p,q)=>p[0]-q[0]);const first=R.length?R[0][0]:0;const a=first>90?first-60:0,z=Math.min(txt.length,a+200);
+ let h="",last=a;R.forEach(([st,en])=>{if(st<last||en>z)return;h+=esc(txt.slice(last,st))+"<mark>"+esc(txt.slice(st,en))+"</mark>";last=en});h+=esc(txt.slice(last,z));return (a?"… ":"")+h+(z<txt.length?" …":"")}
 function k28When(at){if(!at)return "";const d=new Date(at),t=new Date();const a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(t.getFullYear(),t.getMonth(),t.getDate());const n=Math.round((b-a)/864e5);
  return n<=0?"aujourd'hui":n===1?"hier":n<7?"il y a "+n+" j":d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}
 function k28MenHTML(spaceId){const s=sp(spaceId),L=k28Mentions(spaceId);if(!L.length)return "";
@@ -4761,9 +4790,13 @@ function k28DayLines(n){const d=day(n),e=day(n+1);const inR=x=>x&&new Date(x)>=d
 
 /* ===== [v28 §3 + B292] onglets : plusieurs notes ouvertes ; ouvrir une autre note enregistre d abord la courante ===== */
 U.tabs=[];const K28_MAXT=5;
-function k28Cur(){const d=$("#drawer");if(!d||!d.classList.contains("on"))return null;if(U.cmp&&d.classList.contains("compose"))return U.cmp.id;return U.sel||null}
-/* enregistre tout de suite ce qui est en cours (note ou fiche) */
-function k28Flush(){try{if(U.cmp){clearTimeout(U.cmp.t);cmpSave(false)}if(U.flush)U.flush()}catch(e){}}
+function k28Cur(){const d=$("#drawer");if(!d||!d.classList.contains("on"))return null;if(U.cmp&&d.classList.contains("compose"))return U.cmp.id;if(U.ach&&d.classList.contains("achd"))return U.ach.id;return U.sel||null}
+/* enregistre tout de suite ce qui est en cours (note, fiche ou [B304-305] dossier d'achat) */
+function k28Flush(){try{if(U.cmp){clearTimeout(U.cmp.t);cmpSave(false)}if(U.flush)U.flush();if(U.ach&&$("#acht")){clearTimeout(U.achT);achSave()}}catch(e){}}
+/* [B311] quitter (par un onglet) une note qu'on a vidée : elle va à la corbeille au lieu de rester avec son ancien contenu */
+function k28Leave(){const c=U.cmp,d=$("#drawer");if(!c||!c.id||!d.classList.contains("compose"))return false;const t=(($("#cmpt")||{}).value||"").trim(),b=(($("#cmpb")||{}).value||"").trim();if(t||b)return false;
+ const it=ST.items.get(c.id);if(!it)return false;clearTimeout(c.t);putItem({...it,deletedAt:nowIso()});U.tabs=U.tabs.filter(x=>x!==c.id);const id=c.id;c.id=null;
+ toast("Note vide mise à la corbeille",()=>putItem({...ST.items.get(id),deletedAt:null}),"",5000);return true}
 function k28TabsSave(){try{localStorage.setItem("k_tabs",JSON.stringify({t:U.tabs,a:k28Cur()}))}catch(e){}}
 function k28TabAdd(id){if(!id||!ST.items.get(id))return;if(!U.tabs.includes(id))U.tabs.push(id);
  while(U.tabs.length>K28_MAXT){const cur=k28Cur();const i=U.tabs.findIndex(x=>x!==cur&&x!==id);U.tabs.splice(i<0?0:i,1)}k28TabsSave()}
@@ -4777,15 +4810,19 @@ function k28TabsPaint(){const d=$("#drawer");if(!d)return;U.tabs=U.tabs.filter(x
  const h=innerWidth<=820?`<details class="k28tabm"><summary><span>${U.tabs.length} notes ouvertes</span>${k27Icon("down")}</summary><div class="k28tabm-l">${U.tabs.map(btn).join("")}</div></details>`:`<div class="k28tabs" role="tablist">${U.tabs.map(btn).join("")}</div>`;
  d.insertAdjacentHTML("afterbegin",h)}
 /* ouvrir = d'abord enregistrer la note en cours, puis l'ajouter aux onglets */
-{const _oc28t=openComposer;openComposer=function(o){const prev=k28Cur();k28Flush();if(prev&&!U.k28closing)k28TabAdd(prev) /* [B298] l'onglet qu'on ferme ne revient pas */;const r=_oc28t.apply(this,arguments);if(U.cmp&&U.cmp.id)k28TabAdd(U.cmp.id);k28TabsPaint();return r}}
-{const _oi28t=openItem;openItem=function(id){const prev=k28Cur();k28Flush();if(prev&&!U.k28closing)k28TabAdd(prev) /* [B298] l'onglet qu'on ferme ne revient pas */;if(U.cmp){U.cmp=null;$("#drawer").classList.remove("compose")}const r=_oi28t.apply(this,arguments);if(U.sel===id)k28TabAdd(id);k28TabsPaint();return r}}
+function k28Before(){const prev=k28Cur();const gone=k28Leave();k28Flush();if(prev&&!gone&&!U.k28closing)k28TabAdd(prev) /* [B298] l'onglet qu'on ferme ne revient pas */}
+{const _oc28t=openComposer;openComposer=function(o){k28Before();if(U.ach){U.ach=null;$("#drawer").classList.remove("achd")}const r=_oc28t.apply(this,arguments);if(U.cmp&&U.cmp.id)k28TabAdd(U.cmp.id);k28TabsPaint();return r}}
+{const _oi28t=openItem;openItem=function(id){k28Before();if(U.cmp){U.cmp=null;$("#drawer").classList.remove("compose")}const r=_oi28t.apply(this,arguments);if(U.sel===id||(U.ach&&U.ach.id===id))k28TabAdd(id);k28TabsPaint();return r}}
+{const _ao28=achOpen;achOpen=function(id){k28Before();const r=_ao28.apply(this,arguments);if(U.ach&&U.ach.id)k28TabAdd(U.ach.id);k28TabsPaint();return r}}
 /* nouvelle note : l'onglet apparaît au premier enregistrement */
 {const _cs28=cmpSave;cmpSave=function(){const r=_cs28.apply(this,arguments);if(!U.k28closing&&U.cmp&&U.cmp.id&&!U.tabs.includes(U.cmp.id)&&U.tabs.length){k28TabAdd(U.cmp.id);k28TabsPaint()}return r}}
 /* fermer le panneau (×, Terminé, Échap, à côté) ferme tous les onglets */
 {const _cd28=closeDrawer;closeDrawer=function(){const r=_cd28.apply(this,arguments);U.tabs=[];k28TabsSave();return r}}
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-k28tabx]");if(x){e.preventDefault();e.stopPropagation();k28TabClose(x.dataset.k28tabx);return}
  const t=e.target.closest&&e.target.closest("[data-k28tab]");if(t){e.preventDefault();e.stopPropagation();const m=t.closest("details");if(m)m.open=false;k28TabOpen(t.dataset.k28tab)}},true);
-document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.key==="Tab"&&U.tabs.length>1&&k28Cur()){e.preventDefault();const i=U.tabs.indexOf(k28Cur());k28TabOpen(U.tabs[(i+(e.shiftKey?-1:1)+U.tabs.length)%U.tabs.length])}},true);
+/* [B307] Chrome garde Ctrl+Tab pour ses propres onglets : Alt+Maj+→ / ← marche partout (Ctrl+Tab reste pour l'appli installée) */
+document.addEventListener("keydown",e=>{const ct=e.ctrlKey&&e.key==="Tab",am=e.altKey&&e.shiftKey&&(e.key==="ArrowRight"||e.key==="ArrowLeft");if(!(ct||am)||U.tabs.length<2||!k28Cur())return;e.preventDefault();
+ const back=ct?e.shiftKey:e.key==="ArrowLeft";const i=U.tabs.indexOf(k28Cur());k28TabOpen(U.tabs[(i+(back?-1:1)+U.tabs.length)%U.tabs.length])},true);
 /* le contenu du panneau est parfois repeint (fiche, menus) : la rangée d'onglets revient */
 try{new MutationObserver(()=>{const d=$("#drawer");if(d&&U.tabs.length>1&&k28Cur()&&!d.querySelector(":scope>.k28tabs,:scope>.k28tabm"))k28TabsPaint()}).observe($("#drawer"),{childList:true})}catch(e){}
 /* rechargement : les onglets reviennent dès que les notes sont là */
@@ -4802,6 +4839,9 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)k28Flush()}
 /* [B294] carte de note : la barre de progression est cachée, il restait « à l'instant1/2 » collé → séparateur « · » */
 function k28CardMeta(){const v=$("#view");if(!v)return;v.querySelectorAll(".ncard-m .ncard-p").forEach(s=>s.replaceWith(" · "))}
 {const _r28=render;render=function(){const r=_r28.apply(this,arguments);try{k28CardMeta()}catch(e){}return r}}
+
+/* [B295/B310] « note ouverte » posé en classe sur body (plutôt qu'un :has, qui fait tout recalculer à chaque frappe) */
+try{new MutationObserver(()=>{const d=$("#drawer");document.body.classList.toggle("k28cmp",!!d&&d.classList.contains("on")&&d.classList.contains("compose"))}).observe($("#drawer"),{attributes:true,attributeFilter:["class"]})}catch(e){}
 
 document.body.classList.add("sa");
 boot();
