@@ -1330,6 +1330,14 @@ html body.sa .k27back svg{width:18px;height:18px}
 html body.sa .k27back::after{content:"";position:absolute;inset:-4px 0}
 html body.sa .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
 /* [v31] Tâches : une ligne pour ajouter, ⋯ pour le reste, faites repliées */
+/* [v33] « Autres options » repliées (menu ⋯ d'une note, feuille Plus) */
+html body.sa .k33aut>summary{list-style:none;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;justify-content:flex-start;cursor:pointer;color:var(--text-2);border-color:transparent;background:transparent}
+html body.sa .k33aut>summary::-webkit-details-marker{display:none}
+html body.sa .k33aut>summary svg{width:16px;height:16px;transform:rotate(-90deg);transition:transform .2s var(--ease-out)}
+html body.sa .k33aut[open]>summary svg{transform:none}
+html body.sa .k33aut-l{display:flex;flex-direction:column;gap:4px;padding-left:8px}
+html body.sa .k33plus,html body.sa .k33plus-l{display:flex;flex-direction:column;gap:8px}
+html body.sa .k33plus .k33aut{margin:4px 0}
 /* [v32] Mettre de l'ordre : un bloc par sujet, un seul bouton Ranger ; une carte discrète sur Aujourd'hui */
 html body.sa .k32s{margin:0 0 20px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
 html body.sa .k32s-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
@@ -3576,7 +3584,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="32";
+const KVER="33";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -4811,7 +4819,11 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 function k28Word(){const b=$("#cmpb");if(!b)return "";const v=b.value,s=b.selectionStart,e=b.selectionEnd;if(e>s)return v.slice(s,e).trim().slice(0,40);
  const L=v.slice(0,s).match(/[\p{L}\p{N}_-]*$/u)[0],R=v.slice(s).match(/^[\p{L}\p{N}_-]*/u)[0];return (L+R).trim()}
 function k28MenuProj(){const m=document.querySelector("#drawer .cmp-menu");if(!m)return;const w=k28Word();let x=m.querySelector("[data-k28proj]");
- if(!w||w.replace(/[^\p{L}\p{N}]/gu,"").length<3||spaces().some(s=>k28Norm(s.name)===k28Norm(w))){x&&x.remove();return}
+ /* [B325] seulement sur une sélection ou un mot qui commence par une majuscule (un nom), pas sur n'importe quel mot */
+ const bb=$("#cmpb"),sel=!!bb&&bb.selectionEnd>bb.selectionStart;
+ /* un mot en début de ligne ou de phrase a une majuscule de grammaire : ce n'est pas un nom */
+ let starts=false;if(bb&&!sel){const v=bb.value,s=bb.selectionStart;const L=v.slice(0,s).match(/[\p{L}\p{N}_-]*$/u)[0];const before=v.slice(0,s-L.length);starts=!before.trim()||/(^|\n)\s*$/.test(before)||/[.!?:]\s*$/.test(before)}
+ if(!w||(!sel&&(!/^\p{Lu}/u.test(w)||starts))||w.replace(/[^\p{L}\p{N}]/gu,"").length<3||spaces().some(s=>k28Norm(s.name)===k28Norm(w))){x&&x.remove();return}
  const g=m.querySelector(".k21-g:not(.k21-del)");if(!g)return;if(!x){g.insertAdjacentHTML("beforeend",`<button class="tool" data-k28proj="1">${k27Icon("projects")}<span></span></button>`);x=m.querySelector("[data-k28proj]")}
  x.dataset.w=w;x.querySelector("span").textContent="Faire un projet de « "+w+" »"}
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.cmp-more")&&d.open)try{k28MenuProj()}catch(x){}},true);
@@ -5013,6 +5025,40 @@ function k32Card(){if(U.view!=="today")return;const v=$("#view");if(!v||v.queryS
  h.insertAdjacentHTML("afterend",html)}
 function k32CarnetBtn(){if(U.view!=="carnet")return;const v=$("#view");if(!v||v.querySelector('[data-nav="ordre"]'))return;if(!k32Subjects().length)return;const a=v.querySelector(".hdr .act")||v.querySelector(".hdr");if(a)a.insertAdjacentHTML("afterbegin",`<button class="tool" data-nav="ordre">Mettre de l'ordre</button>`)}
 {const _r32=render;render=function(){const r=_r32.apply(this,arguments);try{k32Card();k32CarnetBtn()}catch(e){}return r}}
+
+/* ===== v33 : options allégées — menu ⋯ d'une note (6 au plus), feuille Plus du téléphone (7 au plus) ===== */
+
+/* [B324] menu ⋯ d'Écrire : l'essentiel d'abord, le reste sous « Autres options », Supprimer à part, plus de titres en double */
+function k33Menu(){const m=document.querySelector("#drawer .cmp-menu");if(!m)return;const q=s=>m.querySelector(s);
+ const main=[q('[data-cmp="pin"]'),q('[data-cmp="share"]'),q('[data-cmp="print"]'),q('[data-cmp2="dup"]'),q("[data-k28all]"),q("[data-k28proj]")].filter(Boolean);
+ const other=[q('[data-cmp2="arch"]'),q('[data-cmp="mic"]'),q('[data-cmp="more"]')].filter(Boolean);const del=q('[data-cmp="del"]');
+ let g=m.querySelector(".k33main");if(!g){g=document.createElement("div");g.className="k21-g k33main";m.prepend(g)}main.forEach(b=>{if(b.parentElement!==g)g.appendChild(b)});
+ if(other.length){let a=m.querySelector(".k33aut");if(!a){a=document.createElement("details");a.className="k33aut";a.innerHTML=`<summary class="tool">${k27Icon("down")}<span>Autres options</span></summary><div class="k33aut-l"></div>`;g.after(a)}
+  const l=a.querySelector(".k33aut-l");other.forEach(b=>{if(b.parentElement!==l)l.appendChild(b)})}
+ if(del){let dg=m.querySelector(".k33del");if(!dg){dg=document.createElement("div");dg.className="k21-g k21-del k33del";m.appendChild(dg)}if(del.parentElement!==dg)dg.appendChild(del);m.appendChild(dg)}
+ m.querySelectorAll(".k21-t").forEach(t=>t.remove());m.querySelectorAll(".k21-g").forEach(x=>{if(x!==g&&!x.classList.contains("k33del")&&!x.querySelector("button,label,a"))x.remove()})}
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.cmp-more")&&d.open)try{k33Menu()}catch(x){}},true);
+{const _oc33=openComposer;openComposer=function(){const r=_oc33.apply(this,arguments);try{k33Menu()}catch(e){}return r}}
+
+/* [B326] feuille « Plus » (téléphone) : 7 entrées utiles, le reste sous « Autres » */
+const K33_MAIN=["carnet","achats","meeting","cal","waiting","fiches"],K33_AUT=["upcoming","journal","decisions","review","inbox","mails"];
+function k33Plus(){const D=$("#drawer");if(!D||D.querySelector(".k33plus"))return;const navs=[...D.querySelectorAll("[data-nav]")];if(!navs.some(n=>n.dataset.nav==="settings"))return;
+ const host=(navs[0].closest(".db"))||D;const box=document.createElement("div");box.className="k33plus";const list=document.createElement("div");list.className="k33plus-l";box.appendChild(list);
+ const by=v=>navs.find(n=>n.dataset.nav===v);K33_MAIN.forEach(v=>{const n=by(v);if(n)list.appendChild(n)});
+ const rest=navs.filter(n=>n.dataset.nav!=="settings"&&!K33_MAIN.includes(n.dataset.nav)&&n.isConnected&&!list.contains(n));
+ const dl=[...D.querySelectorAll("button,a")].find(x=>/Télécharger/.test(x.textContent)&&!x.dataset.nav);
+ if(rest.length||dl){const a=document.createElement("details");a.className="k33aut";a.innerHTML=`<summary class="tool">${k27Icon("down")}<span>Autres</span></summary><div class="k33aut-l"></div>`;const l=a.querySelector(".k33aut-l");
+  [...K33_AUT.map(by).filter(Boolean),...rest.filter(n=>!K33_AUT.includes(n.dataset.nav))].forEach(n=>l.appendChild(n));if(dl)l.appendChild(dl);box.appendChild(a)}
+ const st=by("settings");if(st)box.appendChild(st);
+ /* les anciens titres de section (Suivre, Écrire, Ranger) et cartes vidées partent ; rien d'autre */
+ [...host.children].forEach(c=>{if(!c.matches(".dh")&&!c.matches("button,a,input,select,textarea")&&!c.querySelector("button,a,input,select,textarea,[data-nav],[data-act]"))c.remove()});
+ host.appendChild(box)}
+{const _ms33=moreSheet;moreSheet=function(){const r=_ms33.apply(this,arguments);try{k33Plus()}catch(e){}return r}}
+/* « Télécharger toutes mes notes » est ajouté 80 ms après l'ouverture (v16) : on le range sous « Autres », sans le titre « Sauvegarde » */
+function k33PlusLate(){const D=$("#drawer");const box=D&&D.querySelector(".k33plus");const dl=D&&D.querySelector('[data-act="dljson2"]');if(!box||!dl||dl.closest(".k33aut"))return;
+ let a=box.querySelector(".k33aut");if(!a){a=document.createElement("details");a.className="k33aut";a.innerHTML=`<summary class="tool">${k27Icon("down")}<span>Autres</span></summary><div class="k33aut-l"></div>`;box.appendChild(a)}
+ const p=dl.previousElementSibling;if(p&&p.classList.contains("lbl2")&&/Sauvegarde/.test(p.textContent))p.remove();a.querySelector(".k33aut-l").appendChild(dl)}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('.bnav [data-act="more"]'))[120,300].forEach(t=>setTimeout(()=>{try{k33PlusLate()}catch(x){}},t))});
 
 document.body.classList.add("sa");
 boot();
