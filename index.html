@@ -1152,6 +1152,8 @@ html body.sa .cmp-sp{display:flex;flex-wrap:wrap!important;gap:8px;overflow:visi
 html body.sa .cmp-sp .cmp-other{position:relative;cursor:pointer}
 html body.sa .cmp-sp .cmp-other select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 html body.sa .cmp-tools{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+/* [v31] éditeur d'une tâche : Case, Date, Rappel, Fait, Plus (« Liste » et « À faire » sortent ; « Ce n'est plus une tâche » est dans ⋯) */
+html body.sa #drawer.compose.k31task .cmp-tools>.tool[data-cmp="list"],html body.sa #drawer.compose.k31task .cmp-tools>.tool[data-cmp="task"]{display:none}
 html body.sa #drawer.compose .cmp-tools{position:sticky;bottom:0;z-index:2;background:var(--surface)!important;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));border:0!important;border-top:1px solid var(--border)!important;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html body.sa .cmp-date{position:relative;cursor:pointer}html body.sa .cmp-date input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 html body.sa .cmp-more{position:relative;display:inline-block}
@@ -1327,6 +1329,46 @@ html body.sa .k27back{display:inline-flex;align-items:center;gap:4px;margin:0 0 
 html body.sa .k27back svg{width:18px;height:18px}
 html body.sa .k27back::after{content:"";position:absolute;inset:-4px 0}
 html body.sa .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+/* [v31] Tâches : une ligne pour ajouter, ⋯ pour le reste, faites repliées */
+/* [v32] Mettre de l'ordre : un bloc par sujet, un seul bouton Ranger ; une carte discrète sur Aujourd'hui */
+html body.sa .k32s{margin:0 0 20px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+html body.sa .k32s-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
+html body.sa .k32s-h [data-k32name]{box-sizing:border-box;flex:1 1 220px;min-width:0;height:44px;font:600 17px/24px var(--f-ui)}
+html body.sa .k32s-n{color:var(--text-3);font:400 13px/18px var(--f-ui);font-variant-numeric:tabular-nums}
+html body.sa .k32s-l{list-style:none;margin:0;padding:0}
+html body.sa .k32s-l label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--border);cursor:pointer;min-height:44px;box-sizing:border-box}
+html body.sa .k32s-l input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
+html body.sa .k32s-l label>span{display:grid;gap:2px;min-width:0}
+html body.sa .k32s-l b{font:600 15px/20px var(--f-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.sa .k32s-l label>span>span{color:var(--text-2);font:400 14px/20px var(--f-ui);overflow-wrap:anywhere}
+html body.sa .k32s-l mark{background:var(--accent-soft);color:var(--text);border-radius:3px;padding:0 2px}
+html body.sa .k32go{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;margin-top:8px}
+html body.sa .k32card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+html body.sa .k32card>div:first-child{display:grid;gap:2px;min-width:0}
+html body.sa .k32card b{font:600 15px/20px var(--f-ui)}
+html body.sa .k32card span{color:var(--text-2);font:400 14px/20px var(--f-ui)}
+html body.sa .k32card-a{display:flex;gap:8px;flex-wrap:wrap}
+html body.sa .k31addw{margin:0 0 24px}
+html body.sa .hdr.k31h{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}
+html body.sa .hdr.k31h>.act{margin:0;flex:none;width:auto}
+html body.sa .hdr.k31h>div:first-child{flex:1;min-width:0}
+html body.sa #k31add{box-sizing:border-box;width:100%;height:48px;padding:0 16px;border:1px solid var(--border-2);border-radius:12px;background:var(--surface);color:var(--text);font:400 16px/24px var(--f-ui)}
+html body.sa #k31add::placeholder{color:var(--text-3)}
+html body.sa #k31add:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+html body.sa .k31more{position:relative}
+html body.sa .k31more>summary{list-style:none;width:44px;height:44px;padding:0;justify-content:center;cursor:pointer}
+html body.sa .k31more>summary::-webkit-details-marker{display:none}
+html body.sa .k31menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:220px;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--float)}
+html body.sa .k31menu .tool{justify-content:flex-start;height:40px;border-color:transparent;background:transparent}
+html body.sa .k31menu .tool.on{background:var(--surface-2);font-weight:600}
+html body.sa .k31mt{padding:6px 8px 2px;color:var(--text-3);font:500 12px/16px var(--f-ui)}
+html body.sa .k31done{margin-top:24px}
+html body.sa .k31done>summary{cursor:pointer;color:var(--text-2);font:500 14px/20px var(--f-ui);padding:8px 2px;list-style:none;display:flex;align-items:center;gap:6px;min-height:44px}
+html body.sa .k31done>summary svg{width:16px;height:16px;transform:rotate(-90deg);transition:transform .2s var(--ease-out)}
+html body.sa .k31done[open]>summary svg{transform:none}
+html body.sa .k31done>summary::-webkit-details-marker{display:none}
+html body.sa .k31done>summary .n{margin-left:6px;color:var(--text-3)}
+html body.sa .k31done[open]>summary{margin-bottom:8px}
 html body.sa .tbar>.tool{border-radius:999px}
 html body.sa .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;align-items:start}
 html body.sa .sp h4{font:600 15px/20px var(--f-ui);color:var(--text);display:flex;align-items:center;gap:8px;margin:0}
@@ -3534,7 +3576,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="30";
+const KVER="32";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -4846,6 +4888,131 @@ function k28CardMeta(){const v=$("#view");if(!v)return;v.querySelectorAll(".ncar
 
 /* [B295/B310] « note ouverte » posé en classe sur body (plutôt qu'un :has, qui fait tout recalculer à chaque frappe) */
 try{new MutationObserver(()=>{const d=$("#drawer");document.body.classList.toggle("k28cmp",!!d&&d.classList.contains("on")&&d.classList.contains("compose"))}).observe($("#drawer"),{attributes:true,attributeFilter:["class"]})}catch(e){}
+
+/* ===== v31 : simple — Tâches comme une liste, menu court (spec 2026-12-02-v31-simple-design.md) ===== */
+
+/* §1 menu latéral : Aujourd'hui, Notes, Tâches, Projets ; Achats, Réunion, Fiches passent en tête de « Plus » (rien n'est supprimé) */
+function k31Side(){const S=$("#side");if(!S)return;const more=S.querySelector(".sidemore");if(!more)return;
+ ["fiches","meeting","achats"].forEach(v=>{const n=[...S.querySelectorAll(`.nav[data-nav="${v}"]`)].find(x=>!x.closest(".sidemore"));if(n)more.prepend(n)});
+ /* [B320] Plus fermé : le nombre de dossiers d'achat à signer reste visible, sur « Plus » */
+ const a=more.querySelector('[data-nav="achats"] .ct'),mt=S.querySelector('[data-act="sidemore"]');const n=a&&a.textContent.trim();
+ if(mt&&!more.classList.contains("on")&&n){let c=mt.querySelector(".ct");if(!c){c=document.createElement("span");c.className="ct";mt.appendChild(c)}c.textContent=n;c.title=a.title||"Dossiers d'achat à signer"}}
+{const _rs31=renderSide;renderSide=function(){const r=_rs31.apply(this,arguments);try{k31Side()}catch(e){}return r}}
+
+/* §2-§4 page Tâches : titre + ⋯ (tri, urgentes, choisir) ; une ligne pour ajouter ; 3 groupes ; faites aujourd'hui repliées */
+function k31Menu(){const S=[["due","Échéance"],["prio","Priorité"],["recent","Récent"]];
+ return `<details class="k31more"><summary class="tool" aria-label="Options des tâches" title="Trier, filtrer">${k27Icon("dots")}</summary><div class="k31menu"><div class="k31mt">Trier par</div>${S.map(([k,l])=>`<button class="tool ${U.tSort===k?"on":""}" data-tsort="${k}">${l}</button>`).join("")}<div class="k31mt">Afficher</div><button class="tool ${U.tUrg?"on":""}" data-act="turg">Urgentes seulement</button>${typeof selBtn==="function"?selBtn():""}</div></details>`}
+V.tasks=()=>{const a=items().filter(i=>i.type==="task"&&open_(i)&&i.status!=="inbox"&&(!U.tUrg||i.prio)).sort(tSortFn());
+ const done=items().filter(i=>i.type==="task"&&i.status==="done"&&i.doneAt&&diffD(i.doneAt)===0);
+ const head=`<div class="hdr k31h"><div><h1>Tâches</h1></div><div class="act">${k31Menu()}</div></div><div class="k31addw"><input id="k31add" class="fld" placeholder="Ajouter une tâche…" autocomplete="off" enterkeyhint="done" aria-label="Ajouter une tâche" value="${esc(U.k31v||"")}"></div>`;
+ let body;if(U.tSort==="due"){const G=[["Aujourd'hui",i=>i.due&&diffD(i.due)<=0],["À venir",i=>i.due&&diffD(i.due)>0],["Sans date",i=>!i.due]];
+  body=G.map(([l,f])=>{const v=a.filter(f);return v.length?`<div class="grp">${l} <span class="n">${v.length}</span></div>${listHTML(v)}`:""}).join("")}
+ else body=a.length?listHTML(a):"";
+ if(!a.length)body=`<div class="empty"><b>${U.tUrg?"Aucune tâche urgente.":"Rien à faire. Écris une tâche au-dessus."}</b></div>`;
+ const fin=done.length?`<details class="k31done"><summary>${k27Icon("down")}Faites aujourd'hui <span class="n">${done.length}</span></summary>${listHTML(done)}</details>`:"";
+ return head+body+fin};
+/* ajout : Entrée = la tâche est créée, le champ reste prêt pour la suivante */
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="k31add")U.k31v=e.target.value},true);
+document.addEventListener("keydown",e=>{const t=e.target;if(!t||t.id!=="k31add"||e.key!=="Enter"||e.isComposing)return;e.preventDefault();const title=t.value.trim();if(!title)return;
+ putItem(newItem({type:"task",status:"todo",title:title.slice(0,200),src:"k31"}));U.k31v="";t.value="";U.k31focus=true;render();const f=$("#k31add");if(f){f.value="";f.focus()}toast("Tâche ajoutée")},true);
+document.addEventListener("focusin",e=>{if(e.target&&e.target.id==="k31add")U.k31focus=true},true);
+document.addEventListener("focusout",e=>{if(e.target&&e.target.id==="k31add")setTimeout(()=>{if(document.activeElement&&document.activeElement.id!=="k31add")U.k31focus=false},0)},true);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".k31menu [data-tsort],.k31menu [data-act]");if(t){const d=t.closest("details");setTimeout(()=>{if(d)d.open=false},0)}});
+
+/* §5 lignes : sans 09:00 par défaut, sans pastilles (la case rouge dit la priorité), « Mail à traiter » gardé */
+function k31Rows(){const v=$("#view");if(!v||!["tasks","today","upcoming","space","waiting"].includes(U.view))return;
+ v.querySelectorAll(".m").forEach(m=>{[...m.childNodes].forEach(c=>{if(c.nodeType!==3)return;let s=c.nodeValue;s=s.replace(/\s*·\s*09:00(?=\s*(·|$))/g,"").replace(/^\s*09:00\s*(·\s*)?/,"");if(s!==c.nodeValue)c.nodeValue=s});if(!m.textContent.trim()&&!m.querySelector("svg,img"))m.remove()});
+ if(U.view==="tasks")v.querySelectorAll(".kw").forEach(x=>x.remove());v.querySelectorAll(".kkind").forEach(k=>{if(!k.children.length)k.remove()});
+ const f=document.getElementById("k31add");if(f&&U.k31focus&&document.activeElement!==f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(x){}}}
+{const _r31=render;render=function(){const r=_r31.apply(this,arguments);try{k31Rows()}catch(e){}return r}}
+/* [B317] tâche en attente d'une personne inconnue (supprimée ou jamais créée) : « en attente » au lieu de « ? » */
+function k31Wait(){const v=$("#view");if(!v)return;v.querySelectorAll(".m.waitc").forEach(m=>[...m.childNodes].forEach(c=>{if(c.nodeType===3&&/(^|\s)\?(\s|·|$)/.test(c.nodeValue))c.nodeValue=c.nodeValue.replace(/(^|\s)\?(?=\s|·|$)/,"$1en attente")}))}
+{const _r31w=render;render=function(){const r=_r31w.apply(this,arguments);try{k31Wait()}catch(e){}return r}}
+
+/* §6 éditeur d'une tâche : Case, Date, Rappel, Fait, Plus ; « Ce n'est plus une tâche » dans ⋯ */
+function k31TaskBar(){const d=$("#drawer");if(d)d.classList.toggle("k31task",!!(U.cmp&&U.cmp.task&&d.classList.contains("compose")))}
+function k31MenuLabel(){const x=document.querySelector("#drawer [data-k28all]");if(!x||!U.cmp)return;const l=U.cmp.task?"Ce n'est plus une tâche":"Toute la note devient une tâche";if(x.dataset.k31l!==l){x.innerHTML=k27Icon("todo")+l;x.dataset.k31l=l}}
+{const _oc31=openComposer;openComposer=function(){const r=_oc31.apply(this,arguments);try{k31TaskBar();k31MenuLabel()}catch(e){}return r}}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#drawer"))setTimeout(()=>{try{k31TaskBar();k31MenuLabel()}catch(x){}},0)});
+document.addEventListener("change",e=>{if(e.target&&e.target.closest&&e.target.closest("#drawer"))setTimeout(()=>{try{k31TaskBar();k31MenuLabel()}catch(x){}},0)});
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("details.cmp-more")&&d.open)try{k31MenuLabel()}catch(x){}},true);
+{const _cd31=closeDrawer;closeDrawer=function(){const r=_cd31.apply(this,arguments);const d=$("#drawer");if(d)d.classList.remove("k31task");return r}}
+
+/* ===== v32 : Mettre de l'ordre — les sujets qui reviennent, trouvés tout seuls (spec 2026-12-02-v32-ordre-design.md) ===== */
+
+/* §1 détection : noms propres (majuscule hors début de phrase, ou sigle de 3+ lettres) présents dans au moins 2 notes */
+const K32_STOP=new Set(("lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre "+
+ "bonjour bonsoir merci salut cordialement bien le la les un une des de du et ou pour avec sur dans ce cet cette ces il elle ils elles je tu nous vous on mon ma mes ton ta tes son sa ses "+
+ "tache taches note notes reunion reunions re tr fwd fw ok oui non voir point demain aujourd'hui hier semaine mois annee projet projets todo fait faire urgent important info infos "+
+ "objet suite total prix date heure matin soir midi apres avant encore aussi rien tout tous toute toutes cc cci").split(" "));
+const K32_TOK=/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
+let K32_MEMO=null;
+function k32Sig(){let n=0,u="";ST.items.forEach(i=>{n++;if(i.updatedAt>u)u=i.updatedAt});return n+"|"+u+"|"+spaces().length+"|"+spaces().map(s=>s.name+(s.alias||"")).join(",").length+"|"+((ST.settings.k32ign||[]).length)}
+function k32IsCap(w){return /^\p{Lu}/u.test(w)}
+function k32IsSigle(w){return w.length>=3&&/^[\p{Lu}\p{N}]+$/u.test(w)&&/\p{Lu}/u.test(w)}
+function k32Subjects(){const sig=k32Sig();if(K32_MEMO&&K32_MEMO.sig===sig)return K32_MEMO.r;
+ const taken=new Set();spaces().forEach(s=>{if(s.deletedAt)return;taken.add(k28Norm(s.name).trim());String(s.alias||"").split(",").forEach(a=>{const k=k28Norm(a).trim();if(k)taken.add(k)})});
+ const ign=new Set(ST.settings.k32ign||[]);
+ const C=new Map(); /* clé → {forms:Map(forme→n), mid:bool, notes:Set} (notes où la forme avec majuscule apparaît) */
+ const NT=new Map(); /* id → {tok:Set(mots normalisés), n:texte normalisé, lines:[...] } */
+ items().forEach(it=>{if(it.type==="achat")return;const lines=[(it.title||"")].concat(String(it.body||"").split("\n"));const tok=new Set();
+  lines.forEach(raw=>{const l=k26Disp(raw).replace(/^[\s☐☑•\-*#>]+/,"");const W=[...l.matchAll(K32_TOK)];let run=[];
+   const flush=()=>{for(let a=0;a<run.length;a++)for(let b=a;b<Math.min(run.length,a+3);b++){const ws=run.slice(a,b+1);const form=ws.map(x=>x.w).join(" ");const key=k28Norm(form);
+     const start=ws[0].start;if(ws.some(x=>K32_STOP.has(k28Norm(x.w))&&!k32IsSigle(x.w)))continue;let c=C.get(key);if(!c){c={forms:new Map(),mid:false,notes:new Set()};C.set(key,c)}
+     c.forms.set(form,(c.forms.get(form)||0)+1);c.notes.add(it.id);if(!start||k32IsSigle(ws[0].w))c.mid=true}run=[]};
+   W.forEach((m,i)=>{const w=m[0];tok.add(k28Norm(w));const prev=l.slice(0,m.index);const start=!prev.trim()||/[.!?:;]\s*$/.test(prev);
+    if(k32IsCap(w)){const gap=run.length?l.slice(run[run.length-1].end,m.index):"";if(run.length&&!/^ +$/.test(gap))flush();run.push({w,start:start&&!run.length,end:m.index+w.length})}else flush()});flush()});
+  NT.set(it.id,{tok,n:null,lines,title:it.title||"Sans titre"})});
+ const ntext=id=>{const x=NT.get(id);if(x.n==null)x.n=" "+x.lines.map(k28Norm).join(" \n ")+" ";return x.n};
+ const out=[];
+ C.forEach((c,key)=>{if(!c.mid||taken.has(key)||ign.has(key))return;const words=key.split(" ");if(words.join("").replace(/[^a-z0-9]/g,"").length<3)return;if(words.length===1&&K32_STOP.has(key))return;
+  /* toutes les notes qui contiennent le sujet en mot entier, même en minuscules */
+  const notes=[];const re=new RegExp("(^|[^\\p{L}\\p{N}])"+key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+")+"(?![\\p{L}\\p{N}])","u");
+  NT.forEach((x,id)=>{if(!words.every(w=>x.tok.has(w)))return;if(words.length>1&&!re.test(ntext(id)))return;let li=x.lines.findIndex((l,i)=>i>0&&re.test(k28Norm(l)));if(li<0)li=0; /* la phrase du texte d'abord, le titre seulement s'il n'y a rien d'autre */notes.push({id,title:x.title,line:li<=0?0:li-1,para:k26Disp(x.lines[Math.max(li,0)]||"").trim().slice(0,200)})});
+  if(notes.length<2)return;
+  /* un morceau d'un projet existant (« Radisson » de « Sage Radisson ») qui n'apparaît qu'avec lui n'est pas un nouveau sujet */
+  if([...taken].some(T=>T.includes(" ")&&(" "+T+" ").includes(" "+key+" ")&&notes.every(n=>ntext(n.id).includes(T))))return;
+  const forms=[...c.forms.entries()].sort((a,b)=>(/^[\p{Lu}\p{N}\s'’-]+$/u.test(a[0])?1:0)-(/^[\p{Lu}\p{N}\s'’-]+$/u.test(b[0])?1:0)||b[1]-a[1]||(b[0].normalize("NFD").length-b[0].length)-(a[0].normalize("NFD").length-a[0].length));
+  out.push({key,name:forms[0][0],variants:[...c.forms.keys()],notes})});
+ /* un sujet toujours inclus dans un plus long (mêmes notes) disparaît : « Sage » ⊂ « Sage Radisson » */
+ const r=out.filter(a=>!out.some(b=>b!==a&&b.key.length>a.key.length&&(" "+b.key+" ").includes(" "+a.key+" ")&&a.notes.every(n=>b.notes.some(m=>m.id===n.id))))
+  .sort((a,b)=>b.notes.length-a.notes.length||a.name.localeCompare(b.name,"fr"));
+ K32_MEMO={sig,r};return r}
+
+/* §2 page « Mettre de l'ordre » */
+VIEWS.push("ordre");U.k32ed=U.k32ed||{};
+function k32Snip(t,key){const N=k28Norm(t),i=N.indexOf(key);if(i<0)return esc(t);return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+key.length))+"</mark>"+esc(t.slice(i+key.length))}
+V.ordre=()=>{const L=k32Subjects();const head=`<div class="hdr"><div><h1>Mettre de l'ordre</h1><div class="sub">${L.length?(L.length===1?"1 sujet revient":L.length+" sujets reviennent")+" dans tes notes. Renomme si besoin, décoche ce qui n'a rien à voir, puis « Ranger ». Tes notes ne bougent pas.":""}</div></div></div>`;
+ if(!L.length)return head+`<div class="empty"><b>Tout est rangé.</b><button class="btn" data-nav="carnet">Voir mes projets</button></div>`;
+ return head+L.map(s=>{const e=U.k32ed[s.key]||{};const off=new Set(e.off||[]);return `<section class="k32s" data-k32key="${esc(s.key)}"><div class="k32s-h"><input class="fld" data-k32name value="${esc(e.name!=null?e.name:s.name)}" aria-label="Nom du sujet"><span class="k32s-n">${s.notes.length} notes</span><button class="tool" data-k32ign>Ce n'est pas un sujet</button></div>
+  <ul class="k32s-l">${s.notes.map(n=>`<li><label><input type="checkbox" data-k32note="${n.id}" ${off.has(n.id)?"":"checked"}><span><b>${esc(n.title)}</b><span>${k32Snip(n.para,s.key)}</span></span></label></li>`).join("")}</ul></section>`}).join("")+`<div class="k32go"><button class="btn pri" data-k32go>Ranger</button></div>`};
+document.addEventListener("input",e=>{const t=e.target;if(!t||!t.matches||!t.matches("[data-k32name]"))return;const k=t.closest(".k32s").dataset.k32key;(U.k32ed[k]=U.k32ed[k]||{}).name=t.value},true);
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.matches||!t.matches("[data-k32note]"))return;const k=t.closest(".k32s").dataset.k32key;const o=new Set((U.k32ed[k]=U.k32ed[k]||{}).off||[]);t.checked?o.delete(t.dataset.k32note):o.add(t.dataset.k32note);U.k32ed[k].off=[...o]},true);
+/* Ranger : crée (ou réutilise) les projets, ajoute les variantes en alias ; ne touche à aucun texte */
+function k32Apply(sel){const made=[];(sel||[]).forEach(x=>{const name=String(x.name||"").trim();if(!name)return;const nk=k28Norm(name).trim();
+  let s=spaces().find(p=>!p.deletedAt&&(k28Norm(p.name).trim()===nk||String(p.alias||"").split(",").some(a=>k28Norm(a).trim()===nk)));
+  const det=(K32_MEMO&&K32_MEMO.r||[]).find(d=>d.key===x.key);const vars=[...new Set([...(det?det.variants:[]),...(k28Norm(name).trim()!==x.key&&det?[det.name]:[])])];
+  if(!s){s={id:nid("s"),name,kind:"project",color:COLORS[spaces().length%COLORS.length],goal:"",createdAt:nowIso()};made.push(s.id)}
+  const al=new Set(String(s.alias||"").split(",").map(a=>a.trim()).filter(Boolean));vars.forEach(v=>{if(k28Norm(v).trim()!==k28Norm(s.name).trim())al.add(v)});
+  putSpace({...s,alias:[...al].join(", ")});
+  (x.drop||[]).forEach(id=>{const it=ST.items.get(id);if(it)putItem({...it,noLink:[...new Set([...(it.noLink||[]),s.id])]})});
+  (x.keep||[]).forEach(id=>{const it=ST.items.get(id);if(it&&!it.space&&[x.key,nk].includes(k28Norm(it.title||"").trim()))putItem({...it,space:s.id})})});
+ putSettings({k32done:nowIso()});K32_MEMO=null;U.k32ed={};return made}
+document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-k32go]");if(g){e.preventDefault();
+  const sel=[...document.querySelectorAll("#view .k32s")].map(c=>{const ids=[...c.querySelectorAll("[data-k32note]")];return {key:c.dataset.k32key,name:c.querySelector("[data-k32name]").value,keep:ids.filter(i=>i.checked).map(i=>i.dataset.k32note),drop:ids.filter(i=>!i.checked).map(i=>i.dataset.k32note)}});
+  k32Apply(sel);toast(sel.length===1?"1 sujet rangé dans Projets":sel.length+" sujets rangés dans Projets");nav("carnet");return}
+ const i=e.target.closest&&e.target.closest("[data-k32ign]");if(i){e.preventDefault();const key=i.dataset.k32ign||(i.closest(".k32s")||{}).dataset&&i.closest(".k32s").dataset.k32key;if(!key)return;
+  putSettings({k32ign:[...new Set([...(ST.settings.k32ign||[]),key])]});K32_MEMO=null;render();return}
+ const l=e.target.closest&&e.target.closest("[data-k32later]");if(l){e.preventDefault();putSettings({k32later:ymd(new Date())});render()}},true);
+
+/* §3 automatique : une carte sur Aujourd'hui, un bouton dans Projets */
+function k32Card(){if(U.view!=="today")return;const v=$("#view");if(!v||v.querySelector(".k32card"))return;if(ST.settings.k32later===ymd(new Date()))return;
+ const L=k32Subjects();if(!L.length)return;const h=v.querySelector(".hdr");if(!h)return;let html;
+ if(!ST.settings.k32done)html=`<div class="k32card"><div><b>J'ai trouvé ${L.length===1?"1 sujet":L.length+" sujets"} dans tes notes</b><span>${esc(L.slice(0,3).map(s=>s.name).join(", "))}${L.length>3?"…":""}</span></div><div class="k32card-a"><button class="btn pri" data-nav="ordre">Mettre de l'ordre</button><button class="tool" data-k32later>Plus tard</button></div></div>`;
+ else{const s=L[0];html=`<div class="k32card"><div><b>Nouveau sujet : ${esc(s.name)}</b><span>${s.notes.length} notes en parlent</span></div><div class="k32card-a"><button class="btn pri" data-nav="ordre">Voir</button><button class="tool" data-k32ign="${esc(s.key)}">Ignorer</button></div></div>`}
+ h.insertAdjacentHTML("afterend",html)}
+function k32CarnetBtn(){if(U.view!=="carnet")return;const v=$("#view");if(!v||v.querySelector('[data-nav="ordre"]'))return;if(!k32Subjects().length)return;const a=v.querySelector(".hdr .act")||v.querySelector(".hdr");if(a)a.insertAdjacentHTML("afterbegin",`<button class="tool" data-nav="ordre">Mettre de l'ordre</button>`)}
+{const _r32=render;render=function(){const r=_r32.apply(this,arguments);try{k32Card();k32CarnetBtn()}catch(e){}return r}}
 
 document.body.classList.add("sa");
 boot();
