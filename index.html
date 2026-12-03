@@ -1510,6 +1510,39 @@ html body.sa .date-big{text-wrap:balance}
  html body.sa .toc a:hover{color:var(--text)!important}
  html body.sa .ncard-sp:hover{color:var(--text)}
  html body.sa .mdv a:hover{text-decoration-thickness:2px}}
+
+/* ===== v34 « clair » ===== */
+/* page Projet : où j'en suis */
+html body.sa .k34dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 10px 0 0;vertical-align:middle;position:relative;top:-3px}
+html body.sa .k34where{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 20px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+html body.sa .k34where-t{font:400 15px/22px var(--f-ui);color:var(--text-2)}
+html body.sa .k34where-t b{color:var(--text);font-weight:600}
+html body.sa .k34late{color:var(--late)}
+html body.sa .k34where .k34next{flex:1 1 220px;min-width:0;box-sizing:border-box}
+html body.sa details.k34done>summary{list-style:none;cursor:pointer}
+html body.sa details.k34done>summary::-webkit-details-marker{display:none}
+html body.sa details.k34done>summary::after{content:" ›";color:var(--text-3)}
+html body.sa details.k34done[open]>summary::after{content:" ⌄"}
+/* note ouverte : parle aussi de */
+html body.sa .k34also{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 0;font:400 13px/18px var(--f-ui);color:var(--text-3)}
+html body.sa .k34al-c{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;background:var(--surface);max-width:100%}
+html body.sa .k34al-c .tool{border:0;background:transparent;min-height:32px;padding:0 4px 0 10px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.sa .k34al-x{border:0;background:transparent;color:var(--text-3);min-width:32px;min-height:32px;font:400 16px/1 var(--f-ui);cursor:pointer;border-radius:999px}
+html body.sa .k34al-add{min-height:32px;color:var(--text-2)}
+html body.sa .k34pick{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:4px}
+/* recherche : tout sur un nom */
+html body.sa .k34who{display:grid;gap:4px;margin:0 0 16px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+html body.sa .k34who-h{display:flex;align-items:center;gap:8px;font:600 17px/24px var(--f-ui);color:var(--text)}
+html body.sa .k34who-s,html body.sa .k34who-n{font:400 14px/20px var(--f-ui);color:var(--text-2)}
+html body.sa .k34who .btn{justify-self:start;margin-top:8px}
+/* Projets, Notes : où on en est */
+html body.sa .k34st{display:block;margin:2px 0 6px;font:400 13px/18px var(--f-ui);color:var(--text-2)}
+html body.sa .k34fin{display:inline-block;margin-top:8px;padding:2px 8px;border:1px solid var(--border);border-radius:999px;font:500 12px/16px var(--f-ui);color:var(--text-2)}
+html body.sa .k34fin.ok{color:var(--ok);border-color:currentColor}
+/* Tâches : date en un geste */
+html body.sa .k34dd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+html body.sa .k34dd .tool{min-height:36px}
+html body.sa .k34dd .tool.on{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
 </style>
 </head>
 <body>
@@ -3584,7 +3617,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="33";
+const KVER="34";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -5059,6 +5092,127 @@ function k33PlusLate(){const D=$("#drawer");const box=D&&D.querySelector(".k33pl
  let a=box.querySelector(".k33aut");if(!a){a=document.createElement("details");a.className="k33aut";a.innerHTML=`<summary class="tool">${k27Icon("down")}<span>Autres</span></summary><div class="k33aut-l"></div>`;box.appendChild(a)}
  const p=dl.previousElementSibling;if(p&&p.classList.contains("lbl2")&&/Sauvegarde/.test(p.textContent))p.remove();a.querySelector(".k33aut-l").appendChild(dl)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('.bnav [data-act="more"]'))[120,300].forEach(t=>setTimeout(()=>{try{k33PlusLate()}catch(x){}},t))});
+
+/* ===== v34 « clair » : rangement juste, deux sens, page Projet simple, tout sur un nom, lot de 10 (spec 2026-12-02-v34-clair-design.md) ===== */
+
+const k34Live=s=>s&&!s.deletedAt&&s.kind!=="archive";
+const k34Late=i=>!!i.due&&diffD(i.due)<0;
+function k34Esc(t){return String(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+
+/* ---------- T1 [B327] rangement juste : moins de sujets, mais les bons ---------- */
+const K34_STOP=new Set("journal liste listes rappel rappels idee idees mail mails message messages appel appels compte rendu cr ordre recap resume".split(" "));
+let K34_MEMO=null;
+{const _ks34=k32Subjects;k32Subjects=function(){const sig=k32Sig();if(K34_MEMO&&K34_MEMO.sig===sig)return K34_MEMO.r;const raw=_ks34.apply(this,arguments);
+ const notes=items().filter(i=>i.type!=="achat");const N=notes.length;
+ const taken=[];spaces().forEach(s=>{if(s.deletedAt)return;[s.name,...String(s.alias||"").split(",")].forEach(a=>{const k=k28Norm(a||"").trim();if(k)taken.push(" "+k.replace(/[^a-z0-9]+/g," ").trim()+" ")})});
+ const r=raw.filter(s=>{const key=s.key,words=key.split(" ");
+  if(words.some(w=>K34_STOP.has(w)))return false;
+  const kk=" "+key.replace(/[^a-z0-9]+/g," ").trim()+" ";if(taken.some(T=>T.includes(kk)))return false; /* « Sage » de « VM-Sage » : déjà un projet */
+  const sig=/^[\p{Lu}\p{N}]{3,}$/u.test(s.name);
+  const re=new RegExp("(^|[^\\p{L}\\p{N}])"+k34Esc(key).replace(/ /g,"\\s+")+"(?![\\p{L}\\p{N}])","u");
+  let body=0,mid=0;s.notes.forEach(n=>{const it=ST.items.get(n.id);if(!it)return;const B=String(it.body||"");if(re.test(k28Norm(B)))body++;
+   if(sig)return;const nm=s.variants.map(v=>k34Esc(v)).join("|");const R=new RegExp("(^|[^\\p{L}\\p{N}])("+nm+")(?![\\p{L}\\p{N}])","gu");
+   let ok=false;B.split("\n").forEach(l=>{if(ok)return;const L=k26Disp(l).replace(/^[\s☐☑•\-*#>]+/,"");let m;R.lastIndex=0;while((m=R.exec(L))){const pre=L.slice(0,m.index+m[1].length);if(pre.trim()&&!/[.!?:;]\s*$/.test(pre)){ok=true;break}}});if(ok)mid++});
+  if(body<2)return false;                                                        /* « Journal du jour » seulement en titre : non */
+  if(N>=20&&body>0.3*N)return false;                                             /* partout dans les textes = le contexte (Risma), pas un sujet */
+  return true});
+ K34_MEMO={sig,r};return r}}
+/* page Ordre : 12 sujets à la fois, la phrase dit le vrai total */
+{const _vo34=V.ordre;V.ordre=()=>{const L=k32Subjects();if(L.length<=12)return _vo34();const keep=L.slice(0,12);const all=K34_MEMO.r;K34_MEMO.r=keep;let h;try{h=_vo34()}finally{K34_MEMO.r=all}
+ return h.replace(/12 sujets reviennent dans tes notes\./,`${L.length} sujets reviennent dans tes notes : voici les 12 qui reviennent le plus, les autres viendront ensuite.`)}}
+
+/* ---------- T2 [B328] note → sujets : « Parle aussi de », dans les deux sens ---------- */
+/* une note peut être liée à la main à un projet qu'elle ne nomme pas (links) ; Mentions en tient compte */
+{const _km34=k28Mentions;k28Mentions=function(spaceId){const out=_km34.apply(this,arguments);const have=new Set(out.map(m=>m.id));
+ items().forEach(it=>{if(have.has(it.id)||it.space===spaceId||!(it.links||[]).includes(spaceId)||(it.noLink||[]).includes(spaceId))return;const first=String(it.body||"").split("\n").find(l=>l.trim())||"";
+  out.push({id:it.id,title:it.title||"Sans titre",para:k26Disp(first).trim(),line:0,at:it.updatedAt||it.createdAt})});return out}}
+function k34NoteSubs(it,text){const C=String(text!=null?text:(it.title||"")+"\n"+(it.body||""));const N=k28Norm(C);const out=[];
+ spaces().forEach(s=>{if(!k34Live(s)||s.id===it.space||(it.noLink||[]).includes(s.id))return;
+  if((it.links||[]).includes(s.id)){out.push({s,man:true});return}
+  const re=k28Re(k28Terms(s)),sh=k28Short(s);let hit=false;if(re){re.lastIndex=0;hit=re.test(N)}if(!hit&&sh){sh.lastIndex=0;hit=sh.test(C)}if(hit)out.push({s,man:false})});return out}
+function k34Also(){const D=$("#drawer");if(!D||!U.cmp)return;const foot=D.querySelector("#cmpfoot");if(!foot)return;const id=U.cmp.id;const it=id&&ST.items.get(id);
+ let box=D.querySelector("#k34also");if(!it){box&&box.remove();return}
+ const b=$("#cmpb");const L=k34NoteSubs(it,b?($("#cmpt")?$("#cmpt").value+"\n":"")+b.value:null);
+ const html=`<span class="k34al-l">${L.length?"Parle aussi de":"Lier à un projet"}</span>${L.map(x=>`<span class="k34al-c"><button class="tool" data-k34go="${x.s.id}"><span class="dot" style="background:${x.s.color}"></span>${esc(x.s.name)}</button><button class="k34al-x" data-k34x="${x.s.id}" aria-label="Cette note ne parle pas de ${esc(x.s.name)}" title="Cette note ne parle pas de ${esc(x.s.name)}">×</button></span>`).join("")}<button class="tool k34al-add" data-k34add>+ Lier</button>`;
+ if(!box){box=document.createElement("div");box.id="k34also";box.className="k34also";foot.before(box)}if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}}
+{const _oc34=openComposer;openComposer=function(){const r=_oc34.apply(this,arguments);setTimeout(()=>{try{k34Also()}catch(e){}},60);return r}}
+let K34_T=0;document.addEventListener("input",e=>{if(!e.target||(e.target.id!=="cmpb"&&e.target.id!=="cmpt"))return;clearTimeout(K34_T);K34_T=setTimeout(()=>{try{k34Also()}catch(x){}},800)});
+function k34Patch(id,f){const it=ST.items.get(id);if(!it)return;putItem(f({...it}))}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k34go],[data-k34x],[data-k34add],[data-k34pick]");if(!t)return;e.preventDefault();e.stopPropagation();
+ const id=U.cmp&&U.cmp.id;
+ if(t.dataset.k34go){const sid=t.dataset.k34go;try{cmpSave(false)}catch(x){}try{closeDrawer()}catch(x){}nav("space",sid);return}
+ if(!id)return;
+ if(t.dataset.k34x){const sid=t.dataset.k34x;try{cmpSave(false)}catch(x){}k34Patch(id,it=>({...it,links:(it.links||[]).filter(x=>x!==sid),noLink:[...new Set([...(it.noLink||[]),sid])]}));k34Also();toast("Cette note n'est plus liée à "+((sp(sid)||{}).name||"ce projet"));return}
+ if(t.dataset.k34add!=null){const box=$("#k34also");if(!box)return;const old=box.querySelector(".k34pick");if(old){old.remove();return}const it=ST.items.get(id)||{};const shown=new Set(k34NoteSubs(it).map(x=>x.s.id));
+  const L=spaces().filter(s=>k34Live(s)&&s.id!==it.space&&!shown.has(s.id)).sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+  box.insertAdjacentHTML("beforeend",`<div class="k34pick">${L.length?L.map(s=>`<button class="tool" data-k34pick="${s.id}"><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</button>`).join(""):'<span class="k34al-l">Aucun autre projet.</span>'}</div>`);return}
+ if(t.dataset.k34pick){const sid=t.dataset.k34pick;try{cmpSave(false)}catch(x){}k34Patch(id,it=>({...it,links:[...new Set([...(it.links||[]),sid])],noLink:(it.noLink||[]).filter(x=>x!==sid)}));const box=$("#k34also");box&&delete box.dataset.h;k34Also();toast("Liée à "+((sp(sid)||{}).name||"ce projet"))}},true);
+
+/* ---------- T3 [B329] page Projet simple ---------- */
+function k34Space(){if(U.view!=="space")return;const v=$("#view");if(!v)return;const s=sp(U.space);if(!s)return;const hdr=v.querySelector(".hdr");if(!hdr||hdr.dataset.k34)return;hdr.dataset.k34="1";
+ if(hdr){const kind=hdr.querySelector(".hdr>div>.sub");if(kind&&kind.querySelector(".dot"))kind.remove();const h1=hdr.querySelector("h1");if(h1&&!h1.querySelector(".dot"))h1.insertAdjacentHTML("afterbegin",`<span class="dot k34dot" style="background:${s.color}"></span>`);
+  const act=hdr.querySelector(".act");if(act){let m=act.querySelector("details.kmore");if(!m){m=document.createElement("details");m.className="kmore";m.innerHTML=`<summary class="btn" title="Autres actions">⋯</summary><div class="kmore-m"></div>`;act.appendChild(m)}
+   const mm=m.querySelector(".kmore-m");const ed=act.querySelector('[data-act="editspace"]');if(ed){ed.textContent="Modifier le projet";mm.prepend(ed)}
+   const seg=act.querySelector(".seg");if(seg){const board=U.spMode[s.id]==="board";seg.remove();mm.insertAdjacentHTML("beforeend",`<button class="btn" data-spm="${board?"list":"board"}">${board?"Voir en liste":"Voir en tableau"}</button>`)}
+   if(!mm.querySelector('[data-act="archsp"]')&&s.kind==="project")mm.insertAdjacentHTML("beforeend",`<button class="btn" data-act="archsp">Archiver le projet</button>`);
+   [...act.children].forEach(c=>{if(c!==m&&!c.matches("details"))mm.appendChild(c)})}}
+ if(U.spMode[s.id]==="board")return;
+ const its=items().filter(i=>i.space===s.id);const open=its.filter(i=>i.type==="task"&&open_(i)),late=open.filter(k34Late).length,done=its.filter(i=>i.type==="task"&&!open_(i)).length,nn=its.filter(i=>i.type!=="task").length;const men=(()=>{try{return k28Mentions(s.id).length}catch(e){return 0}})();
+ const parts=[open.length?`<b>${open.length} à faire</b>${late?`, dont <span class="k34late">${late} en retard</span>`:""}`:"<b>Rien à faire</b>"];if(done)parts.push(`${done} faite${done>1?"s":""}`);if(nn)parts.push(`${nn} note${nn>1?"s":""}`);if(men)parts.push(`${men} mention${men>1?"s":""} ailleurs`);
+ const where=`<div class="k34where"><div class="k34where-t">${parts.join(" · ")}</div>${open.length?"":`<input class="fld k34next" data-k34next="${s.id}" placeholder="Prochaine action…" enterkeyhint="done" aria-label="Prochaine action">`}${!open.length&&done?`<button class="tool" data-act="archsp">Projet terminé : archiver</button>`:""}</div>`;
+ const card=[...v.querySelectorAll(":scope>.card")].find(c=>c.querySelector(".pline,.lbl2,.warnpill")||/prochaine action/i.test(c.textContent));
+ if(card)card.outerHTML=where;else{const wb=v.querySelector(".writebtn");(wb||hdr)&&(wb||hdr).insertAdjacentHTML("afterend",where)}
+ v.querySelectorAll(".kkind").forEach(k=>k.remove());
+ v.querySelectorAll(":scope>.grp").forEach(g=>{const t=g.firstChild;if(t&&t.nodeType===3){if(/^Tâches/.test(t.textContent))t.textContent="À faire ";else if(/^Notes, décisions, réunions/.test(t.textContent))t.textContent="Notes"}});
+ if(!open.length){const g=[...v.querySelectorAll(":scope>.grp")].find(g=>/^À faire/.test(g.textContent));if(g){const n=g.nextElementSibling;if(n&&n.classList.contains("empty"))n.remove();g.remove()}}
+ /* notes : un extrait et l'état des cases */
+ v.querySelectorAll(".item .body[data-open]").forEach(b=>{const it=ST.items.get(b.dataset.open);if(!it||it.type==="task")return;const m=b.querySelector(".meta");if(!m||m.querySelector(".k34ex"))return;const prog=m.querySelector(".prog");if(m.textContent.trim()&&!prog)return;
+  const first=String(it.body||"").split("\n").map(l=>k26Disp(l).trim()).find(l=>l&&!/^[☐☑]/.test(l));const cs=checkStats(it.body||"");const bits=[];if(first)bits.push(esc(first.slice(0,90)));if(cs.t&&!prog)bits.push(cs.d===cs.t?"Terminé":`${cs.t-cs.d} à faire`);if(!bits.length)return;if(prog)prog.insertAdjacentHTML("beforebegin",`<span class="m k34ex">${bits.join(" · ")}</span>`);else m.innerHTML=`<span class="m k34ex">${bits.join(" · ")}</span>`});
+ /* Terminé : replié */
+ const tg=[...v.querySelectorAll(":scope>.grp")].find(g=>/^Terminé/.test(g.textContent));if(tg&&tg.nextElementSibling){const list=tg.nextElementSibling;const d=document.createElement("details");d.className="k34done";d.innerHTML=`<summary class="grp">${tg.innerHTML}</summary>`;tg.before(d);d.appendChild(list);tg.remove()}}
+document.addEventListener("keydown",e=>{const t=e.target;if(!t||!t.matches||!t.matches("[data-k34next]")||e.key!=="Enter"||e.isComposing)return;e.preventDefault();const title=t.value.trim();if(!title)return;
+ putItem(newItem({type:"task",status:"todo",title:title.slice(0,200),space:t.dataset.k34next}));render();toast("Prochaine action ajoutée")},true);
+
+/* ---------- T4 [B330] recherche : tout sur un nom ---------- */
+function k34Who(q){const raw=String(q||"").replace(/(^|\s)(est|type):\S+/g," ").replace(/[@#]/g," ").trim();const k=k28Norm(raw).trim();if(k.length<2)return "";
+ const S=spaces().filter(k34Live);const names=s=>[s.name,...String(s.alias||"").split(",")].map(a=>k28Norm(a||"").trim()).filter(Boolean);
+ const s=S.find(s=>names(s).some(n=>n===k))||S.find(s=>names(s).some(n=>(" "+n.replace(/[^a-z0-9]+/g," ")+" ").includes(" "+k+" ")))||S.find(s=>names(s).some(n=>n.startsWith(k)));
+ if(s){const its=items().filter(i=>i.space===s.id);const open=its.filter(i=>i.type==="task"&&open_(i));const late=open.filter(k34Late).length;const nn=its.filter(i=>i.type!=="task").length;let men=0;try{men=k28Mentions(s.id).length}catch(e){}
+  const bits=[`${open.length} à faire${late?` (${late} en retard)`:""}`,`${nn} note${nn>1?"s":""}`];if(men)bits.push(`${men} mention${men>1?"s":""}`);const nx=open.slice().sort(byDue)[0];
+  return `<div class="k34who"><div class="k34who-h"><span class="dot" style="background:${s.color}"></span><b>${esc(s.name)}</b></div><div class="k34who-s">${bits.join(" · ")}</div>${nx?`<div class="k34who-n">Prochaine : ${esc(nx.title)}</div>`:""}<button class="btn pri" data-space="${s.id}">Tout voir</button></div>`}
+ let L=[];try{L=k32Subjects()}catch(e){}const d=L.find(x=>x.key===k)||L.find(x=>x.key.startsWith(k));
+ if(d)return `<div class="k34who"><div class="k34who-h"><b>${esc(d.name)}</b></div><div class="k34who-s">Revient dans ${d.notes.length} notes, pas encore un projet.</div><button class="btn pri" data-k34mk="${esc(d.key)}">En faire un projet</button></div>`;
+ return ""}
+{const _gp34=gsPaint;gsPaint=function(){_gp34.apply(this,arguments);const sq=$("#sq"),r=$("#sres");if(!sq||!r)return;const o=r.querySelector(".k34who");o&&o.remove();const h=k34Who(sq.value);if(h)r.insertAdjacentHTML("afterbegin",h)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k34mk]");if(!t)return;e.preventDefault();e.stopPropagation();const d=(k32Subjects()||[]).find(x=>x.key===t.dataset.k34mk);if(!d)return;
+ k32Apply([{key:d.key,name:d.name,keep:d.notes.map(n=>n.id),drop:[]}]);const nk=k28Norm(d.name).trim();const s=spaces().find(p=>k34Live(p)&&k28Norm(p.name).trim()===nk);toast("Projet « "+d.name+" » créé");if(s)nav("space",s.id);else render()},true);
+
+/* ---------- T5 [B331] Projets : où on en est sur chaque carte ---------- */
+function k34Carnet(){if(U.view!=="carnet")return;const v=$("#view");if(!v)return;v.querySelectorAll("button.sp[data-space]").forEach(c=>{if(c.querySelector(".k34st"))return;const id=c.dataset.space;const open=items().filter(i=>i.space===id&&i.type==="task"&&open_(i));const late=open.filter(k34Late).length;
+ const h=c.querySelector("h4");if(!h)return;h.insertAdjacentHTML("afterend",`<span class="k34st">${open.length?`${open.length} à faire${late?` · <span class="k34late">${late} en retard</span>`:""}`:"Rien à faire"}</span>`)})}
+
+/* ---------- T6 [B332] Notes : fini ou pas, d'un coup d'œil ---------- */
+function k34Notes(){if(U.view!=="notes")return;const v=$("#view");if(!v)return;v.querySelectorAll(".ncard[data-open]").forEach(c=>{if(c.querySelector(".k34fin"))return;const it=ST.items.get(c.dataset.open);if(!it||!/\[[ xX]\]/.test(it.body||""))return;const cs=checkStats(it.body);if(!cs.t)return;
+ const fin=cs.d===cs.t;const at=c.querySelector(".ncard-s")||c.lastElementChild;at&&at.insertAdjacentHTML("afterend",`<span class="k34fin ${fin?"ok":""}">${fin?"Terminé":`${cs.t-cs.d} à faire`}</span>`)})}
+
+/* ---------- T7 [B333] Tâches : la date en un geste ---------- */
+function k34Day(v){const d=today0();if(v==="tom")d.setDate(d.getDate()+1);else if(v==="mon"){const w=d.getDay();d.setDate(d.getDate()+((8-w)%7||7))}d.setHours(9,0,0,0);return iso(d)}
+function k34Chips(){if(U.view!=="tasks")return;const w=document.querySelector("#view .k31addw");if(!w||w.querySelector(".k34dd"))return;const cur=U.k34dd||"";
+ w.insertAdjacentHTML("beforeend",`<div class="k34dd" role="group" aria-label="Échéance de la prochaine tâche">${[["","Sans date"],["tod","Aujourd'hui"],["tom","Demain"],["mon","Lundi"]].map(([k,l])=>`<button class="tool ${cur===k?"on":""}" data-k34dd="${k}" aria-pressed="${cur===k}">${l}</button>`).join("")}</div>`)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k34dd]");if(!t)return;e.preventDefault();U.k34dd=t.dataset.k34dd;document.querySelectorAll("[data-k34dd]").forEach(b=>{const on=b===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const f=$("#k31add");f&&f.focus()},true);
+{const _pi34=putItem;putItem=function(it){if(it&&it.src==="k31"&&!it.due&&U.k34dd&&it.type==="task"&&!ST.items.has(it.id)){it={...it,due:k34Day(U.k34dd)}}return _pi34.call(this,it)}}
+
+/* ---------- T8 [B334] carte d'Aujourd'hui : des noms et des chiffres vrais ---------- */
+function k34Card(){if(U.view!=="today")return;const c=document.querySelector("#view .k32card");if(!c||c.dataset.k34)return;c.dataset.k34="1";const L=k32Subjects();if(!L.length)return;const b=c.querySelector("b"),s=c.querySelector("b+span");
+ if(b&&/J'ai trouvé/.test(b.textContent)){b.textContent=L.length===1?"1 sujet revient dans tes notes":`${L.length} sujets reviennent dans tes notes`;if(s)s.textContent=L.slice(0,3).map(x=>`${x.name} (${x.notes.length})`).join(", ")+(L.length>3?"…":"")}}
+
+/* ---------- T10 [B335] barre latérale : les projets qui ont du travail d'abord ---------- */
+function k34Side(){const S=$("#side");if(!S)return;const L=[...S.querySelectorAll(".nav[data-space]")];if(L.length<2)return;const par=L[0].parentElement;if(L.some(n=>n.parentElement!==par))return;
+ const cnt=n=>{const c=n.querySelector(".ct");return c?+c.textContent.trim()||0:0};const sorted=L.slice().sort((a,b)=>(cnt(b)>0)-(cnt(a)>0)||a.textContent.trim().localeCompare(b.textContent.trim(),"fr"));
+ if(sorted.every((n,i)=>n===L[i]))return;const after=L[L.length-1].nextSibling;sorted.forEach(n=>par.insertBefore(n,after))}
+
+{const _r34=render;render=function(){const r=_r34.apply(this,arguments);for(const f of [k34Space,k34Carnet,k34Notes,k34Chips,k34Card,k34Side])try{f()}catch(e){}return r}}
+{const _rs34=renderSide;renderSide=function(){const r=_rs34.apply(this,arguments);try{k34Side()}catch(e){}return r}}
 
 document.body.classList.add("sa");
 boot();
