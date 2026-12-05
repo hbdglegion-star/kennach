@@ -3642,7 +3642,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="37";
+const KVER="38";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -5274,7 +5274,7 @@ const K37_CMP=true;
 function k37Menu(id,groups){const G=groups.map(g=>({...g,items:(g.items||[]).filter(Boolean)})).filter(g=>g.items.length);if(!G.length)return "";
  return `<details class="kmore k37m" data-k37m="${esc(id)}"><summary class="btn k37m-b" aria-label="Plus d'options" title="Plus d'options">⋯</summary><div class="kmore-m k37m-l">${G.map(g=>`<div class="k37m-g${g.danger?" k37m-del":""}">${g.t?`<div class="k37m-t">${esc(g.t)}</div>`:""}${g.items.map(i=>`<button class="tool" ${i.attrs}>${esc(i.label)}</button>`).join("")}</div>`).join("")}</div></details>`}
 const k37Sp=()=>spaces().filter(s=>s.kind!=="archive"&&!s.archived);
-const k37Hl=s=>{const e=esc(s);const q=U.nq||"";if(q.length<2)return e;const r=new RegExp("("+esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");return e.replace(r,"<mark>$1</mark>")};
+const k37Hl=s=>{s=String(s??"");const q=U.nq||"";if(q.length<2)return esc(s);const r=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");/* v38 : surligner le texte brut puis échapper chaque morceau (avant, « 39 » coupait &#39;) */return s.split(r).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join("")};
 const k37Snip=b=>k27Snip(String(b||"").split("\n").filter(l=>!/^\s*[-*]\s+\[[ xX]\]/.test(l)).join("\n")).slice(0,120);
 /* étiquette « ce que c'est / pourquoi ça compte » (v22), sans « Note » pour une note */
 function k37Kind(it){const k=kKind(it);const w=kWhy(it);const show=k&&k.k!=="note";if(!show&&!w.length)return "";return `<div class="kkind">${show?`<span class="kk kk-${k.k}">${esc(k.l)}</span>`:""}${w.map(x=>`<span class="kw kw-${x.k}">${esc(x.l)}</span>`).join("")}</div>`}
@@ -5284,10 +5284,10 @@ function k37NoteCard(i,ns){const s=ns===true?null:sp(i.space);const cs=checkStat
  return `<div class="ncard${i.pinned?" pin":""}" data-open="${i.id}" data-k37row role="button" tabindex="0">${k37Kind(i)}<div class="ncard-t">${k37Hl(i.title||"(sans titre)")}</div>${ex?`<div class="ncard-s">${k37Hl(ex)}</div>`:""}${cs.t?`<span class="k34fin${cs.d===cs.t?" ok":""}">${cs.d===cs.t?"Terminé":`${cs.t-cs.d} à faire`}</span>`:""}<div class="ncard-m">${s?`<span class="dot" style="background:${s.color}"></span>${esc(s.name)} · `:""}${i.type!=="note"&&T_TYPE[i.type]?T_TYPE[i.type]+" · ":""}${fmtRel(i.updatedAt||i.createdAt)}</div></div>`}
 function k37NoteList(){const q=nn(U.nq);const ach=new Set((typeof achList==="function"?achList():[]).map(i=>i.id));
  return [...ST.items.values()].filter(i=>!i.deletedAt&&i.type!=="task"&&i.type!=="event"&&i.type!=="achat"&&!ach.has(i.id)&&(U.narch?i.archived:!i.archived)&&(!U.nsp||i.space===U.nsp)&&(!U.k35fin||/\[ \]/.test(i.body||""))&&(!q||nn(i.title+" "+(i.body||"")+" "+((sp(i.space)||{}).name||"")).includes(q)))}
-function k37Notes(){const all=k37NoteList();const dt=i=>new Date(i.updatedAt||i.createdAt);
+function k37Notes(){if(U.nsp&&!k37Sp().some(s=>s.id===U.nsp))U.nsp=null;/* v38 : un projet archivé ne filtre plus en cachette */const all=k37NoteList();const dt=i=>new Date(i.updatedAt||i.createdAt);
  all.sort(U.nsort==="az"?(a,b)=>String(a.title||"").localeCompare(String(b.title||""),"fr"):(a,b)=>dt(b)-dt(a));
  const L=k37Sp();const narch=[...ST.items.values()].filter(i=>i.archived&&!i.deletedAt&&i.type!=="task").length;
- const left=items().filter(i=>i.type!=="task"&&i.type!=="achat"&&!i.archived&&/\[ \]/.test(i.body||"")).length;
+ const left=(()=>{const o=[U.k35fin,U.nsp,U.narch];U.k35fin=true;U.nsp=null;U.narch=false;try{return k37NoteList().length}finally{[U.k35fin,U.nsp,U.narch]=o}})();/* v38 : même compte que la liste montrée */
  const menu=k37Menu("notes",[{items:[{attrs:'data-nsort="1"',label:U.nsort==="az"?"Trier par date":"Trier de A à Z"},left||U.k35fin?{attrs:"data-k35fin",label:U.k35fin?"Tout voir":`À finir (${left})`}:null,narch||U.narch?{attrs:'data-narch="1"',label:U.narch?"Retour aux notes":`Archives (${narch})`}:null]}]);
  const what=[U.narch?"Archives":"",U.k35fin?"À finir":"",U.nsort==="az"?"de A à Z":""].filter(Boolean);
  const sub=`${all.length} note${all.length>1?"s":""}${what.length?" · "+what.join(" · "):""}`;
