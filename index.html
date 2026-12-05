@@ -475,7 +475,7 @@ body{font-feature-settings:"cv11","ss01";letter-spacing:-.006em}
 .nav.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
 .capbtn{box-shadow:var(--glow)!important}
 .hdr h1{font-family:var(--display);font-weight:600;font-size:32px;line-height:38px;letter-spacing:-.015em}
-.hero{align-items:center;flex-wrap:nowrap!important}.hero>div:first-child{min-width:0}
+.hero{align-items:center}.hero>div:first-child{min-width:0}
 .greet{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--accent),var(--wait));-webkit-background-clip:text;background-clip:text;color:transparent}
 .date-big{font-family:var(--display);font-weight:600;font-size:38px;line-height:44px;letter-spacing:-.02em}
 .card,.list,.sp,.cap{box-shadow:var(--e1);border-radius:var(--r)}
@@ -782,10 +782,11 @@ html body.sa .hdr .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;fl
 html body.sa .date-big{font:500 46px/50px var(--f-title)!important;letter-spacing:-.02em;color:var(--text)!important;-webkit-text-fill-color:currentColor!important;background:none!important;font-style:normal!important}
 html body.sa .greet{font:400 15px/22px var(--f-ui);letter-spacing:0;text-transform:none;color:var(--text-2)!important;-webkit-text-fill-color:currentColor!important;background:none!important;margin:0 0 4px}
 html body.sa .hdr.hero{flex-wrap:nowrap;align-items:flex-start;gap:16px}
-html body.sa .hdr.hero>div:first-child{flex:1 1 auto!important;min-width:0!important;width:auto!important} /* !important : écrase une largeur posée par le JS (v20 T3) */
+html body.sa .hdr.hero>div:first-child{flex:1 1 0!important;min-width:0!important;width:auto!important} /* !important : écrase une largeur posée par le JS (v20 T3) */
 html body.sa .hdr.hero>.act{flex:0 0 auto!important;width:auto!important;min-width:0!important}
 html body.sa .hdr.hero .greet{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 html body.sa .hdr.hero .date-big{white-space:normal;overflow-wrap:break-word}
+@media(max-width:820px){html body.sa .hdr.hero{flex-wrap:wrap;row-gap:4px}html body.sa .hdr.hero>.act{display:contents}} /* v37 : téléphone, la date prend la largeur, ⋯ à droite, suivi des tâches dessous (v20 T3) */
 html body.sa .ct,html body.sa .n,html body.sa .know-h b,html body.sa .achq-h .n,html body.sa .meta .m,html body.sa .ach-rt span,html body.sa .ach-sl small,html body.sa .ringw,html body.sa #achm,html body.sa .stat b,html body.sa .krem-r b{font-variant-numeric:tabular-nums}
 html body.sa .ncard-s,html body.sa .sub,html body.sa .empty,html body.sa .ach-hint,html body.sa .brief p{text-wrap:pretty}
 html body.sa .ttl,html body.sa .ach-rt b{text-wrap:pretty}
@@ -915,7 +916,7 @@ html body.sa .gs-fi{text-align:left;width:100%;font:500 15px/1.35 var(--f-ui);co
 /* titres de groupe : casse normale, sans losange ni filet */
 html body.sa .grp,html body.sa .lbl2,html body.sa .wl,html body.sa .toc b,html body.sa .k21-t{font:500 12px/16px var(--f-ui)!important;letter-spacing:0!important;text-transform:none!important;color:var(--text-3)!important}
 html body.sa .grp{display:flex;align-items:center;gap:8px;margin:28px 2px 8px}
-html body.sa .grp::before,html body.sa .grp::after{content:none!important;display:none!important}
+html body.sa .grp::before,html body.sa .grp:not(summary)::after{content:none!important;display:none!important}
 html body.sa .grp .n{font:500 12px/16px var(--f-ui);color:var(--text-3);background:none;border:0;padding:0}
 html body.sa .grp.late,html body.sa .grp[data-grp=late]{color:var(--late)!important}
 html body.sa .lbl2{margin:20px 0 8px}
@@ -1064,7 +1065,6 @@ html body.sa .know .krem-l{display:grid;margin-bottom:12px}
 html body.sa .know-sign{display:grid;gap:2px;width:100%;text-align:left;border:1px solid var(--border)!important;border-radius:14px;background:var(--surface)!important;padding:12px 16px;margin:0 0 12px;cursor:pointer;color:var(--text);font:inherit;box-shadow:var(--shadow)}
 html body.sa .know-sign b{font:500 12px/16px var(--f-ui);color:var(--text-3)}
 html body.sa .know-sign span{font:500 15px/20px var(--f-ui);color:var(--text)}
-html body.sa .krem{border:1px solid var(--border);border-radius:14px;padding:4px 16px;margin:0 0 12px;background:var(--surface);box-shadow:var(--shadow)}
 html body.sa .krem-r{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;border:0;background:transparent;color:var(--text);font:500 15px/20px var(--f-ui);padding:12px 0;cursor:pointer;border-top:1px solid var(--border)}
 html body.sa .krem-r:first-of-type{border-top:0}
 html body.sa .krem-r b{color:var(--text-2);font-weight:500;min-width:46px}
@@ -1103,7 +1103,7 @@ html body.sa .k27prog-t{display:flex;justify-content:space-between;align-items:b
 html body.sa .k27prog b{font:500 15px/20px var(--f-ui);color:var(--text);font-variant-numeric:tabular-nums}
 html body.sa .k27prog i{display:block;height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden}
 html body.sa .k27prog em{display:block;height:100%;background:var(--acc)}
-@media(max-width:820px){html body.sa .k27prog{width:112px}}
+@media(max-width:820px){html body.sa .k27prog{order:2;flex:none;width:160px;margin-right:calc(100% - 160px)}} /* v37 : sous la date sur téléphone */
 html body.sa .k27now{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 html body.sa .k27now>*{margin:0!important}
 html body.sa .k27now .grp{display:flex;justify-content:flex-start;align-items:center;padding:14px 16px 4px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
@@ -1117,9 +1117,7 @@ html body.sa .k27now .know-sign b{grid-area:t}html body.sa .k27now .know-sign sp
 html body.sa .k27now .know-sign::after{content:"›";grid-area:c;font:400 20px/1 var(--f-ui);color:var(--text-3)}
 html body.sa .know [data-act="lateall"]{margin-left:auto!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;color:var(--acc)!important;font:500 12px/16px var(--f-ui)!important;position:relative;box-shadow:none!important}
 html body.sa .know [data-act="lateall"]::after{content:"";position:absolute;inset:-14px -8px}
-@media(min-width:1200px){html body.sa .k27cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:start}
- html body.sa .k27c2{display:flex;flex-direction:column}html body.sa .k27c2 .brief{order:-1}
- html body.sa .k27c2 .nrow{grid-template-columns:1fr}html body.sa .k27c2 .grp:first-child{margin-top:0}html body.sa .k27c2 .card{margin-bottom:16px}}
+
 
 /* ---------- 6. Écrire (complété en tâche 5) ---------- */
 html body.sa .drawer.compose{display:flex;flex-direction:column}
@@ -1140,7 +1138,7 @@ html body.sa .k28tabm-l{display:flex;flex-direction:column;gap:2px;margin-top:8p
 html body.sa .k28tabm .k28tab{max-width:none;height:44px;border-radius:8px;justify-content:space-between}
 html body.sa .k28tabm .k28tab i{width:36px;height:36px}
 @media (hover:hover){html body.sa .k28tab:hover{color:var(--text)}html body.sa .k28tab i:hover{background:var(--surface-3);color:var(--text)}}
-html body.sa .cmp-top{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--border)}
+html body.sa .cmp-top{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--border)}
 html body.sa .cmp-x{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--text-2);border:0}
 html body.sa .cmp-st{flex:1;text-align:center;font:400 13px/18px var(--f-ui);letter-spacing:0;text-transform:none;color:var(--text-3)}
 html body.sa .cmp-done{height:36px;border-radius:10px}
@@ -1148,7 +1146,7 @@ html body.sa .cmp-db{flex:1;overflow:auto;padding:24px 20px calc(24px + env(safe
 html body.sa .cmp-db>*{max-width:720px;margin-left:auto;margin-right:auto}
 html body.sa .cmp-t{width:100%;border:0;outline:0;background:transparent;font:500 clamp(26px,15.4vw - 30px,30px)/1.2 var(--f-title)!important;color:var(--text);padding:0 0 12px;letter-spacing:-.01em}
 html body.sa .cmp-b{width:100%;border:0;outline:0;background:transparent;resize:none;font:400 17px/30px var(--f-ui)!important;color:var(--text);min-height:260px}
-html body.sa .cmp-sp{display:flex;flex-wrap:wrap!important;gap:8px;overflow:visible!important;margin:12px 0}
+html body.sa .cmp-sp{display:flex;flex-wrap:nowrap;gap:8px;overflow:visible;margin:0;min-width:0;max-width:46%}
 html body.sa .cmp-sp .cmp-other{position:relative;cursor:pointer}
 html body.sa .cmp-sp .cmp-other select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 html body.sa .cmp-tools{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
@@ -1159,12 +1157,11 @@ html body.sa .cmp-date{position:relative;cursor:pointer}html body.sa .cmp-date i
 html body.sa .cmp-more{position:relative;display:inline-block}
 html body.sa #drawer .cmp-more{position:static!important}
 html body.sa .cmp-menu{position:absolute;z-index:5;display:flex;flex-direction:column;gap:2px}
-html body.sa #drawer .cmp-more[open] .cmp-menu{position:absolute!important;left:auto!important;right:0!important;top:auto!important;bottom:calc(100% + 8px)!important;width:min(300px,100%)!important;min-width:0!important;max-height:min(50vh,460px);overflow:auto;z-index:70}
+html body.sa #drawer .cmp-more:not(.k37top)[open] .cmp-menu{position:absolute!important;left:auto!important;right:0!important;top:auto!important;bottom:calc(100% + 8px)!important;width:min(300px,100%)!important;min-width:0!important;max-height:min(50vh,460px);overflow:auto;z-index:70}
 @media (max-width:820px){html body.sa #drawer .cmp-more[open] .cmp-menu{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-height:72vh!important;border-radius:20px!important}}
 html body.sa .cmp-dq[hidden],html body.sa [data-cmp=preview][hidden],html body.sa #cmpwhen[hidden]{display:none!important}
 html body.sa .cmp-tpl,html body.sa .cmp-dq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font:400 13px/18px var(--f-ui);letter-spacing:0;text-transform:none;color:var(--text-3)}
 html body.sa .cmp-foot{margin-top:16px;font:400 12px/16px var(--f-ui);color:var(--text-3);letter-spacing:0}
-html body.sa .cmp-sep{width:1px;height:24px;background:var(--border-2);margin:6px 2px}
 html body.sa .cmp-pv{font-size:17px;line-height:30px;min-height:200px}html body.sa .cmp-pv .cbx{width:22px;height:22px}
 html body.sa .cmp-mtpl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid var(--border)}
 html body.sa .cmp-mlbl{width:100%;font:400 13px/18px var(--f-ui);letter-spacing:0;text-transform:none;color:var(--text-2)}
@@ -1192,7 +1189,6 @@ html body.sa #drawer.compose .cmp-tools .tool svg{width:18px;height:18px;flex:no
  html body.sa #drawer.compose .cmp-tools>.tool.on{background:var(--surface-2)!important;color:var(--text)!important}
  html body.sa #drawer.compose .cmp-tools .tool svg{width:20px;height:20px}
  html body.sa #drawer.compose .cmp-tools>.cmp-more{display:flex;width:100%}
- html body.sa #drawer.compose .cmp-tools .cmp-sep{display:none}
  html body.sa #drawer.compose .cmp-tools>.tool::after,html body.sa #drawer.compose .cmp-more>summary.tool::after{content:none}}
 
 /* ---------- 7. fiche tâche/réunion (complété en tâche 6) ---------- */
@@ -1266,7 +1262,6 @@ html body.sa .k28m-x{flex:none;height:36px;font-size:13px;color:var(--text-2)}
 html body.sa .k28cm{display:block;margin-top:4px;color:var(--text-3);font:400 13px/18px var(--f-ui)}
 @media (hover:hover){html body.sa .k28m-o:hover b{text-decoration:underline;text-underline-offset:3px}}
 html body.sa .nfil .tool[data-nsp]{max-width:112px}
-html body.sa .nfil .k27nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (min-width:821px){html body.sa .nfil .tool[data-nsp]{max-width:220px}}
 html body.sa .sp{padding:16px 18px}
 html body.sa .sp b{font:600 15px/20px var(--f-ui);color:var(--text)}
@@ -1317,7 +1312,6 @@ html body.sa details.ach-fin>summary{cursor:pointer;list-style:none}
 html body.sa details.ach-fin>summary::-webkit-details-marker{display:none}
 html body.sa .ach-mail{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:grid;gap:10px;background:var(--surface)}
 html body.sa .ach-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-html body.sa .ach-send{justify-content:center;width:100%}
 html body.sa .ach-hint{margin:0;font-size:13px;color:var(--text-2)}
 html body.sa .ach-next{display:grid;gap:6px;margin:12px 0 4px}
 html body.sa .ach-next .btn{width:100%;justify-content:center;min-height:48px;font-size:15px}
@@ -1436,13 +1430,9 @@ html body.sa,html.klight body.sa{--on-acc:#FFFFFF}html.kdark body.sa{--on-acc:#0
 html body.sa .chk.done,html body.sa .ach-st.done .ach-ck,html body.sa .mdv .cbx.on,html body.sa .cl .cbx.on{color:var(--on-acc)!important}
 html body.sa .chk.done svg,html body.sa .ach-ck svg{stroke:currentColor}
 html body.sa #drawer .cmp-more[open] .cmp-menu{max-height:min(calc(100vh - 160px),640px)}
-html body.sa .k27c2 .stats{grid-template-columns:1fr 1fr}
-html body.sa .k27c2 .stats .stat:nth-child(3){border-left:0;padding-left:16px}
-html body.sa .k27c2 .stats .stat:nth-child(n+3){border-top:1px solid var(--border)}
 html body.sa .gs-box+.sqc,html body.sa .gs-box+.pick{margin-top:12px!important}
 html body.sa .sqc .tool,html body.sa .pick.sqc .tool{border-radius:999px}
 html body.sa .nfil .tool[data-nsort]{border-radius:10px}
-html body.sa .cmp-sp{margin:12px auto!important}
 html body.sa .cmp-pv{min-height:260px}
 html body.sa #drawer.compose .cmp-tools{justify-content:flex-start}
 @media(min-width:821px){html body.sa #drawer.compose .cmp-db>.cmp-tools{width:100%;max-width:720px;margin-left:auto;margin-right:auto;align-self:auto}}
@@ -1454,14 +1444,6 @@ html body.sa #drawer:has(.k27dh) .db>.k27bar{order:99;margin-top:auto!important;
 html body.sa .grid{align-items:stretch}
 html body.sa .grid .sp .na{margin-top:auto}
 @media(min-width:821px){html body.sa.sidecol #side .foot button,html body.sa.sidecol #side .foot [data-act="theme"]{margin:0!important}}
-html body.sa .k27c2>.grp,html body.sa .k27c2>.nrow{order:1}
-html body.sa .k27c2>:has(.qk){order:2;margin-top:16px}
-html body.sa .k27c2>.grp{font:600 15px/20px var(--f-ui)!important;color:var(--text)!important;margin:12px 2px 10px}
-html body.sa .k27c2 .nrow{display:block!important;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:0}
-html body.sa .k27c2 .nrow .ncard{min-height:0!important;padding:10px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important;gap:2px}
-html body.sa .k27c2 .nrow .ncard+.ncard{border-top:1px solid var(--border)!important}
-html body.sa .k27c2 .nrow .ncard-s,html body.sa .k27c2 .nrow .kkind{display:none}
-html body.sa .k27c2 .nrow .ncard-t{-webkit-line-clamp:1;font-size:15px!important;line-height:20px!important}
 html body.sa[data-view=cal] #view *{text-transform:none!important;letter-spacing:0!important}
 html body.sa .ncard-p,html body.sa .m.prog i{display:none!important}
 html body.sa .ach-bc{flex-wrap:wrap}html body.sa .ach-bc>span{flex:0 0 100%}
@@ -1521,10 +1503,6 @@ html body.sa .k34where-t{font:400 15px/22px var(--f-ui);color:var(--text-2)}
 html body.sa .k34where-t b{color:var(--text);font-weight:600}
 html body.sa .k34late{color:var(--late)}
 html body.sa .k34where .k34next{flex:1 1 220px;min-width:0;box-sizing:border-box}
-html body.sa details.k34done>summary{list-style:none;cursor:pointer}
-html body.sa details.k34done>summary::-webkit-details-marker{display:none}
-html body.sa details.k34done>summary::after{content:" ›";color:var(--text-3)}
-html body.sa details.k34done[open]>summary::after{content:" ⌄"}
 /* note ouverte : parle aussi de */
 html body.sa .k34also{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 0;font:400 13px/18px var(--f-ui);color:var(--text-3)}
 html body.sa .k34al-c{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;background:var(--surface);max-width:100%}
@@ -1543,12 +1521,12 @@ html body.sa .k34fin{display:inline-block;margin-top:8px;padding:2px 8px;border:
 html body.sa .k34fin.ok{color:var(--ok);border-color:currentColor}
 /* Tâches : date en un geste */
 html body.sa .k34dd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+html body.sa .k31addw:has(#k31add:placeholder-shown) .k34dd{display:none} /* v37 : les puces de date n'apparaissent que quand on tape une tâche */
 html body.sa .k34dd .tool{min-height:36px}
 html body.sa .k34dd .tool.on{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
 
 /* ===== v35 « lot 2 » ===== */
 html body.sa .ncard .k34fin{align-self:flex-start;width:auto}
-html body.sa .k35pr{margin:4px 0 8px;font:400 14px/20px var(--f-ui);color:var(--text-2)}
 html body.sa .ncard.sm .k35ex{margin-top:4px;font:400 13px/18px var(--f-ui);color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html body.sa .k35w{color:var(--text-2)}
 html body.sa .k35sub{min-height:32px;border-style:dashed}
@@ -1563,9 +1541,33 @@ html body.sa .k34dd .tool.k36sd{background:var(--surface-2);color:var(--text);bo
 html body.sa .k36win{display:grid;gap:2px;margin:0 0 12px;padding:14px 16px;border:1px solid var(--ok);border-radius:12px;background:var(--surface)}
 html body.sa .k36win b{font:600 15px/20px var(--f-ui);color:var(--ok)}
 html body.sa .k36win span{font:400 14px/20px var(--f-ui);color:var(--text-2)}
-html body.sa .brief .stat.k36go{cursor:pointer}
 html body.sa .k36fait .ttl{color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--text-3)}
 html body.sa .k36f,html body.sa .k36rel{color:var(--text-3)}
+/* ===== v37 « Simple » ===== */
+html body.sa details.k37fold>summary{list-style:none;cursor:pointer}
+html body.sa details.k37fold>summary::-webkit-details-marker{display:none}
+html body.sa details.k37fold>summary::after{content:" ›";color:var(--text-3)}
+html body.sa details.k37fold[open]>summary::after{content:" ⌄"}
+html body.sa .k37bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+html body.sa .k37bar>#nq{flex:1 1 240px;min-width:0}
+html body.sa .k37bar>.k37sp{flex:0 1 240px;min-width:0;max-width:100%}
+@media(max-width:820px){html body.sa .k37bar>.k37sp{flex:1 1 100%}}
+html body.sa details.k37m>summary.k37m-b{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+html body.sa .k37m-g{display:grid;gap:2px}
+html body.sa .k37m-g+.k37m-g{border-top:1px solid var(--border);margin-top:4px;padding-top:4px}
+html body.sa .k37m-t{font:500 12px/16px var(--f-ui);color:var(--text-2);padding:6px 10px 2px}
+html body.sa .k37m-l .tool{justify-content:flex-start;border:0;background:transparent;width:100%;min-height:40px}
+html body.sa .k37m-del .tool{color:var(--danger,#B3261E)}
+html body.sa .k37recent>.grp{display:flex;align-items:baseline;gap:8px}
+html body.sa .k37all{margin-left:auto;border:0;background:transparent;padding:10px 4px;min-height:44px;font:500 13px/16px var(--f-ui);color:var(--accent,#2A4FAF);cursor:pointer}
+@media (hover:hover){html body.sa .k37all:hover{text-decoration:underline}}
+html body.sa .cmp-top .cmp-st{text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.sa .cmp-top .k27pp{max-width:100%}
+html body.sa #drawer .cmp-top .cmp-more{flex:none}
+html body.sa #drawer .cmp-more.k37top[open] .cmp-menu{position:absolute;right:12px;left:auto;top:calc(100% + 4px);bottom:auto;width:min(300px,calc(100% - 24px));max-height:calc(100vh - 120px);overflow:auto;z-index:70}
+html body.sa #drawer #k34also:not(:has(.k34al-c,.k34pick)){display:none}
+html body.sa #drawer .k34also>.k34al-add{display:none}
+html body.sa #drawer .k34al-c.k37x{display:none}
 </style>
 </head>
 <body>
@@ -2205,7 +2207,7 @@ async function copy(txt,okMsg){try{await navigator.clipboard.writeText(txt);toas
 /* ================= événements ================= */
 document.addEventListener("click",e=>{
  if(e.target.closest&&e.target.closest("a[href]"))return;
- const t=e.target.closest("[data-nav],[data-act],[data-open],[data-chk],[data-space],[data-person],[data-ins],[data-tri],[data-trit],[data-tris],[data-pi],[data-mkspace],[data-mkperson],[data-rmp],[data-prio],[data-spk],[data-spc],[data-theme],[data-jd],[data-restore],[data-purge],[data-mklink],[data-acc],[data-mail],[data-vs],[data-vp],[data-vrun],[data-vtask],[data-redo],[data-rmatt],[data-to],[data-ib],[data-iall],[data-iexp],[data-eds],[data-edt],[data-edst],[data-edd],[data-file],[data-veqt],[data-cb],[data-copyc],[data-wl],[data-tag],[data-toc],[data-restv],[data-rmf],[data-sel],[data-calm],[data-cday],[data-edm],[data-rep],[data-mdins],[data-selt],[data-utpl],[data-rmtpl],[data-spm],[data-addnext],[data-evnote],[data-addday],[data-calv],[data-tsort],[data-sqc],[data-sqr],[data-qa],[data-fs],[data-accent],[data-lift],[data-vopen],[data-vday],[data-vcalm],[data-vper],[data-vport],[data-vscope],[data-askm],[data-asks]");if(!t)return;
+ const t=e.target.closest("[data-nav],[data-act],[data-open],[data-chk],[data-space],[data-person],[data-ins],[data-tri],[data-trit],[data-tris],[data-pi],[data-mkspace],[data-mkperson],[data-rmp],[data-prio],[data-spk],[data-spc],[data-theme]:not(html),[data-jd],[data-restore],[data-purge],[data-mklink],[data-acc],[data-mail],[data-vs],[data-vp],[data-vrun],[data-vtask],[data-redo],[data-rmatt],[data-to],[data-ib],[data-iall],[data-iexp],[data-eds],[data-edt],[data-edst],[data-edd],[data-file],[data-veqt],[data-cb],[data-copyc],[data-wl],[data-tag],[data-toc],[data-restv],[data-rmf],[data-sel],[data-calm],[data-cday],[data-edm],[data-rep],[data-mdins],[data-selt],[data-utpl],[data-rmtpl],[data-spm],[data-addnext],[data-evnote],[data-addday],[data-calv],[data-tsort],[data-sqc],[data-sqr],[data-qa],[data-fs],[data-accent],[data-lift],[data-vopen],[data-vday],[data-vcalm],[data-vper],[data-vport],[data-vscope],[data-askm],[data-asks]");if(!t)return;
  if(t.closest(".item")?.dataset.sw)return;
  const d=t.dataset;
  if(d.vopen!==undefined){U.vRun=d.vopen||null;U.vScope=null;render();const m=$("#main");if(m)m.scrollTop=0;return}
@@ -3391,7 +3393,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  putItem(newItem({type:"task",status:"inbox",title:"Répondre : "+m.subject,body:"Mail de "+m.fromName,mailUrl:m.url||m.viewUrl||"",src:"mail"}));toast("Tâche ajoutée à la Boîte (avec le lien du mail)")},true);
 /* --- 16 : étapes dépliables dans les listes --- */
 U.subOpen=new Set();
-{const _row=row;row=function(i,opt){let h=_row(i,opt);const cs=checkStats(i.body);if(!cs.t)return h;const open=U.subOpen.has(i.id);
+{const _row=row;row=function(i,opt){let h=_row(i,opt);const cs=checkStats(i.body);if(!cs.t||U.view==="carnet")return h;/* v37 : pas de chevron dans les cartes de Projets */const open=U.subOpen.has(i.id);
  h=h.replace(/<\/div><\/div><\/div>$/,`</div><button class="subt ${open?"on":""}" data-sube="${i.id}" aria-label="Étapes">${ICN.chev}</button></div></div>`);
  if(open){const L=String(i.body).split("\n");h+=`<div class="subl">${L.map((l,ix)=>{const m=l.match(/^\s*[-*]\s+\[( |x|X)\]\s*(.*)/);return m?`<label class="subi ${m[1]!==" "?"on":""}"><button class="cbx ${m[1]!==" "?"on":""}" data-cbrow="${i.id}|${ix}">${m[1]!==" "?"✓":""}</button><span>${esc(m[2])}</span></label>`:""}).join("")}</div>`}
  return h}}
@@ -3640,7 +3642,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="36";
+const KVER="37";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -3975,10 +3977,8 @@ setInterval(kRemTick,20000);document.addEventListener("visibilitychange",()=>{if
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{const id=e.data&&e.data.kOpen;if(id&&ST.items.get(id))setTimeout(()=>openComposer({id}),200)});
 {const p=new URLSearchParams(location.search).get("open");if(p)setTimeout(()=>{if(ST.items.get(p))openComposer({id:p});try{history.replaceState(kHs(),"",location.pathname+location.hash)}catch(_){}},1500)}
 /* Aujourd'hui : rappels à venir aujourd'hui (inséré sous l'en-tête après l'affichage) */
-function kRemBox(){if(U.view!=="today")return;const v=$("#view");if(!v||v.querySelector(".krem"))return;const t1=+today0()+864e5;const L=[...ST.items.values()].filter(i=>i.remindAt&&!i.reminded&&!i.deletedAt&&+new Date(i.remindAt)<t1).sort((a,b)=>new Date(a.remindAt)-new Date(b.remindAt));if(!L.length)return;
- const html=`<div class="krem"><div class="lbl2" style="margin-top:0">🔔 Rappels du jour</div>${L.map(i=>`<button class="krem-r" data-open="${i.id}"><b>${hm(new Date(i.remindAt))}</b><span>${esc(i.title||"Note")}</span></button>`).join("")}</div>`;
- const hd=v.querySelector(".hdr");if(hd)hd.insertAdjacentHTML("afterend",html);else v.insertAdjacentHTML("afterbegin",html)}
-{const _r17b=render;render=function(){_r17b.apply(this,arguments);try{kRemBox()}catch(_){}}}
+/* v37 : kRemBox archivé dans patch/old/v37-retires.js */
+
 
 /* ================= v18 : capture en 3 s + appli calme ================= */
 const kCoarse=()=>matchMedia("(pointer:coarse)").matches;
@@ -4040,22 +4040,9 @@ document.addEventListener("click",async e=>{const x=e.target.closest&&e.target.c
  c.whenOff=r.label;x.hidden=true;x._r=null;toast("📅 "+r.label+(r.hasTime&&r.due>Date.now()?" · rappel posé":""))},true);
 
 /* [I] Aujourd'hui calme : un bloc « Maintenant » sous Écrire (en retard, aujourd'hui, rappels), un seul « Reprendre » */
-kRemBox=function(){};
-function kNowBox(){if(U.view!=="today")return;const v=$("#view");if(!v||v.querySelector(".know"))return;
- const grps=[...v.children].filter(e=>e.classList.contains("grp"));
- const take=g=>{if(!g)return null;const n=g.nextElementSibling;return [g,n&&n.classList.contains("list")?n:null]};
- const late=take(grps.find(g=>g.classList.contains("late")));
- const tod=take(grps.find(g=>/^aujourd'hui/i.test(g.textContent.trim())));
- const rep=take(grps.find(g=>/Reprendre o/.test(g.textContent)));if(rep)rep.forEach(e=>e&&e.remove());
- const seen=new Set([late,tod].flatMap(x=>x&&x[1]?[...x[1].querySelectorAll("[data-open]")].map(e=>e.dataset.open):[]));
- const t1=+today0()+864e5;const R=[...ST.items.values()].filter(i=>i.remindAt&&!i.reminded&&!i.deletedAt&&i.status!=="done"&&+new Date(i.remindAt)<t1&&!seen.has(i.id)).sort((a,b)=>new Date(a.remindAt)-new Date(b.remindAt));
- const nL=late&&late[1]?late[1].querySelectorAll(":scope > *").length:0,nT=tod&&tod[1]?tod[1].querySelectorAll(":scope > *").length:0;
- if(!nL&&!nT&&!R.length){[late,tod].forEach(x=>x&&x.forEach(e=>e&&e.remove()));return}
- const box=document.createElement("section");box.className="know";box.innerHTML=`<div class="know-h"><span>Maintenant</span><b>${nL+nT+R.length}</b></div>`;
- [late,tod].forEach(x=>{if(x&&x[1]&&x[1].children.length){box.appendChild(x[0]);box.appendChild(x[1])}else if(x)x.forEach(e=>e&&e.remove())});
- if(R.length)box.insertAdjacentHTML("beforeend",`<div class="grp">Rappels</div><div class="krem-l">${R.map(i=>`<button class="krem-r" data-open="${i.id}"><b>${hm(new Date(i.remindAt))}</b><span>${esc(i.title||"Note")}</span></button>`).join("")}</div>`);
- const w=v.querySelector(".writebtn");if(w)w.after(box);else v.prepend(box)}
-{const _r18=render;render=function(){_r18.apply(this,arguments);try{kNowBox()}catch(_){}}}
+
+/* v37 : kNowBox archivé dans patch/old/v37-retires.js */
+
 
 /* [I] Notes allégées : le + de la barre du bas suffit ; il range dans le projet filtré (idée 118 conservée) */
 {const _ocN=openComposer;openComposer=function(o={}){if(!o.id&&o.space===undefined&&U.view==="notes"&&U.nsp)o={...o,space:U.nsp};return _ocN(o)}}
@@ -4202,11 +4189,8 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 /* Notes : les dossiers ont leur page, ils ne s'affichent pas dans Notes */
 {const _vn19=V.notes;V.notes=()=>{const L=achList();L.forEach(i=>{i.__ad=i.deletedAt;i.deletedAt="__ach"});try{return _vn19()}finally{L.forEach(i=>{i.deletedAt=i.__ad||null;delete i.__ad})}}}
 /* Aujourd'hui : « À faire signer » dans Maintenant */
-function achNowRow(){if(U.view!=="today")return;const v=$("#view");if(!v||v.querySelector(".know-sign"))return;const q=achSignQueue();const names=Object.keys(q);if(!names.length)return;
- let k=v.querySelector(".know");if(!k){k=document.createElement("section");k.className="know";k.innerHTML=`<div class="know-h"><span>Maintenant</span><b>0</b></div>`;const w=v.querySelector(".writebtn");if(w)w.after(k);else v.prepend(k)}
- const n=Object.values(q).flat().length;const hd=k.querySelector(".know-h b");if(hd)hd.textContent=String((+hd.textContent||0)+new Set(Object.values(q).flat().map(i=>i.id)).size);
- k.querySelector(".know-h").insertAdjacentHTML("afterend",`<button class="know-sign" data-nav="achats"><b>À faire signer</b><span>${names.sort((a,b)=>q[b].length-q[a].length).map(nm=>esc(nm)+" ("+q[nm].length+")").join(" · ")}</span></button>`)}
-{const _r19=render;render=function(){_r19.apply(this,arguments);try{achNowRow()}catch(_){}}}
+/* v37 : achNowRow archivé dans patch/old/v37-retires.js */
+
 
 /* ================= v20 : design Atelier + bugs du robot ================= */
 /* [B] émojis d'interface → icônes fines (règle de design). Le texte de l'utilisateur n'est jamais touché. */
@@ -4225,7 +4209,7 @@ const K20_ICON={
  "📥":K20_SVG('<path d="M4 13h4l1.5 2.5h5L16 13h4v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M12 4v8m-3-3 3 3 3-3"/>'),
  "⬇":K20_SVG('<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/>')
 };
-const K20_ANY=/(?![\u2713\u2714\u2717\u2715])[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F000}-\u{1F2FF}\u{231A}-\u{23FF}\u{25B6}\u{25C0}]\u{FE0F}?/gu;
+const K20_ANY=/(?![\u2713\u2714\u2717\u2715])[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F000}-\u{1F2FF}\u{231A}-\u{23FF}\u{25B6}\u{25C0}\u{25B8}\u{25BE}\u{21BA}]\u{FE0F}?/gu;
 const K20_USER=".ttl,.ncard-t,.ncard-s,.mdv,.cmp-t,.cmp-b,textarea,input,select,.krem-r span,.ach-rt b,.fbody,.pv,.cmp-pv,[contenteditable]";
 function k20Clean(root){if(!root||!root.querySelectorAll)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const el=n.parentElement;if(!el||el.closest(K20_USER))return NodeFilter.FILTER_REJECT;K20_ANY.lastIndex=0;return K20_ANY.test(n.textContent)&&!/^[✓✔→←↻↺·•…]$/.test(n.textContent.trim())?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
  const L=[];let n;while(n=tw.nextNode())L.push(n);
@@ -4303,16 +4287,13 @@ function kWhy(it){const w=[];if(!it)return w;if(it.pinned)w.push({k:"pin",l:"Ép
  return w}
 function kChip(it,{skipTodo}={}){const k=kKind(it);if(!k)return "";const w=kWhy(it);const showK=!(skipTodo&&k.k==="todo");if(!showK&&!w.length)return "";
  return `<div class="kkind">${showK?`<span class="kk kk-${k.k}">${esc(k.l)}</span>`:""}${w.map(x=>`<span class="kw kw-${x.k}">${esc(x.l)}</span>`).join("")}</div>`}
-function kLabelAll(){const v=$("#view");if(!v)return;
- v.querySelectorAll(".ncard[data-open]").forEach(c=>{if(c.querySelector(".kkind"))return;const it=ST.items.get(c.dataset.open);const h=kChip(it);if(!h)return;const t=c.querySelector(".ncard-t");if(t)t.insertAdjacentHTML("beforebegin",h);else c.insertAdjacentHTML("afterbegin",h)});
+function kLabelAll(){const v=$("#view");if(!v||(U.view==="space"&&k37Own()))return;
+ v.querySelectorAll(".ncard[data-open]").forEach(c=>{if(c.querySelector(".kkind")||c.hasAttribute("data-k37row"))return;const it=ST.items.get(c.dataset.open);const h=kChip(it);if(!h)return;const t=c.querySelector(".ncard-t");if(t)t.insertAdjacentHTML("beforebegin",h);else c.insertAdjacentHTML("afterbegin",h)});
  v.querySelectorAll(".body[data-open]").forEach(b=>{if(b.querySelector(".kkind"))return;const it=ST.items.get(b.dataset.open);const h=kChip(it,{skipTodo:true});if(!h)return;const t=b.querySelector(".ttl");if(t)t.insertAdjacentHTML("beforebegin",h);else b.insertAdjacentHTML("afterbegin",h)})}
 {const _r22=render;render=function(){_r22.apply(this,arguments);try{kLabelAll()}catch(e){}}}
 /* « Reprendre » → « Tes dernières notes » : seulement de vraies notes (notes et réunions), pas les trucs à faire ni les mails */
-function kRecent(){if(U.view!=="today")return;const v=$("#view");if(!v)return;const g=[...v.querySelectorAll(".grp")].find(x=>x.textContent.trim()==="Reprendre");if(!g)return;const strip=g.nextElementSibling;
- g.textContent="Tes dernières notes";if(!strip||!strip.classList.contains("nrow"))return;
- strip.querySelectorAll("[data-open]").forEach(c=>{const k=kKind(ST.items.get(c.dataset.open));if(!k||!["note","meet"].includes(k.k))c.remove()});
- if(!strip.querySelector("[data-open]")){g.remove();strip.remove()}}
-{const _r22b=render;render=function(){_r22b.apply(this,arguments);try{kRecent();kLabelAll()}catch(e){}}}
+/* v37 : kRecent archivé dans patch/old/v37-retires.js */
+{const _r22b=render;render=function(){_r22b.apply(this,arguments);try{kLabelAll()}catch(e){}}}
 /* [B] Réglages › Couleur : choix « Encre » (retour à l'origine) en premier, plus d'or ni d'or rose */
 {const drop=new Set(["#C9A96E","#C99A8E"]);for(let i=ACCENTS.length-1;i>=0;i--)if(drop.has(ACCENTS[i][0]))ACCENTS.splice(i,1)}
 {const _vs22=V.settings;V.settings=()=>_vs22().replace(/(<div class="lbl2">Couleur<\/div><div class="pick">)/,`$1<button class="sw sw-ink ${ST.settings.accent?"":"on"}" data-accink="1" title="Encre (d'origine)" aria-label="Encre (d'origine)"></button>`)}
@@ -4381,7 +4362,7 @@ function k24After(){const v=$("#view");if(!v)return;
  /* 13 : l'étiquette « Aujourd'hui / Demain » suffit : seulement l'heure */
  v.querySelectorAll(".body").forEach(b=>{if(!b.querySelector(".kw-today,.kw-soon"))return;const m=b.querySelector(".meta .m");if(m&&/^(Aujourd'hui|Demain)( · )?/.test(m.textContent)){const r=m.textContent.replace(/^(Aujourd'hui|Demain)( · )?/,"");if(r)m.textContent=r;else m.remove()}});
  /* 17 et 18 : Notes */
- if(U.view==="notes"){v.querySelectorAll(".kk-note").forEach(e=>{const k=e.parentElement;e.remove();if(k&&!k.children.length)k.remove()});
+ if(U.view==="notes"&&!k37Own()){v.querySelectorAll(".kk-note").forEach(e=>{const k=e.parentElement;e.remove();if(k&&!k.children.length)k.remove()});
   if(!U.nq)v.querySelectorAll(".ncard[data-open] .ncard-s").forEach(s=>{const it=ST.items.get(s.closest(".ncard").dataset.open);if(!it||!/\[[ xX]\]/.test(it.body||""))return;const cs=checkStats(it.body);const rest=String(it.body).split("\n").filter(l=>!/^\s*[-*]\s+\[[ xX]\]/.test(l)).join(" ").replace(/^#+\s*/gm,"").replace(/\s+/g," ").trim().slice(0,120);s.textContent=(rest?rest+" · ":"")+k24Plural(cs.t,"case","cases")+" · "+k24Plural(cs.d,"faite","faites")})}
  /* 20 et 35 : « Sélectionner » rangé dans ⋯ */
  v.querySelectorAll('.hdr [data-act="selmode"]').forEach(b=>{if(b.closest(".kmore"))return;const d=document.createElement("details");d.className="kmore";d.innerHTML=`<summary class="btn" title="Autres actions">⋯</summary><div class="kmore-m"></div>`;b.replaceWith(d);d.querySelector(".kmore-m").appendChild(b)});
@@ -4566,31 +4547,7 @@ function k27NowCount(){if(U.view==="today"){const h=document.querySelector("#vie
   const S=typeof achSignQueue==="function"?new Set(Object.values(achSignQueue()).flat().map(i=>i.id)).size:0;return L+T+S}catch(e){return 0}}
 function k27SideToday(){const ct=document.querySelector('#side .nav[data-nav="today"] .ct');if(ct)ct.textContent=k27NowCount()||""}
 const K27_WIDE=matchMedia("(min-width:1200px)");try{K27_WIDE.addEventListener("change",()=>{if(U.view==="today")render()})}catch(e){}
-function k27Today(){if(U.view!=="today")return;const v=$("#view");if(!v||v.dataset.k27t===String(U.k27tick))return;
- /* en-tête : « Tâches du jour 0/2 » + barre fine (l'anneau était illisible), phrase de la journée */
- /* [B263] les tâches du jour comptent aussi le retard (même total que « Maintenant ») */
- const tt=items().filter(i=>i.type==="task"&&i.due&&diffD(i.due)<=0&&(open_(i)||(i.status==="done"&&i.doneAt&&diffD(i.doneAt)===0))),dn=tt.filter(i=>i.status==="done").length;
- const rw=v.querySelector(".hdr .ringw");const act=v.querySelector(".hdr .act");
- if(rw)rw.remove();if(act&&tt.length&&!act.querySelector(".k27prog"))act.insertAdjacentHTML("beforeend",`<button class="k27prog" data-nav="tasks" title="Voir les tâches"><span class="k27prog-t"><span>Tâches du jour</span><b>${dn}/${tt.length}</b></span><i><em style="width:${Math.round(dn/tt.length*100)}%"></em></i></button>`);
- const nL=items().filter(i=>i.type==="task"&&open_(i)&&i.due&&diffD(i.due)<0).length,nT=items().filter(i=>i.type==="task"&&open_(i)&&i.due&&diffD(i.due)===0).length;const db=v.querySelector(".hdr .date-big");
- if(db&&!v.querySelector(".k27day"))db.insertAdjacentHTML("afterend",`<p class="k27day">${nT||nL?(nT?k27Plural(nT,"tâche aujourd'hui","tâches aujourd'hui"):"")+(nT&&nL?", ":"")+(nL?(nL===1?"1 en retard":nL+" en retard"):""):"Rien d'urgent aujourd'hui"}.</p>`);
- /* Maintenant : une seule liste (les groupes sont des intertitres, pas des cartes) */
- const k=v.querySelector(".know");if(k&&!k.querySelector(".k27now")){const box=document.createElement("div");box.className="k27now";[...k.children].filter(c=>!c.classList.contains("know-h")).forEach(c=>box.appendChild(c));k.appendChild(box);
-  box.querySelectorAll(".m.late").forEach(m=>{m.textContent=m.textContent.replace(/^\s*En retard\s*·\s*/,"il y a ")})}
- /* « Brief » devient « Le point du jour », sans étincelle ; « Dans la Boîte » devient « À ranger » */
- const bh=v.querySelector(".brief h3");if(bh)bh.textContent="Le point du jour";
- /* [B262] plus de « vider la Boîte » (jargon, et faux quand rien n'est à ranger) */
- const bp=v.querySelector(".brief p");if(bp&&/Boîte/.test(bp.innerHTML)){let ib=0;try{ib=counts().inbox||0}catch(e){}bp.innerHTML=bp.innerHTML.replace(/\s*C'est vendredi\s*:\s*pense à vider la Boîte\.?/,ib?" C'est vendredi : pense à ranger ce qui traîne.":"").replace(/la Boîte/g,"À ranger")}
- /* [B271] « À faire signer » en fin de Maintenant, avec le nom du dossier */
- const ks=v.querySelector(".k27now .know-sign");if(ks&&!ks.dataset.k27){ks.dataset.k27="1";try{const q=achSignQueue();const parts=Object.keys(q).map(nm=>{const L=[...new Map(q[nm].map(i=>[i.id,i])).values()];return esc(nm)+" · "+(L.length===1?esc(L[0].title||"Dossier"):L.length+" dossiers")});const sp2=ks.querySelector("span");if(sp2&&parts.length)sp2.innerHTML=parts.join("<br>")}catch(e){}ks.parentElement.appendChild(ks)}
- /* [B277] champ Écrire : la touche C à droite (PC) au lieu d'une phrase */
- const ws=v.querySelector(".writebtn .wb-s");if(ws&&!ws.querySelector("kbd"))ws.innerHTML="<kbd>C</kbd>";
- v.querySelectorAll(".brief .stat span").forEach(s=>{if(/Boîte/.test(s.textContent))s.textContent="À ranger"});
- /* PC large : deux colonnes, Maintenant à gauche, le reste à droite (même ordre de lecture au téléphone) */
- if(K27_WIDE.matches&&k&&!v.querySelector(".k27cols")){const cols=document.createElement("div");cols.className="k27cols";const c1=document.createElement("div"),c2=document.createElement("div");c1.className="k27c1";c2.className="k27c2";
-  let n=k.nextElementSibling;c1.appendChild(k);const rest=[];while(n){rest.push(n);n=n.nextElementSibling}rest.forEach(e=>c2.appendChild(e));cols.appendChild(c1);cols.appendChild(c2);
-  const w=v.querySelector(".writebtn");if(w)w.after(cols);else v.appendChild(cols)}
- v.dataset.k27t=String(U.k27tick)}
+/* v37 : k27Today archivé dans patch/old/v37-retires.js */
 /* ===== tâche 5 : Écrire ===== */
 /* [B192] titre sur plusieurs lignes : zone d'une ligne qui grandit (Entrée va au texte, pas de retour à la ligne) */
 function k27Grow(t){if(!t)return;t.style.height="auto";t.style.height=t.scrollHeight+"px"}
@@ -4667,16 +4624,11 @@ function k27Meeting(){if(U.view!=="meeting")return;const v=$("#view");if(!v)retu
  const ch=v.querySelector(".k24msp");if(ch&&!ch.querySelector("[data-k27proj]")){const ms=$("#msp");ch.innerHTML=k27ProjPick({id:"msp-sel",value:ms&&ms.value||null})}}
 /* ===== tâche 7 : listes ===== */
 /* [B201] filtres de Notes : 3 projets en puces (passent à la ligne) + « Autres… (N) » pour tout le reste (D52) */
-function k27NoteFilters(){if(U.view!=="notes")return;const f=document.querySelector("#view .nfil");if(!f||f.dataset.k27)return;f.dataset.k27="1";
- const chips=[...f.querySelectorAll(".tool[data-nsp]")].filter(c=>c.dataset.nsp);const keep=chips.slice(0,innerWidth<=820?2:3);const act=chips.find(c=>c.dataset.nsp===U.nsp);if(act&&!keep.includes(act))keep.push(act);
- const all=spaces().filter(s=>!s.deletedAt&&s.kind!=="archive");const rest=all.filter(s=>!keep.some(k=>k.dataset.nsp===s.id));chips.filter(c=>!keep.includes(c)).forEach(c=>c.remove());
- /* [B284] nom de projet long : coupé avec « … » (nom entier au survol) pour garder 2 lignes */
- keep.forEach(c=>{const tn=[...c.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(!tn)return;const s=document.createElement("span");s.className="k27nm";s.textContent=tn.nodeValue.trim();c.title=s.textContent;tn.replaceWith(s)});
- if(rest.length)f.insertAdjacentHTML("beforeend",`<label class="tool k27more-f">Autres… (${rest.length})${k27Icon("down")}<select data-k27more aria-label="Autres projets"><option value="">Autres projets</option>${rest.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></label>`)}
+/* v37 : k27NoteFilters archivé dans patch/old/v37-retires.js */
 document.addEventListener("change",e=>{const s=e.target;if(!s||!s.matches||!s.matches("select[data-k27more]"))return;if(!s.value)return;U.nsp=s.value;render()});
 /* [B205] aperçus : puces • et cases ☐ ☑ au lieu de « - » et « - [ ] » */
 function k27Snip(b){return String(b||"").split("\n").map(l=>l.replace(/^#+\s*/,"").replace(/^>\s*\S*\s*/,"").replace(/^\s*[-*] \[ \]\s*/,"☐ ").replace(/^\s*[-*] \[[xX]\]\s*/,"☑ ").replace(/^\s*[-*] /,"• ").replace(/\|/g," ")).join(" ").replace(/\s+/g," ").trim().slice(0,160)}
-function k27Previews(){const v=$("#view");if(!v||U.nq)return;v.querySelectorAll(".ncard[data-open] .ncard-s").forEach(s=>{const it=ST.items.get(s.closest(".ncard").dataset.open);if(!it||!it.body)return;
+function k27Previews(){const v=$("#view");if(!v||U.nq||k37Own())return;v.querySelectorAll(".ncard[data-open] .ncard-s").forEach(s=>{const it=ST.items.get(s.closest(".ncard").dataset.open);if(!it||!it.body)return;
  if(/\[[ xX]\]/.test(it.body)){const cs=checkStats(it.body);const rest=k27Snip(String(it.body).split("\n").filter(l=>!/^\s*[-*]\s+\[[ xX]\]/.test(l)).join("\n")).slice(0,120);s.textContent=(rest?rest+" · ":"")+k24Plural(cs.t,"case","cases")+" · "+k24Plural(cs.d,"faite","faites")}
  else s.textContent=k27Snip(it.body)})} /* v24 n°17 gardé : une note à cases montre « 2 cases · 1 faite » */
 /* [B203] Tâches, tri « Échéance » : groupes En retard / Aujourd'hui / Cette semaine / Plus tard / Sans date */
@@ -4759,7 +4711,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 /* avatars : fond assombri sous la lettre blanche (≥ 4,5:1, le voile ::after n'est plus utilisé) */
 function k27Avatars(root){if(!root)return;root.querySelectorAll(".av").forEach(a=>{if(a.dataset.k27)return;const m=getComputedStyle(a).backgroundColor.match(/\d+(\.\d+)?/g);if(!m||m.length<3)return;const k=.7;a.style.backgroundColor=`rgb(${Math.round(m[0]*k)},${Math.round(m[1]*k)},${Math.round(m[2]*k)})`;a.style.color="#fff";a.dataset.k27="1"})}
 U.k27tick=0;
-{const _r27=render;render=function(){U.k27tick=(U.k27tick||0)+1;const r=_r27.apply(this,arguments);try{k27Today();k27Meeting();k27NoteFilters();k27Previews();k27Lists();k27Review();k27Screens();k27Avatars($("#view"));k27Dedupe();k27SidePlus();k27Empties();k27SideToday();k27Typo($("#view"))}catch(e){}return r}}
+{const _r27=render;render=function(){U.k27tick=(U.k27tick||0)+1;const r=_r27.apply(this,arguments);try{k27Meeting();k27Previews();k27Lists();k27Review();k27Screens();k27Avatars($("#view"));k27Dedupe();k27SidePlus();k27Empties();k27SideToday();k27Typo($("#view"))}catch(e){}return r}}
 {let pend=false;const mo=new MutationObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;try{k27Typo($("#drawer"));k27Typo($("#toast"))}catch(e){}})});["#drawer","#toast"].forEach(s=>{const el=$(s);if(el)mo.observe(el,{childList:true,subtree:true})})}
 
 /* ===== v28 : écrire long sans défiler, sujets, onglets ===== */
@@ -5078,7 +5030,7 @@ function k32Card(){if(U.view!=="today")return;const v=$("#view");if(!v||v.queryS
  const L=k32Subjects();if(!L.length)return;const h=v.querySelector(".hdr");if(!h)return;let html;
  if(!ST.settings.k32done)html=`<div class="k32card"><div><b>J'ai trouvé ${L.length===1?"1 sujet":L.length+" sujets"} dans tes notes</b><span>${esc(L.slice(0,3).map(s=>s.name).join(", "))}${L.length>3?"…":""}</span></div><div class="k32card-a"><button class="btn pri" data-nav="ordre">Mettre de l'ordre</button><button class="tool" data-k32later>Plus tard</button></div></div>`;
  else{const s=L[0];html=`<div class="k32card"><div><b>Nouveau sujet : ${esc(s.name)}</b><span>${s.notes.length} notes en parlent</span></div><div class="k32card-a"><button class="btn pri" data-nav="ordre">Voir</button><button class="tool" data-k32ign="${esc(s.key)}">Ignorer</button></div></div>`}
- h.insertAdjacentHTML("afterend",html)}
+ if(k37Own())html=`<div class="k37inst">${html}</div>`;h.insertAdjacentHTML("afterend",html)}
 function k32CarnetBtn(){if(U.view!=="carnet")return;const v=$("#view");if(!v||v.querySelector('[data-nav="ordre"]'))return;if(!k32Subjects().length)return;const a=v.querySelector(".hdr .act")||v.querySelector(".hdr");if(a)a.insertAdjacentHTML("afterbegin",`<button class="tool" data-nav="ordre">Mettre de l'ordre</button>`)}
 {const _r32=render;render=function(){const r=_r32.apply(this,arguments);try{k32Card();k32CarnetBtn()}catch(e){}return r}}
 
@@ -5172,27 +5124,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.k34pick){const sid=t.dataset.k34pick;try{cmpSave(false)}catch(x){}k34Patch(id,it=>({...it,links:[...new Set([...(it.links||[]),sid])],noLink:(it.noLink||[]).filter(x=>x!==sid)}));const box=$("#k34also");box&&delete box.dataset.h;k34Also();toast("Liée à "+((sp(sid)||{}).name||"ce projet"))}},true);
 
 /* ---------- T3 [B329] page Projet simple ---------- */
-function k34Space(){if(U.view!=="space")return;const v=$("#view");if(!v)return;const s=sp(U.space);if(!s)return;const hdr=v.querySelector(".hdr");if(!hdr||hdr.dataset.k34)return;hdr.dataset.k34="1";
- if(hdr){const kind=hdr.querySelector(".hdr>div>.sub");if(kind&&kind.querySelector(".dot"))kind.remove();const h1=hdr.querySelector("h1");if(h1&&!h1.querySelector(".dot"))h1.insertAdjacentHTML("afterbegin",`<span class="dot k34dot" style="background:${s.color}"></span>`);
-  const act=hdr.querySelector(".act");if(act){let m=act.querySelector("details.kmore");if(!m){m=document.createElement("details");m.className="kmore";m.innerHTML=`<summary class="btn" title="Autres actions">⋯</summary><div class="kmore-m"></div>`;act.appendChild(m)}
-   const mm=m.querySelector(".kmore-m");const ed=act.querySelector('[data-act="editspace"]');if(ed){ed.textContent="Modifier le projet";mm.prepend(ed)}
-   const seg=act.querySelector(".seg");if(seg){const board=U.spMode[s.id]==="board";seg.remove();mm.insertAdjacentHTML("beforeend",`<button class="btn" data-spm="${board?"list":"board"}">${board?"Voir en liste":"Voir en tableau"}</button>`)}
-   if(!mm.querySelector('[data-act="archsp"]')&&s.kind==="project")mm.insertAdjacentHTML("beforeend",`<button class="btn" data-act="archsp">Archiver le projet</button>`);
-   [...act.children].forEach(c=>{if(c!==m&&!c.matches("details"))mm.appendChild(c)})}}
- if(U.spMode[s.id]==="board")return;
- const its=items().filter(i=>i.space===s.id);const open=its.filter(i=>i.type==="task"&&open_(i)),late=open.filter(k34Late).length,done=its.filter(i=>i.type==="task"&&!open_(i)).length,nn=its.filter(i=>i.type!=="task").length;const men=(()=>{try{return k28Mentions(s.id).length}catch(e){return 0}})();
- const parts=[open.length?`<b>${open.length} à faire</b>${late?`, dont <span class="k34late">${late} en retard</span>`:""}`:"<b>Rien à faire</b>"];if(done)parts.push(`${done} faite${done>1?"s":""}`);if(nn)parts.push(`${nn} note${nn>1?"s":""}`);if(men)parts.push(`${men} mention${men>1?"s":""} ailleurs`);
- const where=`<div class="k34where"><div class="k34where-t">${parts.join(" · ")}</div>${open.length?"":`<input class="fld k34next" data-k34next="${s.id}" placeholder="Prochaine action…" enterkeyhint="done" aria-label="Prochaine action">`}${!open.length&&done?`<button class="tool" data-act="archsp">Projet terminé : archiver</button>`:""}</div>`;
- const card=[...v.querySelectorAll(":scope>.card")].find(c=>c.querySelector(".pline,.lbl2,.warnpill")||/prochaine action/i.test(c.textContent));
- if(card)card.outerHTML=where;else{const wb=v.querySelector(".writebtn");(wb||hdr)&&(wb||hdr).insertAdjacentHTML("afterend",where)}
- v.querySelectorAll(".kkind").forEach(k=>k.remove());
- v.querySelectorAll(":scope>.grp").forEach(g=>{const t=g.firstChild;if(t&&t.nodeType===3){if(/^Tâches/.test(t.textContent))t.textContent="À faire ";else if(/^Notes, décisions, réunions/.test(t.textContent))t.textContent="Notes"}});
- if(!open.length){const g=[...v.querySelectorAll(":scope>.grp")].find(g=>/^À faire/.test(g.textContent));if(g){const n=g.nextElementSibling;if(n&&n.classList.contains("empty"))n.remove();g.remove()}}
- /* notes : un extrait et l'état des cases */
- v.querySelectorAll(".item .body[data-open]").forEach(b=>{const it=ST.items.get(b.dataset.open);if(!it||it.type==="task")return;const m=b.querySelector(".meta");if(!m||m.querySelector(".k34ex"))return;const prog=m.querySelector(".prog");if(m.textContent.trim()&&!prog)return;
-  const first=String(it.body||"").split("\n").map(l=>k26Disp(l).trim()).find(l=>l&&!/^[☐☑]/.test(l));const cs=checkStats(it.body||"");const bits=[];if(first)bits.push(esc(first.slice(0,90)));if(cs.t&&!prog)bits.push(cs.d===cs.t?"Terminé":`${cs.t-cs.d} à faire`);if(!bits.length)return;if(prog)prog.insertAdjacentHTML("beforebegin",`<span class="m k34ex">${bits.join(" · ")}</span>`);else m.innerHTML=`<span class="m k34ex">${bits.join(" · ")}</span>`});
- /* Terminé : replié */
- const tg=[...v.querySelectorAll(":scope>.grp")].find(g=>/^Terminé/.test(g.textContent));if(tg&&tg.nextElementSibling){const list=tg.nextElementSibling;const d=document.createElement("details");d.className="k34done";d.innerHTML=`<summary class="grp">${tg.innerHTML}</summary>`;tg.before(d);d.appendChild(list);tg.remove()}}
+/* v37 : k34Space archivé dans patch/old/v37-retires.js */
 document.addEventListener("keydown",e=>{const t=e.target;if(!t||!t.matches||!t.matches("[data-k34next]")||e.key!=="Enter"||e.isComposing)return;e.preventDefault();const title=t.value.trim();if(!title)return;
  putItem(newItem({type:"task",status:"todo",title:title.slice(0,200),space:t.dataset.k34next}));render();toast("Prochaine action ajoutée")},true);
 
@@ -5215,8 +5147,7 @@ function k34Carnet(){if(U.view!=="carnet")return;const v=$("#view");if(!v)return
  const h=c.querySelector("h4");if(!h)return;h.insertAdjacentHTML("afterend",`<span class="k34st">${open.length?`${open.length} à faire${late?` · <span class="k34late">${late} en retard</span>`:""}`:"Rien à faire"}</span>`)})}
 
 /* ---------- T6 [B332] Notes : fini ou pas, d'un coup d'œil ---------- */
-function k34Notes(){if(U.view!=="notes")return;const v=$("#view");if(!v)return;v.querySelectorAll(".ncard[data-open]").forEach(c=>{if(c.querySelector(".k34fin"))return;const it=ST.items.get(c.dataset.open);if(!it||!/\[[ xX]\]/.test(it.body||""))return;const cs=checkStats(it.body);if(!cs.t)return;
- const fin=cs.d===cs.t;const at=c.querySelector(".ncard-s")||c.lastElementChild;at&&at.insertAdjacentHTML("afterend",`<span class="k34fin ${fin?"ok":""}">${fin?"Terminé":`${cs.t-cs.d} à faire`}</span>`)})}
+/* v37 : k34Notes archivé dans patch/old/v37-retires.js */
 
 /* ---------- T7 [B333] Tâches : la date en un geste ---------- */
 function k34Day(v){const d=today0();if(v==="tom")d.setDate(d.getDate()+1);else if(v==="mon"){const w=d.getDay();d.setDate(d.getDate()+((8-w)%7||7))}d.setHours(9,0,0,0);return iso(d)}
@@ -5234,17 +5165,13 @@ function k34Side(){const S=$("#side");if(!S)return;const L=[...S.querySelectorAl
  const cnt=n=>{const c=n.querySelector(".ct");return c?+c.textContent.trim()||0:0};const sorted=L.slice().sort((a,b)=>(cnt(b)>0)-(cnt(a)>0)||a.textContent.trim().localeCompare(b.textContent.trim(),"fr"));
  if(sorted.every((n,i)=>n===L[i]))return;const after=L[L.length-1].nextSibling;sorted.forEach(n=>par.insertBefore(n,after))}
 
-{const _r34=render;render=function(){const r=_r34.apply(this,arguments);for(const f of [k34Space,k34Carnet,k34Notes,k34Chips,k34Card,k34Side])try{f()}catch(e){}return r}}
+{const _r34=render;render=function(){const r=_r34.apply(this,arguments);for(const f of [k34Carnet,k34Chips,k34Card,k34Side])try{f()}catch(e){}return r}}
 {const _rs34=renderSide;renderSide=function(){const r=_rs34.apply(this,arguments);try{k34Side()}catch(e){}return r}}
 
 /* ===== v35 « lot 2 » : chaque écran dit une chose une fois, et dit où on en est (registre 336-345) ===== */
 
 /* [B336] Notes : « 2 cases · 1 faite », « 1 à faire » et « 1/2 » disaient trois fois la même chose → seule la pastille reste */
-function k35Notes(){if(U.view!=="notes")return;const v=$("#view");if(!v)return;
- v.querySelectorAll(".ncard[data-open]").forEach(c=>{if(!c.querySelector(".k34fin"))return;const s=c.querySelector(".ncard-s"),m=c.querySelector(".ncard-m");
-  if(s&&/· \d+ cases? · \d+ faites?$|^\d+ cases? · \d+ faites?$/.test(s.textContent.trim())){const t=s.textContent.replace(/(^| · )\d+ cases? · \d+ faites?$/,"").trim();if(t)s.textContent=t;else s.remove()}
-  if(m){const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT);const T=[];while(w.nextNode())T.push(w.currentNode);T.forEach(n=>{if(/^\s*·?\s*\d+\/\d+\s*$/.test(n.textContent)){const prev=n.previousSibling;n.textContent="";if(prev&&prev.nodeType===3)prev.textContent=prev.textContent.replace(/\s*·\s*$/,"")}else if(/ · \d+\/\d+\s*$/.test(n.textContent))n.textContent=n.textContent.replace(/ · \d+\/\d+\s*$/,"")});m.querySelectorAll(".prog,.kicw").forEach(x=>x.remove())}});
- k35Fin(v)}
+/* v37 : k35Notes archivé dans patch/old/v37-retires.js */
 /* [B345] Notes : filtre « À finir » (notes qui ont encore des cases à cocher) */
 function k35Fin(v){const bar=v.querySelector(".nfil");if(!bar)return;let b=bar.querySelector("[data-k35fin]");
  const left=items().filter(i=>i.type!=="task"&&i.type!=="achat"&&/\[ \]/.test(i.body||"")).length;
@@ -5275,18 +5202,12 @@ function k35Search(){if(U.view!=="search")return;const r=$("#sres");if(!r)return
 /* [B340] Aujourd'hui : « Le point du jour » ne répète plus la phrase du haut ni les 4 chiffres ; il garde ce qui est nouveau (projet sans prochaine action…) */
 /* [B341] Aujourd'hui : « Priorités » ne recopie plus la liste « Maintenant » ; il reste « Choisir ma journée » */
 /* [B342] Aujourd'hui : « Tes dernières notes » montrent leur première ligne */
-function k35Today(){if(U.view!=="today")return;const v=$("#view");if(!v)return;
- const br=v.querySelector(".brief");if(br&&!br.dataset.k35){br.dataset.k35="1";const re=/^\s*\d+ en retard, \d+ pour aujourd'hui, \d+ relances? à faire\.\s*/;
-  [...br.querySelectorAll("p,div,span")].filter(e=>!e.children.length||[...e.childNodes].some(n=>n.nodeType===3&&re.test(n.textContent))).forEach(e=>{const f=e.firstChild;if(f&&f.nodeType===3&&re.test(f.textContent)){f.textContent=f.textContent.replace(re,"");if(!e.textContent.trim())e.remove()}})}
- const now=new Set([...v.querySelectorAll(".know .item[data-id]")].map(x=>x.dataset.id));
- v.querySelectorAll(".widg .wg").forEach(g=>{const L=[...g.querySelectorAll(".wi[data-open]")];if(!L.length||!/Priorités/.test((g.querySelector(".wl")||{}).textContent||""))return;
-  if(L.every(x=>now.has(x.dataset.open))&&!(ST.settings.myday&&ST.settings.myday.length)){L.forEach(x=>x.remove());if(!g.querySelector(".k35pr"))g.querySelector(".wl").insertAdjacentHTML("afterend",`<div class="k35pr">Choisis les 3 qui comptent vraiment aujourd'hui.</div>`)}});
- if(!(innerWidth>820&&v.querySelector(".k27c2 .nrow")))v.querySelectorAll(".nrow .ncard.sm[data-open]").forEach(c=>{if(c.querySelector(".ncard-s"))return;const it=ST.items.get(c.dataset.open);if(!it)return;const f=String(it.body||"").split("\n").map(l=>k26Disp(l).trim()).find(Boolean);if(f)c.querySelector(".ncard-t")?.insertAdjacentHTML("afterend",`<div class="ncard-s k35ex">${esc(f.slice(0,80))}</div>`)})}
+/* v37 : k35Today archivé dans patch/old/v37-retires.js */
 
 /* [B343] Tâches : une tâche « en attente » le dit, avec depuis quand */
 function k35Wait(){const v=$("#view");if(!v||!["tasks","today","carnet","space"].includes(U.view))return;v.querySelectorAll(".item[data-id] .body").forEach(b=>{if(b.querySelector(".k35w"))return;const it=ST.items.get(b.closest(".item").dataset.id);if(!it||it.status!=="waiting")return;
  if(/en attente/i.test(b.textContent.replace((it.title||""),"")))return;const d=it.waitingSince?Math.max(0,Math.round((Date.now()-new Date(it.waitingSince))/864e5)):null;const w=pp&&it.waitingOn?pp(it.waitingOn):null;
- const txt="En attente"+(w?" de "+esc(w.alias||w.name):"")+(d==null?"":d===0?" · depuis aujourd'hui":` · depuis ${d} j`);let m=b.querySelector(".meta");if(!m){m=document.createElement("div");m.className="meta";b.appendChild(m)}m.insertAdjacentHTML("afterbegin",`<span class="m k35w">${txt}</span>`)})}
+ const txt="En attente"+(w?" de "+esc(w.alias||w.name):"")+(d==null?"":d===0?" · depuis aujourd'hui":` · depuis ${d} j`);let m=b.querySelector(".meta");if(!m){m=document.createElement("div");m.className="meta";b.appendChild(m)}m.insertAdjacentHTML("afterbegin",`<span class="m k35w">${txt}</span>`);b.querySelectorAll(".waitc").forEach(x=>x.remove())/* v37 B378 : la phrase remplace la puce « ⏳ nom · N j » qui disait la même chose */})}
 
 /* [B344] note ouverte : un nom qui revient mais n'est pas encore un projet → « Jérôme ? En faire un projet » */
 {const _ka35=k34Also;k34Also=function(){_ka35.apply(this,arguments);try{const box=$("#k34also"),id=U.cmp&&U.cmp.id;if(!box||!id||box.querySelector(".k35sub"))return;
@@ -5295,7 +5216,7 @@ function k35Wait(){const v=$("#view");if(!v||!["tasks","today","carnet","space"]
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k35mk]");if(!t)return;e.preventDefault();e.stopPropagation();const key=t.dataset.k35mk;const d=(k32Subjects()||[]).find(x=>x.key===key);if(!d)return;
  try{cmpSave(false)}catch(x){}k32Apply([{key:d.key,name:d.name,keep:d.notes.map(n=>n.id),drop:[]}]);toast("Projet « "+d.name+" » créé : "+d.notes.length+" notes rangées");const box=$("#k34also");if(box){delete box.dataset.h;box.querySelectorAll(".k35sub").forEach(x=>x.remove())}try{k34Also()}catch(x){}},true);
 
-{const _r35=render;render=function(){const r=_r35.apply(this,arguments);for(const f of [k35Pills,k35Notes,k35Carnet,k35Today,k35Wait])try{f()}catch(e){}return r}}
+{const _r35=render;render=function(){const r=_r35.apply(this,arguments);for(const f of [k35Pills,k35Carnet,k35Wait])try{f()}catch(e){}return r}}
 
 /* ===== v36 « lot 3 » : savoir où on en est, et en avoir envie (registre 346-355) ===== */
 const k36Rel=d=>{if(!d)return "";const n=Math.round((Date.now()-new Date(d))/864e5);return n<=0?"aujourd'hui":n===1?"hier":n<30?`il y a ${n} j`:fmtDate(d)};
@@ -5315,11 +5236,7 @@ function k36Tasks(){if(U.view!=="tasks"||U.tSort!=="due")return;const v=$("#view
 
 /* [B349] Aujourd'hui : tout est fait → « Tout est fait pour aujourd'hui » */
 /* [B350] Aujourd'hui : les chiffres du point du jour s'ouvrent (En retard, Aujourd'hui → Tâches ; En attente → En attente de) */
-function k36Today(){if(U.view!=="today")return;const v=$("#view");if(!v)return;
- v.querySelectorAll(".brief .stat").forEach(s=>{if(s.dataset.nav)return;const t=(s.querySelector("span")||{}).textContent||"";const to=/En retard|Aujourd'hui/.test(t)?"tasks":/En attente/.test(t)?"waiting":"";if(!to)return;s.dataset.nav=to;s.setAttribute("role","button");s.tabIndex=0;s.classList.add("k36go")});
- if(v.querySelector(".k36win"))return;const open=items().filter(i=>i.type==="task"&&open_(i)&&i.status!=="waiting"&&i.status!=="inbox"&&i.due&&diffD(i.due)<=0).length;
- const doneT=items().filter(i=>i.type==="task"&&i.status==="done"&&i.doneAt&&diffD(i.doneAt)===0).length;if(open||!doneT)return;
- const at=v.querySelector(".know")||v.querySelector(".writebtn");at&&at.insertAdjacentHTML(at.classList.contains("know")?"afterbegin":"afterend",`<div class="k36win"><b>Tout est fait pour aujourd'hui.</b><span>${doneT} tâche${doneT>1?"s":""} bouclée${doneT>1?"s":""}. Le reste peut attendre demain.</span></div>`)}
+/* v37 : k36Today archivé dans patch/old/v37-retires.js */
 
 /* [B351] Recherche : résultats rangés « À faire », « Notes », « Terminé » */
 /* [B352] Recherche : une note montre sa première ligne ; une tâche finie est marquée « Fait » */
@@ -5335,9 +5252,7 @@ function k36Search(){if(U.view!=="search")return;const r=$("#sres");const q=$("#
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="sq")setTimeout(()=>{try{k36Search()}catch(x){}},0)});
 
 /* [B353] Projet : notes de la plus récemment modifiée à la plus ancienne, avec « modifiée hier » */
-function k36Space(){if(U.view!=="space")return;const v=$("#view");if(!v)return;const g=[...v.querySelectorAll(":scope>.grp")].find(x=>/^Notes/.test(x.textContent));const list=g&&g.nextElementSibling;if(!list||list.dataset.k36)return;list.dataset.k36="1";
- const rows=[...list.querySelectorAll(":scope>.rowx")];const at=r=>{const el=r.querySelector(".item[data-id]");const it=el&&ST.items.get(el.dataset.id);return it?new Date(it.updatedAt||it.createdAt).getTime():0};
- rows.sort((a,b)=>at(b)-at(a)).forEach(r=>{list.appendChild(r);const el=r.querySelector(".item[data-id]");const it=el&&ST.items.get(el.dataset.id);const b=r.querySelector(".body");if(!it||!b||b.querySelector(".k36rel"))return;let m=b.querySelector(".meta");if(!m){m=document.createElement("div");m.className="meta";b.appendChild(m)}m.insertAdjacentHTML("beforeend",`<span class="m k36rel">modifiée ${k36Rel(it.updatedAt||it.createdAt)}</span>`)})}
+/* v37 : k36Space archivé dans patch/old/v37-retires.js */
 
 /* [B354] Notes au téléphone : cartes plus compactes (CSS) */
 
@@ -5346,7 +5261,146 @@ function k36Carnet(){if(U.view!=="carnet")return;const v=$("#view");if(!v)return
  const score=c=>{const id=c.dataset.space;const o=items().filter(i=>i.space===id&&i.type==="task"&&open_(i));return o.some(i=>i.due&&diffD(i.due)<0)?0:o.length?1:2};
  byPar.forEach((L,p)=>{if(L.length<2)return;const S=L.map((c,i)=>[c,score(c),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);if(S.every((c,i)=>c===L[i]))return;const after=L[L.length-1].nextSibling;S.forEach(c=>p.insertBefore(c,after))})}
 
-{const _r36=render;render=function(){const r=_r36.apply(this,arguments);for(const f of [k36Tasks,k36Today,k36Search,k36Space,k36Carnet])try{f()}catch(e){}return r}}
+{const _r36=render;render=function(){const r=_r36.apply(this,arguments);for(const f of [k36Tasks,k36Search,k36Carnet])try{f()}catch(e){}return r}}
+
+/* ===== v37 « Simple » : Aujourd'hui, Notes, Projet et Note ouverte refaits, plafond de boutons (spec 2026-12-05-v37-simple) ===== */
+
+/* Un écran rendu par v37 porte .k37 sur sa fonction V[...] : les anciens post-traitements de render s'arrêtent alors net. */
+function k37Own(){const f=V[U.view];return !!(f&&f.k37)}
+const K37_CMP=true;
+
+/* Menu ⋯ commun. Chaque entrée garde l'attribut d'action d'origine (data-act, data-nav…) : les écouteurs existants agissent sans changement.
+   Fermeture au clic dehors (B v24) et après un choix (B v25) : déjà assurées pour details.kmore. */
+function k37Menu(id,groups){const G=groups.map(g=>({...g,items:(g.items||[]).filter(Boolean)})).filter(g=>g.items.length);if(!G.length)return "";
+ return `<details class="kmore k37m" data-k37m="${esc(id)}"><summary class="btn k37m-b" aria-label="Plus d'options" title="Plus d'options">⋯</summary><div class="kmore-m k37m-l">${G.map(g=>`<div class="k37m-g${g.danger?" k37m-del":""}">${g.t?`<div class="k37m-t">${esc(g.t)}</div>`:""}${g.items.map(i=>`<button class="tool" ${i.attrs}>${esc(i.label)}</button>`).join("")}</div>`).join("")}</div></details>`}
+const k37Sp=()=>spaces().filter(s=>s.kind!=="archive"&&!s.archived);
+const k37Hl=s=>{const e=esc(s);const q=U.nq||"";if(q.length<2)return e;const r=new RegExp("("+esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");return e.replace(r,"<mark>$1</mark>")};
+const k37Snip=b=>k27Snip(String(b||"").split("\n").filter(l=>!/^\s*[-*]\s+\[[ xX]\]/.test(l)).join("\n")).slice(0,120);
+/* étiquette « ce que c'est / pourquoi ça compte » (v22), sans « Note » pour une note */
+function k37Kind(it){const k=kKind(it);const w=kWhy(it);const show=k&&k.k!=="note";if(!show&&!w.length)return "";return `<div class="kkind">${show?`<span class="kk kk-${k.k}">${esc(k.l)}</span>`:""}${w.map(x=>`<span class="kw kw-${x.k}">${esc(x.l)}</span>`).join("")}</div>`}
+
+/* ---------- Notes ---------- */
+function k37NoteCard(i,ns){const s=ns===true?null:sp(i.space);const cs=checkStats(i.body||"");const ex=i.body?k37Snip(i.body):"";
+ return `<div class="ncard${i.pinned?" pin":""}" data-open="${i.id}" data-k37row role="button" tabindex="0">${k37Kind(i)}<div class="ncard-t">${k37Hl(i.title||"(sans titre)")}</div>${ex?`<div class="ncard-s">${k37Hl(ex)}</div>`:""}${cs.t?`<span class="k34fin${cs.d===cs.t?" ok":""}">${cs.d===cs.t?"Terminé":`${cs.t-cs.d} à faire`}</span>`:""}<div class="ncard-m">${s?`<span class="dot" style="background:${s.color}"></span>${esc(s.name)} · `:""}${i.type!=="note"&&T_TYPE[i.type]?T_TYPE[i.type]+" · ":""}${fmtRel(i.updatedAt||i.createdAt)}</div></div>`}
+function k37NoteList(){const q=nn(U.nq);const ach=new Set((typeof achList==="function"?achList():[]).map(i=>i.id));
+ return [...ST.items.values()].filter(i=>!i.deletedAt&&i.type!=="task"&&i.type!=="event"&&i.type!=="achat"&&!ach.has(i.id)&&(U.narch?i.archived:!i.archived)&&(!U.nsp||i.space===U.nsp)&&(!U.k35fin||/\[ \]/.test(i.body||""))&&(!q||nn(i.title+" "+(i.body||"")+" "+((sp(i.space)||{}).name||"")).includes(q)))}
+function k37Notes(){const all=k37NoteList();const dt=i=>new Date(i.updatedAt||i.createdAt);
+ all.sort(U.nsort==="az"?(a,b)=>String(a.title||"").localeCompare(String(b.title||""),"fr"):(a,b)=>dt(b)-dt(a));
+ const L=k37Sp();const narch=[...ST.items.values()].filter(i=>i.archived&&!i.deletedAt&&i.type!=="task").length;
+ const left=items().filter(i=>i.type!=="task"&&i.type!=="achat"&&!i.archived&&/\[ \]/.test(i.body||"")).length;
+ const menu=k37Menu("notes",[{items:[{attrs:'data-nsort="1"',label:U.nsort==="az"?"Trier par date":"Trier de A à Z"},left||U.k35fin?{attrs:"data-k35fin",label:U.k35fin?"Tout voir":`À finir (${left})`}:null,narch||U.narch?{attrs:'data-narch="1"',label:U.narch?"Retour aux notes":`Archives (${narch})`}:null]}]);
+ const what=[U.narch?"Archives":"",U.k35fin?"À finir":"",U.nsort==="az"?"de A à Z":""].filter(Boolean);
+ const sub=`${all.length} note${all.length>1?"s":""}${what.length?" · "+what.join(" · "):""}`;
+ let body="";if(!all.length)body=`<div class="empty"><b>${U.nq||U.nsp||U.k35fin||U.narch?"Rien trouvé.":"Pas encore de note."}</b>${U.nq||U.nsp||U.k35fin||U.narch?"":"Touche « Écrire » pour commencer."}</div>`;
+ else{const pins=U.narch?[]:all.filter(i=>i.pinned),rest=all.filter(i=>!pins.includes(i));const grid=a=>`<div class="ngrid">${a.map(k37NoteCard).join("")}</div>`;
+  if(pins.length)body+=`<div class="grp">Épinglées</div>${grid(pins)}`;
+  if(U.nsort==="az")body+=grid(rest);else{const now=Date.now();const per=i=>{const d=(now-dt(i))/864e5;return d<1&&dt(i).getDate()===new Date().getDate()?"Aujourd'hui":d<7?"Cette semaine":d<31?"Ce mois-ci":"Plus ancien"};const G={};rest.slice(0,300).forEach(i=>{const k=per(i);(G[k]=G[k]||[]).push(i)});["Aujourd'hui","Cette semaine","Ce mois-ci","Plus ancien"].forEach(k=>{if(G[k])body+=`<div class="grp">${k}</div>${grid(G[k])}`})}}
+ return `<div class="hdr k31h k37h"><div><h1>Notes</h1><div class="sub">${sub}</div></div><div class="act">${menu}</div></div>
+ <div class="k37bar"><input class="fld" id="nq" placeholder="Chercher dans mes notes…" value="${esc(U.nq||"")}" aria-label="Chercher dans mes notes">${L.length?`<select class="fld k37sp" data-k37sp aria-label="Projet"><option value="">Tous les projets</option>${L.map(s=>`<option value="${s.id}"${U.nsp===s.id?" selected":""}>${esc(s.name)}</option>`).join("")}</select>`:""}</div>${body}`}
+k37Notes.k37=true;V.notes=k37Notes;
+document.addEventListener("change",e=>{const s=e.target;if(!s||!s.matches||!s.matches("select[data-k37sp]"))return;U.nsp=s.value||null;render()});
+
+/* ---------- Aujourd'hui ---------- */
+function k37Today(){if(ST.mode==="loading")return captureBox()+skel();const a=items();
+ if(!ST.settings.onboarded&&(ST.mode==="db"||ST.mode==="local")&&a.length<5)return onboarding();
+ const d=new Date();const late=a.filter(i=>open_(i)&&i.due&&diffD(i.due)<0&&i.status!=="someday").sort(byDue);const tod=a.filter(i=>open_(i)&&i.due&&diffD(i.due)===0).sort(byDue);
+ const seen=new Set([...late,...tod].map(i=>i.id));const t1=+today0()+864e5;
+ const rem=[...ST.items.values()].filter(i=>i.remindAt&&!i.reminded&&!i.deletedAt&&i.status!=="done"&&+new Date(i.remindAt)<t1&&!seen.has(i.id)).sort((x,y)=>new Date(x.remindAt)-new Date(y.remindAt));
+ const q=typeof achSignQueue==="function"?achSignQueue():{};const names=Object.keys(q);
+ const pin=a.filter(i=>open_(i)&&i.pinned&&!(i.due&&diffD(i.due)<=0)&&i.type==="task");
+ const oldWait=a.filter(i=>i.status==="waiting"&&i.waitingSince&&-diffD(i.waitingSince)>=3);
+ const md=myDay();const nm=typeof nextMeeting==="function"&&ST.settings.calOn?nextMeeting():null;const c=counts();
+ const tt=a.filter(i=>i.type==="task"&&i.due&&diffD(i.due)<=0&&(open_(i)||(i.status==="done"&&i.doneAt&&diffD(i.doneAt)===0))),dn=tt.filter(i=>i.status==="done").length;
+ const nL=late.filter(i=>i.type==="task").length,nT=tod.filter(i=>i.type==="task").length;
+ const day=nT||nL?(nT?k27Plural(nT,"tâche aujourd'hui","tâches aujourd'hui"):"")+(nT&&nL?", ":"")+(nL?nL+" en retard":""):"Rien d'urgent aujourd'hui";
+ const doneT=a.filter(i=>i.type==="task"&&i.status==="done"&&i.doneAt&&diffD(i.doneAt)===0).length;
+ const subj=typeof k32Subjects==="function"?(k32Subjects()||[]):[];
+ const fi=accounts().some(x=>x.roles&&x.roles.fiches)?(U.fi&&U.fi.files||[]).filter(f=>isFiche(f)&&!/SOMMAIRE/i.test(f.name)).sort((x,y)=>new Date(y.modifiedTime)-new Date(x.modifiedTime))[0]:null;
+ const menu=k37Menu("today",[{items:[{attrs:'data-act="daily"',label:"Note du jour"},{attrs:'data-nav="cal"',label:"Calendrier"},{attrs:'data-act="mdpick"',label:md.length?"Modifier ma journée":"Choisir ma journée"},md.length&&md.some(id=>ST.items.get(id).status!=="done")?{attrs:'data-act="mdgo"',label:"Ma journée, une par une"}:null,!ST.settings.calOn?{attrs:'data-act="calon"',label:"Afficher mes réunions"}:null]},
+  {items:[late.length?{attrs:'data-act="lateall"',label:"Tout reporter à aujourd'hui"}:null,{attrs:'data-nav="waiting"',label:`En attente${c.wait?" ("+c.wait+")":""}`},c.inbox?{attrs:'data-nav="inbox"',label:`À ranger (${c.inbox})`}:null,subj.length?{attrs:'data-nav="ordre"',label:`Mettre de l'ordre (${subj.length})`}:null,fi?{attrs:`data-nav="fiches" data-fiopen2="${fi.id}"`,label:"Dernière fiche"}:null]}]);
+ const nb=late.length+tod.length+rem.length+(names.length?new Set(Object.values(q).flat().map(i=>i.id)).size:0);
+ const know=nb?`<section class="know"><div class="know-h"><span>Maintenant</span><b>${nb}</b></div><div class="k27now">${late.length?`<div class="grp late">En retard <span class="n">${late.length}</span></div>${listHTML(late)}`:""}${tod.length?`<div class="grp">Aujourd'hui <span class="n">${tod.length}</span></div>${listHTML(tod)}`:""}${rem.length?`<div class="grp">Rappels</div><div class="krem-l">${rem.map(i=>`<button class="krem-r" data-open="${i.id}" data-k37row><b>${hm(new Date(i.remindAt))}</b><span>${esc(i.title||"Note")}</span></button>`).join("")}</div>`:""}${names.length?`<button class="know-sign" data-nav="achats" data-k37row><b>À faire signer</b><span>${names.sort((x,y)=>q[y].length-q[x].length).map(n=>{const L=[...new Map(q[n].map(i=>[i.id,i])).values()];return esc(n)+" · "+(L.length===1?esc(L[0].title||"Dossier"):L.length+" dossiers")}).join("<br>")}</span></button>`:""}</div></section>`:"";
+ const win=!late.some(i=>i.type==="task"&&i.status!=="waiting")&&!tod.some(i=>i.type==="task"&&i.status!=="waiting")&&doneT?`<div class="k36win"><b>Tout est fait pour aujourd'hui.</b><span>${doneT} tâche${doneT>1?"s":""} bouclée${doneT>1?"s":""}. Le reste peut attendre demain.</span></div>`:"";
+ const mdL=md.map(id=>ST.items.get(id)).filter(Boolean);const mdDone=mdL.filter(i=>i.status==="done").length;
+ const recent=a.filter(i=>{const k=kKind(i);return k&&["note","meet"].includes(k.k)&&!i.archived}).sort((x,y)=>new Date(y.updatedAt||y.createdAt)-new Date(x.updatedAt||x.createdAt)).slice(0,3);
+ const bk=backupNag();
+ return `<div class="hdr hero k37h"><div><div class="greet">${greet()}</div><div class="date-big">${cap1(JOURS[d.getDay()])} ${d.getDate()} ${MOIS[d.getMonth()]}</div><p class="k27day">${day}.</p></div><div class="act">${tt.length?`<button class="k27prog" data-nav="tasks" title="Voir les tâches"><span class="k27prog-t"><span>Tâches du jour</span><b>${dn}/${tt.length}</b></span><i><em style="width:${Math.round(dn/tt.length*100)}%"></em></i></button>`:""}${menu}</div></div>
+ ${WRITEBTN().replace(/<span class="wb-s">[^<]*<\/span>/,'<span class="wb-s"><kbd>C</kbd></span>')}${win}${know}
+ ${mdL.length?`<div class="grp">Ma journée <span class="n">${mdDone}/${mdL.length}</span></div>${listHTML(mdL)}`:""}
+ ${nm?`<div class="grp">Prochaine réunion</div><button class="krem-r" data-evprep="${esc(nm.id)}" data-k37row><b>${hm(nm.start)}</b><span>${esc(nm.title)}${nm.loc?" · "+esc(nm.loc):""}</span></button>`:""}${ST.settings.calOn?todayMeetings():""}
+ ${pin.length?`<div class="grp">Épinglé</div>${listHTML(pin)}`:""}
+ ${oldWait.length?`<div class="grp waitc">Relances à faire</div>${listHTML(oldWait)}`:""}
+ ${recent.length?`<div class="k37recent"><div class="grp">Dernières notes<button class="k37all" data-nav="notes">Toutes</button></div><div class="nrow">${recent.map(i=>{const s=sp(i.space);const ex=k36Ex(i);return `<div class="ncard sm" data-open="${i.id}" data-k37row role="button" tabindex="0"><div class="ncard-t">${esc(i.title||"(sans titre)")}</div>${ex?`<div class="ncard-s k35ex">${esc(ex)}</div>`:""}<div class="ncard-m">${s?`<span class="dot" style="background:${s.color}"></span>${esc(s.name)} · `:""}${fmtRel(i.updatedAt||i.createdAt)}</div></div>`}).join("")}</div></div>`:""}
+ ${bk?`<div class="k37inst">${bk}</div>`:""}`}
+k37Today.k37=true;V.today=k37Today;
+
+/* B : une synchro redessine la page et refermait le ⋯ ou le pli ouvert : on les rouvre si l'écran n'a pas changé */
+{const _r37=render;render=function(){const v=U.view+"|"+(U.space||"");const m=[...document.querySelectorAll("#view details[data-k37m][open]")].map(d=>d.dataset.k37m);const f=[...document.querySelectorAll("#view details.k37fold[open]")].map(d=>d.dataset.k37f);const r=_r37.apply(this,arguments);if(v===U.view+"|"+(U.space||"")){m.forEach(k=>{const d=document.querySelector('#view details[data-k37m="'+k+'"]');if(d)d.open=true});f.forEach(k=>{const d=document.querySelector('#view details.k37fold[data-k37f="'+k+'"]');if(d)d.open=true})}return r}}
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("details[data-k37m] button");if(b)b.closest("details[data-k37m]").open=false},true);/* window : avant les actions en capture sur document, sinon le re-render rouvrait le ⋯ */
+
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const dr=document.querySelector("#drawer.on");const d=dr?dr.querySelector(".cmp-more[open]"):document.querySelector("details.k37m[open]");if(d){d.open=false;e.stopPropagation()}},true);
+
+/* ---------- Projet ---------- */
+function k37Space(){const s=sp(U.space);if(!s)return `<div class="empty"><b>Projet introuvable.</b></div>`;
+ const its=items().filter(i=>i.space===s.id);const tasks=its.filter(i=>i.type==="task"&&open_(i)).sort(byDue);const done=its.filter(i=>i.type==="task"&&!open_(i)).sort((a,b)=>new Date(b.doneAt||0)-new Date(a.doneAt||0));
+ const notes=its.filter(i=>i.type!=="task").sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt));
+ const board=U.spMode[s.id]==="board";const late=tasks.filter(k34Late).length;const men=(()=>{try{return k28Mentions(s.id).length}catch(e){return 0}})();
+ const fiche=s.ficheId?((U.fi&&U.fi.files||[]).find(x=>x.id===s.ficheId)):null;
+ const menu=k37Menu("space",[{items:[{attrs:'data-act="editspace"',label:"Modifier le projet"},{attrs:`data-spm="${board?"list":"board"}"`,label:board?"Voir en liste":"Voir en tableau"},board?null:{attrs:'data-act="selmode"',label:U.selMode?"Fin de sélection":"Sélectionner"},s.ficheId?{attrs:`data-nav="fiches" data-fiopen2="${esc(s.ficheId)}"`,label:"Fiche : "+(fiche?fiche.name.replace(/^\d\d - /,""):"ouvrir")}:null]},
+  {items:[s.kind==="project"?{attrs:'data-act="archsp"',label:!tasks.length&&done.length?"Projet terminé : archiver":"Archiver le projet"}:null]}]);
+ const parts=[tasks.length?`<b>${tasks.length} à faire</b>${late?`, dont <span class="k34late">${late} en retard</span>`:""}`:"<b>Rien à faire</b>"];if(done.length)parts.push(`${done.length} faite${done.length>1?"s":""}`);if(notes.length)parts.push(`${notes.length} note${notes.length>1?"s":""}`);if(men)parts.push(`${men} mention${men>1?"s":""} ailleurs`);
+ const empty=!its.length&&!men;
+ const where=`<div class="k34where"><div class="k34where-t">${parts.join(" · ")}</div>${tasks.length?"":`<input class="fld k34next" data-k34next="${s.id}" placeholder="Prochaine action…" enterkeyhint="done" aria-label="Prochaine action">`}</div>`;
+ const write=`<button class="writebtn" data-act="write" data-space="${s.id}"><span class="wb-ic">${ICN.edit}</span><span class="wb-t">Écrire dans ${esc(s.name)}…</span></button>`;
+ const fold=(t,n,inner)=>`<details class="k37fold" data-k37f="${t==="Terminé"?"done":"x"}"><summary class="grp">${t} <span class="n">${n}</span></summary>${inner}</details>`;
+ let body="";
+ if(!its.length&&!men)body=`<div class="empty"><b>Rien ici pour l'instant.</b>Touche « Écrire dans ${esc(s.name)}… » pour commencer.</div>`;
+ else if(board)body=boardHTML(s.id)+(notes.length?`<div class="grp">Notes <span class="n">${notes.length}</span></div><div class="ngrid k37pnotes">${notes.map(i=>k37NoteCard(i,true)).join("")}</div>`:"");
+ else{if(tasks.length)body+=`<div class="grp">À faire <span class="n">${tasks.length}</span></div>${listHTML(tasks,{noSpace:1})}`;
+  if(notes.length)body+=`<div class="grp">Notes <span class="n">${notes.length}</span></div><div class="ngrid k37pnotes">${notes.map(i=>k37NoteCard(i,true)).join("")}</div>`;
+  if(done.length)body+=fold("Terminé",done.length,listHTML(done.slice(0,30),{noSpace:1}))}
+ if(men)body+=k37Men(s);
+ return `${k27Back("Projets","carnet")}<div class="hdr k31h k37h"><div><h1><span class="dot k34dot" style="background:${s.color}"></span>${esc(s.name)}</h1>${s.goal?`<div class="sub">${esc(s.goal)}</div>`:""}</div><div class="act">${menu}</div></div>${where}${write}${body}`}
+k37Space.k37=true;V.space=k37Space;
+/* « Mentionné dans tes notes » (v28) : 3 lignes, le reste replié ; « Ne pas lier » reste sur chaque ligne */
+function k37Men(s){let L=[];try{L=k28Mentions(s.id)}catch(e){}if(!L.length)return "";
+ const row=m=>`<div class="k28m" data-k37row><button class="k28m-o" data-k28open="${m.id}" data-k28line="${m.line}"><b>${esc(m.title)}</b><span>${k28Snip(m.para,s)}</span><small>${esc(k28When(m.at))}</small></button><button class="tool k28m-x" data-k28nolink="${m.id}" title="Cette note ne parle pas de ${esc(s.name)}">Ne pas lier</button></div>`;
+ const a=L.slice(0,3),b=L.slice(3,60);
+ return `<div class="grp">Mentionné dans tes notes <span class="k28n">${L.length}</span></div><div class="k28men">${a.map(row).join("")}</div>${b.length?`<details class="k37fold k37menmore" data-k37f="men"><summary class="grp">Voir les ${b.length} autres</summary><div class="k28men">${b.map(row).join("")}</div></details>`:""}`}
+
+/* ---------- Note ouverte (la page d'écriture) ----------
+   En tête : ‹ (un seul, il enregistre et ferme), l'état, le projet, ⋯. En bas : Case, Liste, À faire (ou Fait), Échéance.
+   Rappel, « Lier à un projet » et « Changer en… » passent dans ⋯ (Tâche ↔ note reste « Toute la note devient une tâche » / « Ce n'est plus une tâche », sans doublon). Seul l'habillage bouge : actions et ids d'origine gardés. */
+const K37_TYPES=["note","task","meeting","decision"];/* sans « événement » : un événement sans date disparaissait des Notes et du calendrier (revue v37) */
+function k37Cmp(){if(!K37_CMP)return;const d=$("#drawer");if(!d||!U.cmp||!d.classList.contains("compose"))return;const top=d.querySelector(".cmp-top");if(!top||top.dataset.k37)return;top.dataset.k37="1";
+ const done=top.querySelector(".cmp-done");if(done)done.remove();
+ const x=top.querySelector(".cmp-x");if(x){x.innerHTML=k27Icon("back");x.setAttribute("aria-label","Fermer");x.title="Fermer"}
+ const spb=d.querySelector("#cmpsp");if(spb)top.appendChild(spb);
+ const more=d.querySelector(".cmp-tools .cmp-more");if(!more)return;more.classList.add("k37top");top.appendChild(more);
+ const sm=more.querySelector(":scope>summary");if(sm){sm.className="btn k37m-b";sm.textContent="⋯";sm.setAttribute("aria-label","Plus d'actions");sm.title="Plus d'actions"}
+ const menu=more.querySelector(".cmp-menu");if(!menu)return;const main=menu.querySelector(".k33main")||menu;
+ const rem=d.querySelector('.cmp-tools [data-cmp3="remind"]');if(rem){main.appendChild(rem);k37RemLabel()}
+ const it=U.cmp.id&&ST.items.get(U.cmp.id);const cur=it?it.type:(U.cmp.task?"task":"note");const ic={note:"pen",meeting:"journal",decision:"decision",event:"cal"};
+ /* v33 : 6 options au plus en tête du menu, sans titres ; le reste dans « Autres options » */
+ const extra=`<button class="tool" data-k34add>${k27Icon("projects")}<span>Lier à un projet</span></button>${K37_TYPES.filter(k=>k!==cur&&k!=="task"&&!(cur==="task"&&k==="note")&&T_TYPE[k]).map(k=>`<button class="tool" data-k37type="${k}">${k27Icon(ic[k])}<span>Changer en ${T_TYPE[k].toLowerCase()}</span></button>`).join("")}`;
+ const aut=menu.querySelector(".k33aut-l");if(aut)aut.insertAdjacentHTML("afterbegin",extra);else main.insertAdjacentHTML("beforeend",extra)}
+/* libellé du rappel sans émoji (règle Cahier) */
+function k37RemLabel(){const b=document.querySelector('#drawer [data-cmp3="remind"]');if(!b)return;const t=b.textContent.replace(/🔔\s*/g,"").trim();if(b.dataset.k37l===t)return;b.innerHTML=`${k27Icon("cal")}<span>${esc(t||"Rappel")}</span>`;b.dataset.k37l=t}
+{const _oc37=openComposer;openComposer=function(){const r=_oc37.apply(this,arguments);try{k37Cmp()}catch(e){}return r}}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#drawer"))setTimeout(()=>{try{k37RemLabel()}catch(x){}},0)});
+/* une réunion ou une décision datée garde sa date quand la page d'écriture l'enregistre (elle ne connaît la date que pour une tâche) — revue v37 */
+{const _cs37=cmpSave;cmpSave=function(){const c=U.cmp,b=c&&c.id&&ST.items.get(c.id);const keep=b&&b.type!=="task"&&b.due&&!c.task&&!c.due?b.due:null;const r=_cs37.apply(this,arguments);if(keep){const n=ST.items.get(c.id);if(n&&n.type!=="task"&&!n.due)putItem({...n,due:keep})}return r}}
+/* « Changer en… » : le texte est d'abord enregistré, puis la page se rouvre avec le bon type */
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k37type]");if(!t||!U.cmp)return;e.preventDefault();e.stopPropagation();
+ const ty=t.dataset.k37type,c=U.cmp;clearTimeout(c.t);c.task=ty==="task";const b0=c.id&&ST.items.get(c.id);const due0=c.due||(b0&&b0.due)||null;if(!c.task)c.due=null;cmpSave(false);
+ const it=c.id&&ST.items.get(c.id);if(!it){toast("Écris d'abord quelque chose");return}
+ if(it.type!==ty||(due0&&!c.task))putItem({...it,type:ty,...(due0&&!c.task?{due:due0}:{})});/* la date d'une tâche est gardée (revue v37) */openComposer({id:it.id});toast("C'est maintenant : "+T_TYPE[ty].toLowerCase())},true);
+/* « Parle aussi de » : 3 puces, puis « +N » */
+function k37Also(){const box=$("#k34also");if(!box)return;box.querySelectorAll("[data-k37alsomore]").forEach(b=>b.remove());const C=[...box.querySelectorAll(".k34al-c")];
+ const all=box.dataset.k37all&&box.dataset.k37all===box.dataset.h;C.forEach((c,i)=>c.classList.toggle("k37x",!all&&i>=3));
+ if(!all&&C.length>3)C[2].insertAdjacentHTML("afterend",`<button class="tool k37more" data-k37alsomore>+${C.length-3}</button>`)}
+{const _ka37=k34Also;k34Also=function(){const r=_ka37.apply(this,arguments);try{k37Also()}catch(e){}return r}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k37alsomore]");if(!t)return;e.preventDefault();e.stopPropagation();const box=$("#k34also");if(!box)return;box.dataset.k37all=box.dataset.h||"1";k37Also()},true);
 
 document.body.classList.add("sa");
 boot();
