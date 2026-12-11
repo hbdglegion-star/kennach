@@ -1638,8 +1638,8 @@ html body.sa .k39inst{max-width:680px;margin:16px auto 0}
 /* v40 « encore plus comme Claude » + v41 (dictée, bas du tiroir, Plus déplié) */
 html body.sa #kauthp{display:none}
 html body.sa #side .k40auth{color:var(--acc)}
-/* v44 : le bas de la barre (rond H) partout ; une seule recherche = l'onglet / l'entrée Rechercher ; la lune passe dans le menu du rond (l'état et la version restent visibles) */
-html body.sa #side .k41plus-t,html body.sa #side .k41sheet,html body.sa #side .k41qw,html body.sa #side>.foot [data-act="theme"]{display:none}
+/* v44 : le bas de la barre (rond H) partout ; une seule recherche = l'onglet / l'entrée Rechercher ; la ligne d'état, la version et la lune passent dans le menu du rond, en bas */
+html body.sa #side .k41plus-t,html body.sa #side .k41sheet,html body.sa #side .k41qw,html body.sa #side>.foot{display:none}
 html body.sa.sidecol #side .k40bot{justify-content:center}
 html body.sa #side .k40bot{display:flex;align-items:center;gap:8px;margin-top:auto;padding:10px 0 calc(4px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;z-index:2;background:var(--side)}
 html body.sa #side .k41me{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--text);font:600 16px var(--f-ui)}
@@ -3813,7 +3813,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="44";
+const KVER="45";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
