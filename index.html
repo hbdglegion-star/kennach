@@ -808,7 +808,7 @@ html body.sa .side{background:var(--side)!important;border-right:1px solid var(-
 html body.sa .brand{font:500 21px/24px var(--f-title);letter-spacing:-.01em;color:var(--text);padding:8px 8px 16px;gap:8px;min-width:0;flex-wrap:nowrap}
 html body.sa #side .brand>span:first-of-type{white-space:nowrap}
 html body.sa #side .logo,html body.sa #mtop .logo,#klogin .lg{display:none!important}
-html body.sa #mtop>b::after,html body.sa #side .brand>span:first-of-type::after{content:"كنّاش";font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-weight:400;font-size:.86em;margin-left:.45em;padding-left:.45em;border-left:1px solid var(--border-2);color:var(--text-2);direction:rtl;unicode-bidi:isolate;letter-spacing:0;font-style:normal}
+html body.sa #mtop>b:not(.k39mt)::after,html body.sa #side .brand>span:first-of-type::after{content:"كنّاش";font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-weight:400;font-size:.86em;margin-left:.45em;padding-left:.45em;border-left:1px solid var(--border-2);color:var(--text-2);direction:rtl;unicode-bidi:isolate;letter-spacing:0;font-style:normal}
 html body.sa .sidebtn{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--text-3)}
 html body.sa .capbtn{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow)!important;color:var(--text-2);margin:0 0 16px;font-size:14px;width:100%}
 html body.sa kbd{font:500 11px/16px var(--f-ui);border:1px solid var(--border-2);border-bottom-width:1px;border-radius:4px;padding:0 6px;background:transparent;color:var(--text-3)}
@@ -1568,6 +1568,66 @@ html body.sa #drawer .cmp-more.k37top[open] .cmp-menu{position:absolute;right:12
 html body.sa #drawer #k34also:not(:has(.k34al-c,.k34pick)){display:none}
 html body.sa #drawer .k34also>.k34al-add{display:none}
 html body.sa #drawer .k34al-c.k37x{display:none}
+
+/* ---------- v39 « Comme Claude » : notes à gauche, ☰ et 4 icônes sur téléphone, accueil vide ---------- */
+html body.sa #side .k39rec{display:flex;flex-direction:column;min-width:0}
+html body.sa #side .k39n{font-weight:400;color:var(--text-2);min-width:0}
+html body.sa #side .k39n .lbl,html body.sa #side .k39all .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.sa #side .k39n.on{color:var(--text)}
+html body.sa #side .k39all{color:var(--text-3);font-weight:400}
+html body.sa #side .k39brand{cursor:pointer}
+html body.sa #side .k39all svg{display:none}
+html body.sa .k39hdr{display:none}
+@media(min-width:821px){html body.sa.sidecol #side .k39rec>:not(.k39all){display:none}html body.sa.sidecol #side .k39all svg{display:block}}
+@media(max-width:1099px) and (min-width:821px){html body.sa #side .k39rec>:not(.k39all){display:none}html body.sa #side .k39all svg{display:block}}
+#k39veil{display:none}
+@media(max-width:820px){
+ html body.sa #side{display:flex;position:fixed;top:0;left:0;bottom:0;width:min(84vw,320px);z-index:62;transform:translateX(-104%);transition:transform .28s var(--sheet);padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:none}
+ html body.sa.k39dr #side{transform:none;box-shadow:var(--e3)}
+ html body.sa #side .sidebtn,html body.sa #side>.nav[data-nav="search"],html body.sa #side>.nav[data-nav="tasks"],html body.sa #side>.nav[data-nav="carnet"]{display:none}
+ html body.sa.k39dr #k39veil{display:block;position:fixed;inset:0;z-index:61;background:var(--scrim)}
+ html body.sa #side .lbl,html body.sa #side .sec,html body.sa #side .ct,html body.sa #side .brand span,html body.sa #side .capbtn span,html body.sa #side .foot span{display:revert}
+ html body.sa #mtop{gap:10px}
+ html body.sa #mtop .k39burger{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border-2);color:var(--text)}
+ html body.sa #mtop .k39mt{font:500 18px/24px var(--f-title);color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .2s}
+ html body.sa.k39sc #mtop .k39mt{opacity:1}
+ html body.sa #side .k39n,html body.sa #side .k39all,html body.sa #side .brand{justify-content:flex-start;text-align:left}
+ html body.sa #bnav.k39b{justify-content:space-around}
+ html body.sa #bnav.k39b button{flex:none;width:64px;min-height:44px;border-radius:14px;display:grid;place-items:center;color:var(--text-3)}
+ html body.sa #bnav.k39b button svg{width:22px;height:22px}
+ html body.sa #bnav.k39b button.on{background:var(--surface-2);color:var(--text)}
+ html body.sa #bnav.k39b .k39dot{position:absolute;top:8px;right:18px;width:7px;height:7px;border-radius:50%;background:var(--acc)}}
+/* v39 accueil : le K, la phrase en Newsreader, le champ (boîte au centre sur PC, pilule au-dessus des 4 icônes sur téléphone) */
+html body.sa .k39home{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;text-align:center;min-height:calc(50dvh - 120px);padding-bottom:28px}
+html body.sa .k39logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:500 22px/1 var(--f-title);color:var(--on-pri);background:var(--pri)}
+html body.sa .k39home h1{font:400 30px/36px var(--f-title);letter-spacing:-.01em;color:var(--text);margin:0;text-wrap:balance}
+html body.sa .k39box{display:flex;align-items:center;gap:8px;max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--border-2);border-radius:18px;padding:10px 10px 10px 12px;box-shadow:var(--shadow)}
+html body.sa .k39box:focus-within{border-color:var(--text-3)}
+html body.sa .k39in{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 16px/24px var(--f-ui);color:var(--text);padding:8px 4px}
+html body.sa .k39in::placeholder{color:var(--text-3)}
+html body.sa .k39box .k37m{position:relative;flex:none}
+html body.sa .k39plus{list-style:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--text);cursor:pointer}
+html body.sa .k39plus::-webkit-details-marker{display:none}
+html body.sa .k39box details.kmore .kmore-m{left:0;right:auto;bottom:calc(100% + 8px);top:auto}
+html body.sa .k39go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--on-pri)}
+html body.sa .k39inst{max-width:680px;margin:16px auto 0}
+@media(max-width:820px){
+ html body.sa .k39home{min-height:calc(100dvh - 260px - env(safe-area-inset-bottom,0px));justify-content:center;padding-bottom:0}
+ html body.sa .k39home h1{font-size:26px;line-height:32px}
+ html body.sa .k39box{position:fixed;left:12px;right:12px;bottom:calc(68px + var(--lift,0px) + env(safe-area-inset-bottom,0px));z-index:30;border-radius:26px;padding:6px 6px 6px 6px;max-width:none;box-shadow:none}
+ html body.sa .k39home:has(~.k39inst){min-height:calc(100dvh - 400px - env(safe-area-inset-bottom,0px))}
+ html body.sa #view:has(.k39box){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+ html body.sa:has(#view .k39box){--toastb:136px}
+ html body.sa.typing .k39box,html body.sa.kbopen .k39box{bottom:calc(8px + var(--kb,0px))}}
+/* v39 PC : la page d'écriture et le voile s'arrêtent au bord de la barre de gauche (on passe d'une note à l'autre comme dans Claude) */
+@media(min-width:1100px){
+ html body.sa:not(.sidecol) .scrim{left:256px}
+ html body.sa:not(.sidecol) #drawer{left:268px;width:auto}
+ html body.sa.sidecol .scrim{left:64px}
+ html body.sa.sidecol #drawer{left:76px;width:auto}
+ html body.sa #drawer:not(.compose) .db{margin-left:auto;margin-right:auto;width:100%;max-width:818px;padding-left:49px;padding-right:49px}}
+@media(min-width:821px) and (max-width:1099px){html body.sa .scrim{left:64px}}
+@media(min-width:1100px){html body.sa #drawer.compose .cmp-db{padding-left:max(40px,calc((100% - 760px)/2));padding-right:max(40px,calc((100% - 760px)/2))}}
 </style>
 </head>
 <body>
@@ -3642,7 +3702,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="38";
+const KVER="39";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -5401,6 +5461,110 @@ function k37Also(){const box=$("#k34also");if(!box)return;box.querySelectorAll("
  if(!all&&C.length>3)C[2].insertAdjacentHTML("afterend",`<button class="tool k37more" data-k37alsomore>+${C.length-3}</button>`)}
 {const _ka37=k34Also;k34Also=function(){const r=_ka37.apply(this,arguments);try{k37Also()}catch(e){}return r}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k37alsomore]");if(!t)return;e.preventDefault();e.stopPropagation();const box=$("#k34also");if(!box)return;box.dataset.k37all=box.dataset.h||"1";k37Also()},true);
+
+/* ===== v39 « Comme Claude » : accueil vide, notes à gauche comme les conversations, ☰ et 4 icônes sur téléphone (spec 2026-12-10-v39-comme-claude) ===== */
+
+const k39Tel=()=>innerWidth<=820;
+
+/* Ce que montrait « Maintenant » sur l'ancien Aujourd'hui, calculé sans le DOM (barre de gauche, point du bas, bloc de Tâches) */
+function k39Data(){const a=items();const t1=+today0()+864e5;
+ const late=a.filter(i=>open_(i)&&i.due&&diffD(i.due)<0&&i.status!=="someday").sort(byDue);const tod=a.filter(i=>open_(i)&&i.due&&diffD(i.due)===0).sort(byDue);
+ const seen=new Set([...late,...tod].map(i=>i.id));
+ const rem=[...ST.items.values()].filter(i=>i.remindAt&&!i.reminded&&!i.deletedAt&&i.status!=="done"&&+new Date(i.remindAt)<t1&&!seen.has(i.id)).sort((x,y)=>new Date(x.remindAt)-new Date(y.remindAt));
+ const q=typeof achSignQueue==="function"?(achSignQueue()||{}):{};const names=Object.keys(q);const nsign=names.length?new Set(Object.values(q).flat().map(i=>i.id)).size:0;
+ return {a,late,tod,rem,q,names,nsign}}
+function k39NowN(){try{const d=k39Data();return d.late.length+d.tod.length+d.rem.length+d.nsign}catch(e){return 0}}
+
+/* ---------- Tâche 1 : barre de gauche = Nouvelle note, Rechercher, Tâches, Projets, puis les notes récentes ---------- */
+function k39Recent(n){const o=[U.nq,U.nsp,U.k35fin,U.narch];U.nq="";U.nsp=null;U.k35fin=false;U.narch=false;let L=[];try{L=k37NoteList()}finally{[U.nq,U.nsp,U.k35fin,U.narch]=o}
+ const dt=i=>+new Date(i.updatedAt||i.createdAt||0);return L.sort((x,y)=>dt(y)-dt(x)).slice(0,n)}
+function k39Side(){const S=$("#side");if(!S)return;
+ const cap=S.querySelector(".capbtn");if(cap){const sp=cap.querySelector("span");if(sp)sp.textContent="Nouvelle note";cap.title="Nouvelle note";cap.setAttribute("aria-label","Nouvelle note")}
+ S.querySelectorAll(':scope>.nav[data-nav="today"],:scope>.nav[data-nav="notes"]').forEach(e=>e.remove());
+ [...S.querySelectorAll(":scope>.sec")].forEach(s=>{if(s.textContent.trim()==="Projets"){let n=s.nextElementSibling;while(n&&n.matches(".nav[data-space]")){const x=n;n=n.nextElementSibling;x.remove()}s.remove()}});
+ S.querySelectorAll(":scope>.nav[data-space]").forEach(e=>e.remove());
+ const tk=S.querySelector(':scope>.nav[data-nav="tasks"]');
+ if(tk&&!S.querySelector(':scope>.nav[data-nav="search"]'))tk.insertAdjacentHTML("beforebegin",`<button class="nav k39s ${U.view==="search"?"on":""}" data-nav="search" title="Rechercher">${k27Icon("search")}<span class="lbl">Rechercher</span></button>`);
+ if(tk){let c=tk.querySelector(".ct");if(!c){c=document.createElement("span");c.className="ct";tk.appendChild(c)}const n=k39NowN();c.textContent=n||"";c.title=n?(n===1?"1 chose à voir maintenant":n+" choses à voir maintenant"):""}
+ S.querySelectorAll(".k39rec").forEach(e=>e.remove());
+ const R=k39Recent(12);const cur=U.cmp&&U.cmp.id;
+ const html=`<div class="k39rec">${R.length?`<div class="sec k39rec-t">Récentes</div>${R.map(i=>`<button class="nav k39n${cur===i.id?" on":""}" data-open="${esc(i.id)}" title="${esc(i.title||"(sans titre)")}"><span class="lbl">${esc(i.title||"(sans titre)")}</span></button>`).join("")}`:""}<button class="nav k39all ${U.view==="notes"?"on":""}" data-nav="notes" title="Toutes les notes">${k27Icon("notes")}<span class="lbl">Toutes les notes</span></button></div>`;
+ const mt=S.querySelector(":scope>.moret");if(mt)mt.insertAdjacentHTML("beforebegin",html);else{const f=S.querySelector(":scope>.foot");if(f)f.insertAdjacentHTML("beforebegin",html);else S.insertAdjacentHTML("beforeend",html)}
+ S.querySelectorAll(".nav").forEach(e=>{if(!e.title){const l=e.querySelector(".lbl");const t=(l?l.textContent:e.textContent).trim();if(t)e.title=t}});
+ const br=S.querySelector(".brand");if(br){br.classList.add("k39brand");br.title="Accueil"}}
+{const _rs39=renderSide;renderSide=function(){const r=_rs39.apply(this,arguments);try{k39Side()}catch(e){console.error(e)}return r}}
+/* la marque ramène à l'accueil (pas le bouton « Replier ») */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#side .brand");if(!b||e.target.closest(".sidebtn"))return;e.preventDefault();nav("today")});
+/* une note ouverte depuis les récentes : la marque « on » suit la page d'écriture */
+/* passer d'une note à l'autre depuis la barre (PC) : la note en cours est d'abord enregistrée */
+{const _oc39=openComposer;openComposer=function(o){const d=$("#drawer");if(U.cmp&&d&&d.classList.contains("on")&&d.classList.contains("compose")&&!(o&&o.id&&o.id===U.cmp.id)){try{clearTimeout(U.cmp.t);cmpSave(true)}catch(e){}}const r=_oc39.apply(this,arguments);try{k39Side()}catch(e){}return r}}
+{const _cd39=closeDrawer;closeDrawer=function(){const r=_cd39.apply(this,arguments);try{if(!U.cmp)k39Side()}catch(e){}return r}}
+
+/* ---------- Tâche 2 : téléphone — ☰ en haut, tiroir des notes, 4 icônes en bas ---------- */
+const K39_BURGER='<svg class="k27i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg>';
+const K39_T={tasks:"Tâches",carnet:"Projets",notes:"Notes",search:"Rechercher",settings:"Réglages",cal:"Calendrier",waiting:"En attente",inbox:"À ranger",achats:"Achats",fiches:"Fiches",meeting:"Réunion",journal:"Journal",decisions:"Décisions",review:"Revue",upcoming:"À venir",trash:"Corbeille"};
+function k39Title(){if(U.view==="today")return "";if(U.view==="space"){const s=sp(U.space);return s?s.name:"Projet"}return K39_T[U.view]||String(V_TITLE[U.view]||"").replace(/^·\s*/,"")}
+function k39Mtop(){const m=$("#mtop");if(!m)return;const t=k39Title();m.innerHTML=`<button class="k39burger" data-act="k39menu" aria-label="Mes notes" title="Mes notes">${K39_BURGER}</button>${t?`<b class="k39mt">${esc(t)}</b>`:""}`}
+function k39Bnav(){const b=$("#bnav");if(!b)return;const n=k39NowN();const it=(v,ic,l)=>`<button class="k39t ${U.view===v||(v==="carnet"&&U.view==="space")?"on":""}" data-nav="${v}" aria-label="${l}" title="${l}">${k27Icon(ic)}${v==="tasks"&&n?'<i class="k39dot" aria-hidden="true"></i>':""}</button>`;
+ b.classList.add("k39b");b.innerHTML=it("today","today","Accueil")+it("tasks","tasks","Tâches")+it("carnet","projects","Projets")+it("search","search","Rechercher")}
+{const _rs39b=renderSide;renderSide=function(){const r=_rs39b.apply(this,arguments);try{k39Mtop();k39Bnav()}catch(e){console.error(e)}return r}}
+function k39Drawer(open){let v=$("#k39veil");if(!v){v=document.createElement("div");v.id="k39veil";document.body.appendChild(v)}document.body.classList.toggle("k39dr",!!open);const s=$("#side");if(s){if(open){s.setAttribute("role","dialog");s.setAttribute("aria-label","Mes notes")}else{s.removeAttribute("role")}}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-act="k39menu"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();k39Drawer(!document.body.classList.contains("k39dr"))},true);
+/* window : avant les actions en capture sur document (data-open s'arrête net) */
+window.addEventListener("click",e=>{if(e.target&&e.target.id==="k39veil"){e.preventDefault();k39Drawer(false);return}
+ if(!document.body.classList.contains("k39dr"))return;const t=e.target.closest&&e.target.closest("#side button");if(!t||t.matches('.sidebtn,[data-act="sidemore"],[data-act="theme"]'))return;k39Drawer(false)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("k39dr")){k39Drawer(false);e.stopPropagation()}},true);
+{const _nv39=nav;nav=function(){if(document.body.classList.contains("k39dr"))k39Drawer(false);return _nv39.apply(this,arguments)}}
+
+/* ---------- Tâche 3 : accueil vide — le K, une phrase, le champ ---------- */
+function k39Phrase(h){return h<12?"Pensées du matin":h<18?"Pensées de l'après-midi":"Pensées du soir"}
+const K39_UP='<svg class="k27i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+function k39Home(){if(ST.mode==="loading")return k37Today();const a=items();if(!ST.settings.onboarded&&(ST.mode==="db"||ST.mode==="local")&&a.length<5)return k37Today();
+ const md=myDay();
+ const menu=k37Menu("home",[{items:[{attrs:'data-act="writetask"',label:"Nouvelle tâche"},{attrs:'data-act="newproj18"',label:"Nouveau projet"},{attrs:'data-act="daily"',label:"Note du jour"}]},
+  {items:[{attrs:'data-act="mdpick"',label:md.length?"Modifier ma journée":"Choisir ma journée"},md.length&&md.some(id=>ST.items.get(id)&&ST.items.get(id).status!=="done")?{attrs:'data-act="mdgo"',label:"Ma journée, une par une"}:null,!ST.settings.calOn?{attrs:'data-act="calon"',label:"Afficher mes réunions"}:null]}]).replace(/<summary class="btn k37m-b"[^>]*>⋯<\/summary>/,`<summary class="k39plus" aria-label="Plus d'options" title="Plus d'options">${k27Icon("plus")}</summary>`);
+ const bk=backupNag();
+ return `<div class="k39home"><div class="k39logo" aria-hidden="true">K</div><h1>${k39Phrase(new Date().getHours())}</h1></div>
+ <div class="k39box">${menu}<input id="k39in" class="k39in" placeholder="Écrire…" autocomplete="off" enterkeyhint="send" aria-label="Écrire" value="${esc(U.k39v||"")}"><button class="k39go" data-act="k39go" aria-label="Envoyer" title="Envoyer">${K39_UP}</button></div>
+ <div class="hdr k39hdr"></div>
+ ${bk?`<div class="k37inst k39inst">${bk}</div>`:""}`}
+k39Home.k37=true;V.today=k39Home;
+function k39Send(){const f=$("#k39in");const t=f?f.value.trim():"";if(f)f.value="";U.k39v="";openComposer(t?{text:t}:{})}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="k39in")U.k39v=e.target.value},true);
+document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="k39in"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();k39Send()}},true);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-act="k39go"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();k39Send()},true);
+
+/* ---------- Tâche 4 : Tâches reçoit « Maintenant » (sans répéter les tâches déjà listées) et le reste de l'ancien ⋯ d'Aujourd'hui ---------- */
+function k39Now(){const D=k39Data();const a=D.a;const late=D.late.filter(i=>i.type!=="task"),tod=D.tod.filter(i=>i.type!=="task"),rem=D.rem,q=D.q,names=D.names;
+ const md=myDay();const nm=typeof nextMeeting==="function"&&ST.settings.calOn?nextMeeting():null;
+ const pin=a.filter(i=>open_(i)&&i.pinned&&!(i.due&&diffD(i.due)<=0)&&i.type==="task");
+ const oldWait=a.filter(i=>i.status==="waiting"&&i.waitingSince&&-diffD(i.waitingSince)>=3);
+ const doneT=a.filter(i=>i.type==="task"&&i.status==="done"&&i.doneAt&&diffD(i.doneAt)===0).length;
+ const win=!D.late.some(i=>i.type==="task"&&i.status!=="waiting")&&!D.tod.some(i=>i.type==="task"&&i.status!=="waiting")&&doneT?`<div class="k36win"><b>Tout est fait pour aujourd'hui.</b><span>${doneT} tâche${doneT>1?"s":""} bouclée${doneT>1?"s":""}. Le reste peut attendre demain.</span></div>`:"";
+ const mdL=md.map(id=>ST.items.get(id)).filter(Boolean);const mdDone=mdL.filter(i=>i.status==="done").length;
+ const know=late.length||tod.length||rem.length||names.length?`<section class="know"><div class="know-h"><span>Maintenant</span></div><div class="k27now">${late.length?`<div class="grp late">En retard <span class="n">${late.length}</span></div>${listHTML(late)}`:""}${tod.length?`<div class="grp">Aujourd'hui <span class="n">${tod.length}</span></div>${listHTML(tod)}`:""}${rem.length?`<div class="grp">Rappels</div><div class="krem-l">${rem.map(i=>`<button class="krem-r" data-open="${i.id}" data-k37row><b>${hm(new Date(i.remindAt))}</b><span>${esc(i.title||"Note")}</span></button>`).join("")}</div>`:""}${names.length?`<button class="know-sign" data-nav="achats" data-k37row><b>À faire signer</b><span>${names.sort((x,y)=>q[y].length-q[x].length).map(n=>{const L=[...new Map(q[n].map(i=>[i.id,i])).values()];return esc(n)+" · "+(L.length===1?esc(L[0].title||"Dossier"):L.length+" dossiers")}).join("<br>")}</span></button>`:""}</div></section>`:"";
+ const out=`${win}${know}${mdL.length?`<div class="grp">Ma journée <span class="n">${mdDone}/${mdL.length}</span></div>${listHTML(mdL)}`:""}${nm?`<div class="grp">Prochaine réunion</div><button class="krem-r" data-evprep="${esc(nm.id)}" data-k37row><b>${hm(nm.start)}</b><span>${esc(nm.title)}${nm.loc?" · "+esc(nm.loc):""}</span></button>`:""}${ST.settings.calOn?todayMeetings():""}${pin.length?`<div class="grp">Épinglé</div>${listHTML(pin)}`:""}${oldWait.length?`<div class="grp waitc">Relances à faire</div>${listHTML(oldWait)}`:""}`;
+ return out.trim()?`<div class="k39now">${out}</div>`:""}
+{const _vt39=V.tasks;V.tasks=function(){const h=_vt39.apply(this,arguments);const n=k39Now();if(!n)return h;const i=h.indexOf('<div class="k31addw">');if(i<0)return n+h;const j=h.indexOf("</div>",i)+6;return h.slice(0,j)+n+h.slice(j)}}
+{const _km39=k31Menu;k31Menu=function(){const h=_km39.apply(this,arguments);const D=k39Data();const c=counts();const subj=typeof k32Subjects==="function"?(k32Subjects()||[]):[];
+ const fi=accounts().some(x=>x.roles&&x.roles.fiches)?(U.fi&&U.fi.files||[]).filter(f=>isFiche(f)&&!/SOMMAIRE/i.test(f.name)).sort((x,y)=>new Date(y.modifiedTime)-new Date(x.modifiedTime))[0]:null;
+ const L=[D.late.length?`<button class="tool" data-act="lateall">Tout reporter à aujourd'hui</button>`:"",`<button class="tool" data-nav="cal">Calendrier</button>`,`<button class="tool" data-nav="waiting">En attente${c.wait?" ("+c.wait+")":""}</button>`,c.inbox?`<button class="tool" data-nav="inbox">À ranger (${c.inbox})</button>`:"",subj.length?`<button class="tool" data-nav="ordre">Mettre de l'ordre (${subj.length})</button>`:"",fi?`<button class="tool" data-nav="fiches" data-fiopen2="${fi.id}">Dernière fiche</button>`:""].join("");
+ return h.replace(/<\/div><\/details>$/,`<div class="k31mt">Aller à</div>${L}</div></details>`)}}
+
+/* téléphone : « Plus » du tiroir ouvre le grand menu (Tout Kennach), comme l'ancien bouton Plus du bas */
+window.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('#side [data-act="sidemore"]');if(!t||!k39Tel())return;e.preventDefault();e.stopImmediatePropagation();k39Drawer(false);moreSheet()},true);
+/* le grand menu garde « Télécharger toutes mes notes » (avant : ajouté seulement par l'ancien bouton Plus du bas) */
+{const _ms39=moreSheet;moreSheet=function(){const r=_ms39.apply(this,arguments);setTimeout(()=>{const db=$("#drawer .db");if(db&&!db.querySelector("[data-act=dljson2]"))db.insertAdjacentHTML("beforeend",`<div class="lbl2">Sauvegarde</div><button class="btn" data-act="dljson2" style="width:100%;justify-content:center">Télécharger toutes mes notes</button>`);try{k33PlusLate()}catch(x){}},80);return r}}
+/* PC : la note couvre tout sauf la barre ; un clic dans le vide de la barre = « clic à côté » : la note se ferme et reste enregistrée */
+window.addEventListener("click",e=>{if(k39Tel())return;const d=$("#drawer");if(!d||!d.classList.contains("on"))return;const t=e.target;if(!t.closest||!t.closest("#side")||t.closest("button,a,input,select,textarea,summary,details,label,[data-open],[data-nav],[data-act]"))return;
+ if(U.cmp){try{cmpClose()}catch(x){closeDrawer()}}else closeDrawer()},true);
+/* PC : « Plus » déplié reste visible dans la barre (avec 12 notes récentes il tombait sous le bord) */
+window.addEventListener("click",e=>{if(k39Tel())return;const t=e.target.closest&&e.target.closest('#side [data-act="sidemore"]');if(!t)return;[60,250].forEach(ms=>setTimeout(()=>{const m=$("#side .sidemore.on");if(m)m.scrollIntoView({block:"nearest"})},ms))},true);
+/* téléphone : le nom de l'écran apparaît en haut seulement quand le grand titre est passé (pas de doublon) */
+document.addEventListener("scroll",e=>{const m=e.target;if(!m||m.id!=="main")return;document.body.classList.toggle("k39sc",m.scrollTop>56)},true);
+{const _nv39s=nav;nav=function(){document.body.classList.remove("k39sc");return _nv39s.apply(this,arguments)}}
+/* écrans vides : « Aujourd'hui » s'appelle désormais l'accueil */
+try{for(const k in K27_EMPTY){const e=K27_EMPTY[k];if(e&&e[0]==="Retour à Aujourd'hui")e[0]="Retour à l'accueil"}}catch(e){}
 
 document.body.classList.add("sa");
 boot();
