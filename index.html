@@ -850,7 +850,7 @@ html body.sa #syncdot2.k24ok{display:none!important}
 html body.sa #mtop .x button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:var(--text-2)}
 html body.sa[data-view=search] #mtop [data-nav="search"]{display:none!important}
 @media(max-width:820px){
- html body.sa .bnav{left:0!important;right:0!important;bottom:var(--lift,0px)!important;height:calc(60px + env(safe-area-inset-bottom,0px))!important;padding:4px 6px env(safe-area-inset-bottom,0px)!important;border-radius:0!important;border:0!important;border-top:1px solid var(--border)!important;background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;align-items:center}
+ html body.sa .bnav{left:0!important;right:0!important;bottom:var(--lift,0px)!important;height:calc(60px + env(safe-area-inset-bottom,0px))!important;padding:4px 6px env(safe-area-inset-bottom,0px)!important;border-radius:0!important;border:0!important;border-top:0!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;align-items:center}
  html body.sa .bnav button{color:var(--text-3);font:500 11px/14px var(--f-ui)!important;letter-spacing:0;min-height:52px;justify-content:center;position:relative}
  html body.sa .bnav button span{font-size:11px!important}
  html body.sa .bnav button.on{color:var(--text)}
@@ -956,7 +956,7 @@ html body.sa .av::after{content:none} /* le fond est assombri en JS (k27Avatars)
 html body.sa .btn kbd{color:inherit;border-color:currentColor;opacity:.9}
 /* tiroir, voile, palette, messages */
 html body.sa .scrim.on{background:var(--scrim)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body.sa .drawer,html body.sa #drawer{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:var(--float);border-top:0!important;transition:transform .28s var(--sheet)}
+html body.sa .drawer,html body.sa #drawer{background:var(--dbg,var(--surface))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:var(--float);border-top:0!important;transition:transform .28s var(--sheet)}
 html body.sa .drawer:not(.on){pointer-events:none!important}
 html body.sa .drawer::before{background:var(--border-2)!important;cursor:grab}
 html body.sa .drawer .dh{border-bottom:1px solid var(--border);padding:14px 20px}
@@ -1122,7 +1122,7 @@ html body.sa .know [data-act="lateall"]::after{content:"";position:absolute;inse
 /* ---------- 6. Écrire (complété en tâche 5) ---------- */
 html body.sa .drawer.compose{display:flex;flex-direction:column}
 @media(min-width:821px){html body.sa .drawer.compose{width:min(820px,calc(100% - 24px))}}
-@media(max-width:820px){html body.sa .drawer.compose{top:0!important;height:auto!important;max-height:none!important;bottom:var(--kb,0px)!important;border-radius:0!important;border:0!important}}
+@media(max-width:820px){html body.sa .drawer.compose{top:0!important;height:auto!important;max-height:none!important;bottom:var(--kb,0px)!important;border-radius:0!important;border:0!important;--dbg:var(--bg)}}
 html body.sa .drawer.compose::before{display:none}
 /* [v28] onglets du panneau : rangée fine au PC, pastille au téléphone */
 html body.sa .k28tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px 8px 0;border-bottom:1px solid var(--border);background:var(--surface-2)}
@@ -1152,7 +1152,7 @@ html body.sa .cmp-sp .cmp-other select{position:absolute;inset:0;width:100%;heig
 html body.sa .cmp-tools{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
 /* [v31] éditeur d'une tâche : Case, Date, Rappel, Fait, Plus (« Liste » et « À faire » sortent ; « Ce n'est plus une tâche » est dans ⋯) */
 html body.sa #drawer.compose.k31task .cmp-tools>.tool[data-cmp="list"],html body.sa #drawer.compose.k31task .cmp-tools>.tool[data-cmp="task"]{display:none}
-html body.sa #drawer.compose .cmp-tools{position:sticky;bottom:0;z-index:2;background:var(--surface)!important;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));border:0!important;border-top:1px solid var(--border)!important;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body.sa #drawer.compose .cmp-tools{position:sticky;bottom:0;z-index:2;background:var(--dbg,var(--surface))!important;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));border:0!important;border-top:1px solid var(--border)!important;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html body.sa .cmp-date{position:relative;cursor:pointer}html body.sa .cmp-date input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 html body.sa .cmp-more{position:relative;display:inline-block}
 html body.sa #drawer .cmp-more{position:static!important}
@@ -1628,6 +1628,19 @@ html body.sa .k39inst{max-width:680px;margin:16px auto 0}
  html body.sa #drawer:not(.compose) .db{margin-left:auto;margin-right:auto;width:100%;max-width:818px;padding-left:49px;padding-right:49px}}
 @media(min-width:821px) and (max-width:1099px){html body.sa .scrim{left:64px}}
 @media(min-width:1100px){html body.sa #drawer.compose .cmp-db{padding-left:max(40px,calc((100% - 760px)/2));padding-right:max(40px,calc((100% - 760px)/2))}}
+/* v40 « encore plus comme Claude » */
+html body.sa #kauthp{display:none}
+html body.sa #side .k40auth{color:var(--acc)}
+html body.sa #side .k40bot{display:none}
+html body.sa #mtop .k39burger{position:relative}
+html body.sa #mtop .k40dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@media(max-width:820px){
+ html body.sa #side>.capbtn{display:none}
+ html body.sa #side .k40bot{display:flex;align-items:center;gap:10px;padding:10px 0 calc(4px + env(safe-area-inset-bottom,0px))}
+ html body.sa #side .k40s{flex:1;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:24px;background:var(--surface-2);color:var(--text-3);font:inherit;font-size:16px;text-align:left}
+ html body.sa #side .k40n{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--bg)}
+ html body.sa #side .k40n svg{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
@@ -3702,7 +3715,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="39";
+const KVER="40";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -5565,6 +5578,31 @@ document.addEventListener("scroll",e=>{const m=e.target;if(!m||m.id!=="main")ret
 {const _nv39s=nav;nav=function(){document.body.classList.remove("k39sc");return _nv39s.apply(this,arguments)}}
 /* écrans vides : « Aujourd'hui » s'appelle désormais l'accueil */
 try{for(const k in K27_EMPTY){const e=K27_EMPTY[k];if(e&&e[0]==="Retour à Aujourd'hui")e[0]="Retour à l'accueil"}}catch(e){}
+
+/* ---------- v40 « encore plus comme Claude » : salut avec le prénom, accueil sans cartes, tiroir avec Rechercher et ✎ en bas, barre du bas fondue dans la page ---------- */
+K27I.refresh='<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/>';
+/* 1. salut comme Claude (« Bonjour Hamza ») */
+k39Phrase=function(){return greet()};
+/* 2. l'accueil ne garde que la boîte : rappel de sauvegarde et sujets trouvés passent dans Tâches */
+{const _t40=V.today;V.today=function(){let h=_t40.apply(this,arguments);if(typeof h==="string"&&h.indexOf('class="k39home"')>=0){const i=h.indexOf('<div class="hdr k39hdr">');if(i>=0)h=h.slice(0,i)}return h};V.today.k37=true}
+{const _vt40=V.tasks;V.tasks=function(){const h=_vt40.apply(this,arguments);let bk="";try{bk=backupNag()||""}catch(e){}const tips=(bk?`<div class="k37inst k40tip">${bk}</div>`:""); if(!tips)return h;const i=h.indexOf('<div class="k31addw">');if(i<0)return tips+h;const j=h.indexOf("</div>",i)+6;return h.slice(0,j)+tips+h.slice(j)}}
+{const _r40=render;render=function(){const r=_r40.apply(this,arguments);if(U.view==="tasks"){const v=U.view;U.view="today";try{k32Card();k34Card()}catch(e){}finally{U.view=v}}return r}}
+/* 3. « Par », « En »… ne sont pas des sujets */
+"par en au aux pas plus moins sans sous chez entre vers que qui quoi comme mais donc car si est sont a y se ne leur leurs tres deja ici la-bas meme autre autres faut peut".split(" ").forEach(w=>K32_STOP.add(w));
+try{K32_MEMO=null}catch(e){}
+/* 4. « Reconnecter Google » : rangé dans la barre (point sur ☰ au téléphone), plus de bouton qui flotte ; message clair si la fenêtre Google ne s'ouvre pas */
+{const _ae40=accErr;accErr=function(e){const c=e&&(e.code||e.type||e.message);if(/popup_failed_to_open|popup_closed|popup/i.test(String(c||"")))return "La fenêtre Google n'a pas pu s'ouvrir. Sur iPhone, l'appli posée sur l'écran d'accueil la bloque : reconnecte Google depuis Safari ou depuis le PC.";return _ae40.apply(this,arguments)}}
+function k40Auth(){let n=0;try{n=ST.mode==="db"?needAuth().length:0}catch(e){}return n}
+{const _rs40=renderSide;renderSide=function(){const r=_rs40.apply(this,arguments);try{const S=$("#side");if(!S)return r;S.querySelectorAll(".k40auth,.k40bot").forEach(e=>e.remove());
+ const n=k40Auth();const f=S.querySelector(":scope>.foot");
+ if(n){const h=`<button class="nav k40auth" data-act="k40auth" title="Reconnecter Google">${k27Icon("refresh")}<span class="lbl">Reconnecter Google${n>1?" ("+n+")":""}</span></button>`;if(f)f.insertAdjacentHTML("beforebegin",h);else S.insertAdjacentHTML("beforeend",h)}
+ const bot=`<div class="k40bot"><button class="k40s" data-nav="search">${k27Icon("search")}<span>Rechercher</span></button><button class="k40n" data-act="k40new" aria-label="Nouvelle note" title="Nouvelle note">${k27Icon("pen")}</button></div>`;
+ S.insertAdjacentHTML("beforeend",bot)}catch(e){console.error(e)}return r}}
+{const _mt40=k39Mtop;k39Mtop=function(){const r=_mt40.apply(this,arguments);const b=$("#mtop .k39burger");if(b&&k40Auth()&&!b.querySelector(".k40dot"))b.insertAdjacentHTML("beforeend",`<i class="k40dot" aria-hidden="true"></i>`);return r}}
+{const _ap40=authPill;authPill=function(){const r=_ap40.apply(this,arguments);try{renderSide();k39Mtop()}catch(e){}return r}}
+window.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-act="k40auth"],[data-act="k40new"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();try{k39Drawer(false)}catch(x){}
+ if(t.dataset.act==="k40new"){const c=$("#side>.capbtn");if(c)c.click();else openComposer({});return}
+ if(!$("#kauthp"))authPill();const p=$("#kauthp");if(p&&p.onclick)p.onclick()},true);
 
 document.body.classList.add("sa");
 boot();
