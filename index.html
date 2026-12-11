@@ -1553,7 +1553,12 @@ html body.sa details.k37fold[open]>summary::after{content:" ⌄"}
 html body.sa .k37bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 html body.sa .k37bar>#nq{flex:1 1 240px;min-width:0}
 html body.sa .k37bar>.k37sp{flex:0 1 240px;min-width:0;max-width:100%}
-@media(max-width:820px){html body.sa .k37bar>.k37sp{flex:1 1 100%}}
+@media(max-width:820px){html body.sa .k37bar>.k37sp{flex:1 1 100%}html body.sa .k37bar>#nq{display:none}}
+/* v44 : projets en pastilles qui défilent */
+html body.sa .k37bar>.k44chips{flex:1 1 100%;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+html body.sa .k44chips::-webkit-scrollbar{display:none}
+html body.sa .k44c{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);font:inherit;font-size:14px;white-space:nowrap}
+html body.sa .k44c.on{background:var(--text);border-color:var(--text);color:var(--bg)}
 html body.sa details.k37m>summary.k37m-b{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
 html body.sa .k37m-g{display:grid;gap:2px}
 html body.sa .k37m-g+.k37m-g{border-top:1px solid var(--border);margin-top:4px;padding-top:4px}
@@ -1633,7 +1638,12 @@ html body.sa .k39inst{max-width:680px;margin:16px auto 0}
 /* v40 « encore plus comme Claude » + v41 (dictée, bas du tiroir, Plus déplié) */
 html body.sa #kauthp{display:none}
 html body.sa #side .k40auth{color:var(--acc)}
-html body.sa #side .k40bot,html body.sa #side .k41plus-t,html body.sa #side .k41sheet{display:none}
+/* v44 : le bas de la barre (rond H) partout ; une seule recherche = l'onglet / l'entrée Rechercher ; la lune passe dans le menu du rond (l'état et la version restent visibles) */
+html body.sa #side .k41plus-t,html body.sa #side .k41sheet,html body.sa #side .k41qw,html body.sa #side>.foot [data-act="theme"]{display:none}
+html body.sa.sidecol #side .k40bot{justify-content:center}
+html body.sa #side .k40bot{display:flex;align-items:center;gap:8px;margin-top:auto;padding:10px 0 calc(4px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;z-index:2;background:var(--side)}
+html body.sa #side .k41me{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--text);font:600 16px var(--f-ui)}
+@media(min-width:821px){html body.sa #side .k40n{display:none}}
 html body.sa #mtop .k39burger{position:relative}
 html body.sa #mtop .k40dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 html body.sa .k41mic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--text-2)}
@@ -1649,11 +1659,7 @@ html body.sa .k41mm button{display:flex;align-items:center;gap:12px;min-height:4
  html body.sa #side .sidemore .k41sheet{display:flex}
  html body.sa #side .sidemore .nav{justify-content:flex-start;text-align:left}
  html body.sa #side{overflow-y:auto}
- html body.sa #side .k40bot{display:flex;align-items:center;gap:8px;margin-top:auto;padding:10px 0 calc(4px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;z-index:2;background:var(--side)}
- html body.sa #side .k41me{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--text);font:600 16px var(--f-ui)}
- html body.sa #side .k41qw{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 4px 0 14px;border-radius:22px;background:var(--surface-2);color:var(--text-3)}
- html body.sa #side .k41qw input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;outline:0;padding:0}
- html body.sa #side .k41qw input::-webkit-search-cancel-button{display:none}
+ html body.sa #side .k40n{margin-left:auto}
  html body.sa #side .k40n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--bg)}
  html body.sa #side .k40n svg{width:20px;height:20px}
 }
@@ -3807,7 +3813,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="43";
+const KVER="44";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -5797,7 +5803,7 @@ function k43Deco(){try{
 const K43={sync:0,canon:new Map(),hist:[],hi:-1,at:0,ed:null,b:null,sel:null,want:null};
 const k43Esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 /* espaces en bord de ligne ou doublés : insécables à l'affichage (sinon le navigateur les avale à la frappe) ; k43Txt les rend en espaces normaux */
-function k43Inl(t){return k43Esc(t).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,"$1<i>$2</i>").replace(/^ /," ").replace(/ $/," ").replace(/ {2}/g,"  ")}
+function k43Inl(t){return k43Esc(t).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[\s('’«"])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,"$1<i>$2</i>").replace(/^ /," ").replace(/ $/," ").replace(/ {2}/g,"  ")}
 const K43ROW=l=>/^\s*\|.*\|\s*$/.test(l),K43SEP=l=>/^\s*\|?(\s*:?-{2,}:?\s*\|)+\s*(:?-{2,}:?\s*)?\|?\s*$/.test(l);
 const K43IMGRE=/^!\[([^\]]*)\]\(kimg:([\w-]+)\)\s*$/;
 function k43Li(k,lvl,on,inner,raw){return `<div class="k43li" data-k="${k}" data-lvl="${lvl}"${k==="cl"?` data-on="${on?1:0}"`:""}${raw==null?"":` data-raw="${k43Esc(raw)}"`}>${k==="cl"?'<span class="k43cb" contenteditable="false"></span>':""}${inner||"<br>"}</div>`}
@@ -6030,7 +6036,10 @@ const k43Keep=t=>!!K43.ed&&(t===K43.ed||!!(t&&t.closest&&t.closest("#drawer .cmp
 document.addEventListener("focusin",e=>{if(K43.ed&&e.target===K43.ed)document.body.classList.add("k43foc");else if(!k43Keep(e.target))document.body.classList.remove("k43foc")});
 document.addEventListener("focusout",e=>{if(e.target===K43.ed)setTimeout(()=>{if(!k43Keep(document.activeElement))document.body.classList.remove("k43foc")},120)});
 /* les boutons du bas (« À faire », « Échéance »…) visent la ligne du curseur */
-document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#drawer")&&!e.target.closest("#k43ed,.k43tb,.k43tm,.k43tmenu")&&e.target.closest("button,[data-cmp],[data-k28all],[data-k28proj]"))k43SelLine()},true);
+const k43Low=t=>t&&t.closest&&t.closest("#drawer")&&!t.closest("#k43ed,.k43tb,.k43tm,.k43tmenu")&&t.closest("button,[data-cmp],[data-k28all],[data-k28proj]");
+document.addEventListener("pointerdown",e=>{if(k43Low(e.target))k43SelLine()},true);
+/* même chose au clavier (Entrée ou Espace sur le bouton) */
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&k43Low(e.target))k43SelLine()},true);
 
 /* --- 4. tableaux : 2×2 avec en-tête ; Tab / Maj+Tab de cellule en cellule ; menu ⋯ pour lignes et colonnes --- */
 function k43Cell(){const r=k43Range()||K43.sel;const n=r&&r.startContainer;const el=n&&(n.nodeType===1?n:n.parentNode);return el&&el.closest&&K43.ed&&K43.ed.contains(el)?el.closest("td,th"):null}
@@ -6096,7 +6105,7 @@ document.addEventListener("drop",e=>{if(!K43.ed||!K43.ed.contains(e.target))retu
  const r=document.caretRangeFromPoint&&document.caretRangeFromPoint(e.clientX,e.clientY);if(r){const s=getSelection();s.removeAllRanges();s.addRange(r)}(async()=>{for(const f of fs)await k43ImgAdd(f)})()},true);
 /* lecture : ![légende](kimg:id) devient une image */
 {const _md43=md;md=function(src,opt){const F=[];const s=String(src==null?"":src).split("\n").map(l=>{const m=l.match(K43IMGRE);if(!m)return l;F.push(m);return "K43IMGZ"+(F.length-1)+"Z"}).join("\n");
- let h=_md43.call(this,s,opt);if(F.length)h=h.replace(/(<p[^>]*>)?K43IMGZ(\d+)Z(<\/p>)?/g,(x,a,i)=>{const m=F[+i];return `<figure class="k43img k43rd"><img data-kimg="${k43Esc(m[2])}" alt="${k43Esc(m[1])}">${m[1]?`<figcaption>${k43Esc(m[1])}</figcaption>`:""}</figure>`});return h}}
+ let h=_md43.call(this,s,opt);if(F.length)h=h.replace(/(<p[^>]*>)?K43IMGZ(\d+)Z(<\/p>)?/g,(x,a,i)=>{const m=F[+i];if(!m)return x;return `<figure class="k43img k43rd"><img data-kimg="${k43Esc(m[2])}" alt="${k43Esc(m[1])}">${m[1]?`<figcaption>${k43Esc(m[1])}</figcaption>`:""}</figure>`});return h}}
 /* sauvegarde téléchargée : les images y vont (jamais dans la copie Firebase compressée, trop petite) ; la restauration les remet */
 function k43ImgIds(){const S=new Set();for(const it of ST.items.values()){const t=String(it.body||"");let m;const re=/\(kimg:([\w-]+)\)/g;while((m=re.exec(t)))S.add(m[1])}return [...S]}
 {const _bd43=backupData;backupData=function(){const o=_bd43.apply(this,arguments);if(K43.bk)o.images=K43.bk;return o}}
@@ -6104,7 +6113,7 @@ function k43ImgIds(){const S=new Set();for(const it of ST.items.values()){const 
 {const _rn43=run;run=function(a){if(a!=="dljson"||K43.bkGo)return _rn43.apply(this,arguments);const ids=k43ImgIds();if(!ids.length)return _rn43.apply(this,arguments);const self=this,args=arguments;
  return (async()=>{const L=[];for(const id of ids){const d=await k43ImgGet(id);if(d)L.push({id,data:d})}K43.bk=L;K43.bkGo=1;try{return _rn43.apply(self,args)}finally{K43.bkGo=0;K43.bk=null}})()}}
 {const _rf43=restoreFile;restoreFile=async function(file){const r=await _rf43.apply(this,arguments);
- try{const j=JSON.parse(await file.text());let n=0;for(const m of (j&&j.images)||[])if(m&&typeof m.id==="string"&&/^[\w-]{1,64}$/.test(m.id)&&typeof m.data==="string"&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(m.data)&&m.data.length<=1000000){K43IMG.set(m.id,m.data);await dbWrite(P("images",m.id),x=>x.set({id:m.id,data:m.data,w:0,h:0,at:nowIso()}));n++}
+ try{const j=JSON.parse(await file.text());if(!j||!Array.isArray(j.items))return r;let n=0;for(const m of (j&&j.images)||[])if(m&&typeof m.id==="string"&&/^[\w-]{1,64}$/.test(m.id)&&typeof m.data==="string"&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(m.data)&&m.data.length<=1000000){K43IMG.set(m.id,m.data);await dbWrite(P("images",m.id),x=>x.set({id:m.id,data:m.data,w:0,h:0,at:nowIso()}));n++}
   if(n)toast("Images restaurées : "+n+".",null,"",4000)}catch(e){}return r}}
 
 /* --- 6. micro dans la page (dictée v41 + repli v42 Brave/Windows) et lien (Ctrl+K) --- */
@@ -6150,6 +6159,33 @@ function k43Reveal(){const ed=K43.ed;if(!ed||document.activeElement!==ed)return;
  document.addEventListener("keyup",e=>{if(K43.ed&&e.target===K43.ed&&/^(Arrow|Page|Home|End|Enter)/.test(e.key))later()});
  document.addEventListener("focusin",e=>{if(K43.ed&&e.target===K43.ed)setTimeout(later,60)});
  window.visualViewport&&visualViewport.addEventListener("resize",()=>{if(K43.ed&&document.activeElement===K43.ed)later()})}
+
+/* ---------- v44 « une recherche, Tâches d'abord aujourd'hui, PC comme le téléphone, pastilles » ---------- */
+/* 1. une seule recherche sur téléphone : l'onglet Rechercher (le reste est caché par la feuille de style) */
+
+/* 2. Tâches : en retard et aujourd'hui juste sous « Ajouter une tâche… », puis « Maintenant », puis le reste ; rappel de sauvegarde tout en bas */
+{const _vt44=V.tasks;V.tasks=function(){const h=_vt44.apply(this,arguments);if(typeof h!=="string")return h;
+ try{const t=document.createElement("template");t.innerHTML=h;const R=t.content;const top=c=>[...R.children].find(x=>x.classList.contains(c));const now=top("k39now"),tip=top("k40tip");
+  const day=x=>x.classList.contains("grp")&&/^(En retard|Aujourd)/.test(x.textContent.trim());
+  if(now){const after=[];let n=now.nextElementSibling;while(n){after.push(n);n=n.nextElementSibling}
+   if(after.some(day)){let i=after.findIndex(day);while(i<after.length&&!(after[i].matches("details.k31done")||(after[i].classList.contains("grp")&&!day(after[i]))))i++;
+    if(i<after.length)after[i].before(now);else R.appendChild(now)}}
+  if(tip)R.appendChild(tip);
+  const d=document.createElement("div");d.appendChild(R);return d.innerHTML}catch(e){console.error(e);return h}}}
+
+/* 4. PC : même ordre que les onglets du téléphone (Accueil, Tâches, Projets, Rechercher) ; en bas le rond H (état, version, thème, sauvegarde) */
+function k44Side(){const S=$("#side");if(!S)return;const tk=S.querySelector(':scope>.nav[data-nav="tasks"]');if(!tk)return;
+ let h=S.querySelector(":scope>.nav.k44h");if(!h){tk.insertAdjacentHTML("beforebegin",`<button class="nav k44h" data-nav="today" title="Accueil">${k27Icon("today")}<span class="lbl">Accueil</span></button>`);h=S.querySelector(":scope>.nav.k44h")}
+ h.classList.toggle("on",U.view==="today");
+ const se=S.querySelector(':scope>.nav[data-nav="search"]'),pj=S.querySelector(':scope>.nav[data-nav="carnet"]');if(se&&pj&&pj.nextElementSibling!==se)pj.after(se)}
+{const _rs44=renderSide;renderSide=function(){const r=_rs44.apply(this,arguments);try{k44Side()}catch(e){console.error(e)}return r}}
+
+/* 5. Notes : la liste déroulante « Tous les projets » devient une rangée de pastilles */
+{const _vn44=V.notes;V.notes=function(){let h=_vn44.apply(this,arguments);if(typeof h!=="string")return h;
+ h=h.replace(/<select class="fld k37sp"[^>]*>([\s\S]*?)<\/select>/,(x,o)=>{const L=[...o.matchAll(/<option value="([^"]*)"[^>]*>([^<]*)<\/option>/g)];
+  return `<div class="k44chips" role="group" aria-label="Projet">${L.map(m=>{const on=(U.nsp||"")===m[1];return `<button type="button" class="k44c${on?" on":""}" data-k44sp="${m[1]}" aria-pressed="${on}">${m[1]?m[2]:"Tous"}</button>`}).join("")}</div>`});
+ return h};V.notes.k37=true}
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#view [data-k44sp]");if(!c)return;e.preventDefault();U.nsp=c.dataset.k44sp||null;render()});
 
 document.body.classList.add("sa");
 boot();
