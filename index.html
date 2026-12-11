@@ -3729,7 +3729,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="41";
+const KVER="42";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -5675,6 +5675,23 @@ function k41Later(f){if(K41LATER)return;const go=()=>{K41LATER=0;try{f()}catch(e
 /* la couleur de la barre du téléphone ne se relit que si le thème change (avant : relecture de tout le style après chaque affichage) */
 {const _st41=syncThemeColor;let last=null;syncThemeColor=function(){let k="";try{k=effTheme()+"|"+(ST.settings.accent||"")+"|"+(ST.settings.theme||"")}catch(e){}const m=document.querySelector('meta[name=theme-color]');
  if(k&&k===last&&m&&m.content){try{const dk=k.startsWith("dark");document.documentElement.classList.toggle("klight",!dk);document.documentElement.classList.toggle("kdark",dk)}catch(e){}return}last=k;return _st41.apply(this,arguments)}}
+
+/* ===== v42 « dictée sur Brave » : Brave (et tout navigateur sans le service de Google) a l'objet de dictée mais il échoue toujours (« network »).
+   On n'affiche plus de code d'erreur : on met le curseur dans le champ et on dit quoi faire (Windows + H sur PC). On ne réessaie pas pour rien. ===== */
+const k42Aide=()=>{const u=navigator.userAgent||"";
+ if(/iPhone|iPad|Android/i.test(u))return "Dictée indisponible dans ce navigateur : utilise le micro du clavier.";
+ if(/Mac OS X/i.test(u))return "Dictée indisponible dans ce navigateur : appuie deux fois sur la touche Fn pour dicter.";
+ return "Dictée indisponible dans ce navigateur : appuie sur Windows + H pour dicter, le curseur est déjà dans le champ."};
+const k42Sans=()=>{try{return !!navigator.brave||localStorage.getItem("k42nodict")==="1"}catch(e){return !!navigator.brave}};
+const k42Repli=input=>{try{input&&input.focus()}catch(e){}toast(k42Aide(),null,"",8000)};
+{const _d42=k41Dict;k41Dict=function(input,btn){
+ if(!input)return;
+ if(k42Sans()&&!K41REC)return k42Repli(input);
+ _d42.apply(this,arguments);
+ const r=K41REC;if(!r)return;const _e=r.onerror;
+ r.onerror=function(e){const c=e&&e.error;
+  if(c==="network"){try{localStorage.setItem("k42nodict","1")}catch(x){}return k42Repli(input)}
+  return _e&&_e.apply(this,arguments)}}}
 
 document.body.classList.add("sa");
 boot();
