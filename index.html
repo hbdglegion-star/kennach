@@ -751,11 +751,11 @@ html body.sa{--f-title:"Newsreader",Georgia,"Times New Roman",serif;--f-ui:"Inst
  --ease-out:cubic-bezier(.23,1,.32,1);--sheet:cubic-bezier(.32,.72,0,1);--std:cubic-bezier(.23,1,.32,1)}
 html body.sa,html.klight body.sa{--bg:#F6F5F1;--side:#EFEDE8;--surface:#FFFFFF;--surface-2:#EBE9E4;--surface-3:#DDDBD5;--ink:#1B1D21;--text:#1B1D21;--text-2:#5F636B;--text-3:#5F636B;--muted:#8A8D93;--hl:#F4549E;--on-hl:#1B1D21;--sel:rgba(27,29,33,.06);
  --border:rgba(27,29,33,.09);--border-2:rgba(27,29,33,.16);--pri0:#1B1D21;--on-pri0:#FFFFFF;--acc0:#1B1D21;
- --ty-r:#B5443A;--ty-a:#A86F12;--ty-f:#2D67AD;--ty-t:#2B8159;--ty-d:#7149AA;--ty-n:var(--text-2);--late:#B42318;--red:#B42318;--danger:#B42318;--ok:#2F7D5B;--warn:#8A5A00;--wait:#4B5468;
+ --ty-r:#B5443A;--ty-a:#A86F12;--ty-f:#2D67AD;--ty-t:var(--text-2);--ty-d:#7149AA;--ty-n:var(--text-2);--late:#B42318;--red:#B42318;--danger:#B42318;--ok:var(--text);--warn:#8A5A00;--wait:#4B5468;
  --shadow:0 1px 2px rgba(0,0,0,.05);--float:0 8px 24px rgba(0,0,0,.06),0 0 0 1px rgba(27,29,33,.06);--scrim:rgba(0,0,0,.32);--e1:var(--shadow);--e2:var(--float);--e3:var(--float)}
 html.kdark body.sa{--bg:#141415;--side:#111112;--surface:#19191B;--surface-2:#222225;--surface-3:#2C2C30;--ink:#EDEDED;--text:#EDEDED;--text-2:#A1A1A6;--text-3:#A1A1A6;--muted:#76767C;--hl:#F4549E;--on-hl:#1B1D21;--sel:rgba(255,255,255,.06);
  --border:rgba(255,255,255,.07);--border-2:rgba(255,255,255,.14);--pri0:#EDEDED;--on-pri0:#141415;--acc0:#EDEDED;
- --ty-r:#EE8B80;--ty-a:#E9B35E;--ty-f:#7FB0EE;--ty-t:#6CCB9B;--ty-d:#B49BEA;--ty-n:var(--text-2);--late:#F0796F;--red:#F0796F;--danger:#F0796F;--ok:#5CC39A;--warn:#E3B15C;--wait:#A9B0C1;
+ --ty-r:#EE8B80;--ty-a:#E9B35E;--ty-f:#7FB0EE;--ty-t:var(--text-2);--ty-d:#B49BEA;--ty-n:var(--text-2);--late:#F0796F;--red:#F0796F;--danger:#F0796F;--ok:var(--text);--warn:#E3B15C;--wait:#A9B0C1;
  --shadow:none;--float:0 0 0 1px rgba(255,255,255,.10),0 18px 40px rgba(0,0,0,.45);--scrim:rgba(0,0,0,.5)}
 /* v43 : la couleur de Réglages n'est plus appliquée (réglage gardé en mémoire) ; tout est à l'encre */
 html body.sa{--pri:var(--pri0);--on-pri:var(--on-pri0);--acc:var(--acc0);--accent:var(--acc);--accent-soft:color-mix(in srgb,var(--acc) 10%,transparent);--line:var(--border-2)}
@@ -957,8 +957,8 @@ html body.sa .empty::before,html body.sa .empty::after{content:none!important;di
 html body.sa .empty b{display:block;font:500 16px/22px var(--f-ui);color:var(--text);margin-bottom:6px;font-style:normal}
 html body.sa .empty .btn,html body.sa .empty button{margin-top:12px}
 /* avatars */
-html body.sa .av{position:relative;isolation:isolate;color:#fff;flex-shrink:0}
-html body.sa .av::after{content:none} /* le fond est assombri en JS (k27Avatars) : lettre blanche ≥ 4,5:1 */
+html body.sa .av{position:relative;isolation:isolate;background:var(--surface-2)!important;color:var(--text)!important;flex-shrink:0} /* v51 : initiale à l'encre, plus de rond vert (D88) ; !important : couleur posée en ligne par l'artefact */
+html body.sa .av::after{content:none}
 html body.sa .btn kbd{color:inherit;border-color:currentColor;opacity:.9}
 /* tiroir, voile, palette, messages */
 html body.sa .scrim.on{background:var(--scrim)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1226,7 +1226,8 @@ html body.sa .tri .ttl,html body.sa .tri h2,html body.sa .tricard h2,html body.s
 
 /* la barre d'outils reste en bas de la page (au-dessus du clavier), le reste suit le texte */
 html body.sa #drawer.compose .cmp-db{display:flex;flex-direction:column}
-html body.sa #drawer.compose .cmp-db>.cmp-tools{order:99;margin-top:auto;align-self:stretch}
+html body.sa #drawer.compose .cmp-db>.cmp-tools{order:99;margin-top:0;align-self:stretch}
+html body.sa #drawer.compose .cmp-db>.cmp-foot{order:98;margin-top:auto;padding:12px 0} /* v51 : le nombre de mots en bas de page, juste au-dessus de la barre, plus au milieu du blanc */
 html body.sa #drawer.compose .cmp-db>*:not(.cmp-tools){width:100%;flex:none} /* en colonne flexible, chaque bloc garde toute la largeur (même bord gauche, #217) */
 html body.sa .mdv .cbx{display:inline-grid;place-items:center;line-height:1;vertical-align:-3px}
 /* tâche 6 : la fiche reprend l'en-tête et la barre d'Écrire */
@@ -1416,11 +1417,12 @@ html body.sa .ce.gev{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 html body.sa .cmore{font:500 11px/14px var(--f-ui);color:var(--text-3)}
 html body.sa .k27calnav{display:inline-flex;gap:4px;flex-wrap:nowrap}
 html body.sa [data-addday]{width:32px;height:32px;padding:0!important;justify-content:center;margin-left:auto;font:500 18px/1 var(--f-ui)}
+@media(max-width:820px){html body.sa:is([data-view=carnet],[data-view=achats],[data-view=waiting]) .hdr{flex-direction:row;flex-wrap:nowrap}html body.sa:is([data-view=carnet],[data-view=achats],[data-view=waiting]) .hdr>div:first-child{flex:1 1 0;min-width:0;width:auto}html body.sa:is([data-view=carnet],[data-view=achats],[data-view=waiting]) .hdr>.act{flex:none;width:auto;margin:0}}
 @media(max-width:820px){html body.sa .cd{min-height:64px;padding:4px}html body.sa .ce{font-size:11px;line-height:14px}html body.sa body[data-view=cal] .hdr{flex-wrap:wrap}}
 /* Achats : légende d'étape */
 html body.sa .k27ach-leg{margin:4px 0 10px;font:500 14px/20px var(--f-ui);color:var(--text)}
 /* Décisions : champ « Noter une décision… » */
-html body.sa .k27dec{display:flex;gap:8px;margin:-8px 0 24px}html body.sa .k27dec .fld{flex:1;min-width:0}
+html body.sa .k27dec{display:flex;gap:8px;margin:0 0 24px}html body.sa .k27dec .fld{flex:1;min-width:0}
 /* Revue : numéros lisibles dans les 2 thèmes, chaque étape a sa flèche */
 html body.sa[data-view=review] .sp .av{background:var(--surface-2)!important;color:var(--text)!important;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--f-ui);flex:none}
 html body.sa[data-view=review] .sp .av::after{content:none}
@@ -1702,6 +1704,7 @@ html body.sa .k43src{display:none}
 html body.sa #drawer.compose.k43on .cmp-tools>.tool[data-cmp="check"],html body.sa #drawer.compose.k43on .cmp-tools>.tool[data-cmp="list"],html body.sa #drawer.compose.k43on .cmp-tools>.tool[data-cmp="preview"],html body.sa #drawer.k43on #cmppv{display:none}
 /* l'italique se voit même si la police italique n'est pas encore là (hors connexion) */
 html body.sa .k43ed i,html body.sa .k43ed em,html body.sa .k43rd i,html body.sa #drawer .db i,html body.sa #focus i{font-synthesis:style}
+html body.sa #drawer.compose .cmp-db{cursor:text}
 html body.sa .k43ed{position:relative;outline:none;min-height:260px;padding:4px 0 96px;font:400 16px/26px var(--f-ui);color:var(--text);caret-color:var(--text);word-wrap:break-word;overflow-wrap:anywhere;text-wrap:pretty}
 @media (min-width:821px){html body.sa .k43ed{min-height:340px}}
 html body.sa .k43ed.k43empty::before{content:attr(data-ph);position:absolute;top:4px;left:0;color:var(--muted);pointer-events:none}
@@ -1968,9 +1971,9 @@ const MORE_V=["fiches","cal","tasks","upcoming","waiting","search","ask","photo"
 function moreSheet(){
  const c=counts();const b=(v,ic,l,sub,badge)=>`<button class="sp" style="display:flex;gap:12px;align-items:center;padding:12px 14px" data-nav="${v}"><span class="ic" style="width:24px;height:24px">${ic}</span><div style="flex:1;min-width:0"><b style="font-size:15px">${l}</b><p style="margin:0">${sub}</p></div>${badge?`<span class="chip t-task">${badge}</span>`:""}</button>`;
  $("#drawer").innerHTML=`<div class="dh"><b>Tout Kennach</b><button class="x" data-act="close">${I.x}</button></div><div class="db">
- <div class="lbl2" style="margin-top:0">Mes tâches</div><div style="display:grid;gap:8px">${b("tasks",I.check.replace(/12/g,"20").replace('stroke-width="3.2"','stroke="currentColor" stroke-width="2"'),"Tâches","Tout ce qui est à faire, par projet")}${b("upcoming",I.cal,"À venir","Ce qui a une date dans les prochains jours")}${b("cal",I.cal,"Calendrier","Le mois en un coup d'œil")}${b("waiting",I.wait,"En attente de","Ce que les autres te doivent",c.wait||"")}</div>
+ <div class="lbl2" style="margin-top:0">Mes tâches</div><div style="display:grid;gap:8px">${b("tasks",I.check.replace(/12/g,"20").replace('stroke-width="3.2"','stroke="currentColor" stroke-width="2"'),"Tâches","Tout ce qui est à faire, par projet")}${b("upcoming",I.cal,"À venir","Ce qui a une date dans les prochains jours")}${b("cal",I.cal,"Calendrier","Le mois en un coup d'œil")}${b("waiting",I.wait,"En attente","Ce que les autres te doivent",c.wait||"")}</div>
  <div class="lbl2">Outils</div><div style="display:grid;gap:8px">${b("mails",I.mail,"Mails","Tes mails à traiter, brouillon en un clic")}${b("fiches",I.book,"Fiches","Tes sujets : résumé, détail, journaux")}${b("photo",I.cam,"Photo du cahier","Photographier une page, l'IA la tape")}${b("ask",I.spark,"Demande au carnet","Poser une question sur tes notes")}${b("veille",I.globe,"Veille","Failles et pannes : Mon parc et monde",vCrit()||"")}${b("search",I.search,"Chercher","Retrouver une note")}</div>
- <div class="lbl2">Suivi</div><div style="display:grid;gap:8px">${b("meeting",I.meet,"Mode réunion","Notes de réunion → décisions + actions")}${b("journal",I.cal,"Journal du jour","Ce que tu as noté et fini aujourd'hui")}${b("decisions",I.dec,"Décisions","Tout ce qui a été décidé")}${b("review",I.star,"Revue hebdo","15 min le vendredi pour tout remettre à plat")}${SHARED.imports&&SHARED.imports.size?b("import",I.inbox,"Import","Éléments à valider",SHARED.imports.size):""}${b("settings",I.star,"Réglages","Thème, sauvegarde, aide")}</div></div>`;
+ <div class="lbl2">Suivi</div><div style="display:grid;gap:8px">${b("meeting",I.meet,"Mode réunion","Notes de réunion → décisions + actions")}${b("journal",I.cal,"Journal","Ce que tu as noté et fini aujourd'hui")}${b("decisions",I.dec,"Décisions","Tout ce qui a été décidé")}${b("review",I.star,"Revue de la semaine","15 min le vendredi pour tout remettre à plat")}${SHARED.imports&&SHARED.imports.size?b("import",I.inbox,"Import","Éléments à valider",SHARED.imports.size):""}${b("settings",I.star,"Réglages","Thème, sauvegarde, aide")}</div></div>`;
  $("#drawer").classList.add("on");$("#scrim").classList.add("on");
 }
 function renderSide(){
@@ -1980,7 +1983,7 @@ function renderSide(){
  <button class="capbtn" data-act="cap">${I.plus}<span>Écrire…</span><kbd>C</kbd></button>
  ${n("today",I.sun,"Aujourd'hui",c.late||null)}${n("notes",I.note,"Notes")}${n("tasks",I.check.replace(/12/g,"18").replace("stroke-width=\"3.2\"","stroke=\"currentColor\" stroke-width=\"2\""),"Tâches")}${n("carnet",I.book,"Projets")}${n("meeting",I.meet,"Réunion")}${n("fiches",I.book,"Fiches")}
  ${projs.length?`<div class="sec">Projets</div>${projs.map(s=>`<button class="nav ${U.view==="space"&&U.space===s.id?"on":""}" data-space="${s.id}"><span class="dot" style="background:${s.color}"></span><span class="lbl">${esc(s.name)}</span><span class="ct">${items().filter(i=>i.space===s.id&&open_(i)&&i.type==="task").length||""}</span></button>`).join("")}`:""}
- <button class="nav moret" data-act="sidemore">${I.menu}<span class="lbl">${U.sideMore?"Moins":"Plus"}</span>${!U.sideMore&&c.inbox?`<span class="ct">${c.inbox}</span>`:""}</button><div class="sidemore ${U.sideMore?"on":""}">${n("inbox",I.inbox,"Boîte",c.inbox,true)}${n("upcoming",I.cal,"À venir")}${n("cal",I.cal,"Calendrier")}${n("waiting",I.wait,"En attente de",c.wait)}${n("journal",I.cal,"Journal du jour")}${n("decisions",I.dec,"Décisions")}${n("review",I.star,"Revue hebdo")}${n("mails",I.mail,"Mails")}${SHARED.imports.size?n("import",I.inbox,"Import",SHARED.imports.size,true):""}${n("settings",I.star,"Réglages")}</div>
+ <button class="nav moret" data-act="sidemore">${I.menu}<span class="lbl">${U.sideMore?"Moins":"Plus"}</span>${!U.sideMore&&c.inbox?`<span class="ct">${c.inbox}</span>`:""}</button><div class="sidemore ${U.sideMore?"on":""}">${n("inbox",I.inbox,"À ranger",c.inbox,true)}${n("upcoming",I.cal,"À venir")}${n("cal",I.cal,"Calendrier")}${n("waiting",I.wait,"En attente",c.wait)}${n("journal",I.cal,"Journal")}${n("decisions",I.dec,"Décisions")}${n("review",I.star,"Revue de la semaine")}${n("mails",I.mail,"Mails")}${SHARED.imports.size?n("import",I.inbox,"Import",SHARED.imports.size,true):""}${n("settings",I.star,"Réglages")}</div>
  <div class="foot"><span class="sync" id="syncdot"></span><span id="synctxt"></span><button style="margin-left:auto" data-act="theme" title="Thème">${I.moon}</button></div>`;
  const bt=(v,ic,l,badge)=>`<button class="${U.view===v?"on":""}" data-nav="${v}">${ic}<span>${l}</span>${badge?`<span class="badge">${badge}</span>`:""}</button>`;
  $("#bnav").innerHTML=bt("today",I.sun,"Aujourd'hui")+bt("notes",I.note,"Notes")+`<button data-act="cap" aria-label="Écrire"><span class="plus">${I.plus}</span></button>`+bt("tasks",I.check.replace(/12/g,"18").replace("stroke-width=\"3.2\"","stroke=\"currentColor\" stroke-width=\"2\""),"Tâches")+`<button class="${MORE_V.includes(U.view)?"on":""}" data-act="more">${I.menu}<span>Plus</span></button>`;
@@ -2130,11 +2133,11 @@ V.person=()=>{
  ${rest.length?`<div class="grp">Réunions, décisions, notes</div>${listHTML(rest)}`:""}`;
 };
 V.decisions=()=>{const a=items().filter(i=>i.type==="decision").sort((x,y)=>new Date(y.createdAt)-new Date(x.createdAt));
- return `<div class="hdr"><div><h1>Journal de décisions</h1><div class="sub">Quoi, pourquoi, ce qu'on a écarté. Tape « d … » pour en noter une.</div></div></div>${a.map(i=>`<div class="card" style="cursor:pointer" data-open="${i.id}"><div class="sub" style="font-size:12px;color:var(--text-3)">${fmtDate(i.createdAt)}${sp(i.space)?" · "+esc(sp(i.space).name):""}</div><b>${esc(i.title)}</b>${i.body?`<div class="mdv" style="color:var(--text-2);font-size:14px;margin-top:6px">${md(i.body)}</div>`:""}</div>`).join("")||'<div class="empty"><b>Aucune décision notée.</b>Ex : d Robocopy hors heures seulement</div>'}`};
+ return `<div class="hdr"><div><h1>Décisions</h1><div class="sub">Quoi, pourquoi, ce qu'on a écarté. Tape « d … » pour en noter une.</div></div></div>${a.map(i=>`<div class="card" style="cursor:pointer" data-open="${i.id}"><div class="sub" style="font-size:12px;color:var(--text-3)">${fmtDate(i.createdAt)}${sp(i.space)?" · "+esc(sp(i.space).name):""}</div><b>${esc(i.title)}</b>${i.body?`<div class="mdv" style="color:var(--text-2);font-size:14px;margin-top:6px">${md(i.body)}</div>`:""}</div>`).join("")||'<div class="empty"><b>Aucune décision notée.</b>Ex : d Robocopy hors heures seulement</div>'}`};
 const jItems=n=>{const d=day(n),e=day(n+1);const inR=x=>x&&new Date(x)>=d&&new Date(x)<e;return items().filter(i=>inR(i.createdAt)||inR(i.doneAt)).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt))};
 V.journal=()=>{const n=U.jday;const a=jItems(n);const d=day(n);
  return `<div class="hdr"><div><h1>Journal</h1><div class="sub">${cap1(JOURS[d.getDay()])} ${fmtDate(d)}</div></div><div class="act daynav"><button class="btn" data-jd="-1">←</button><button class="btn" data-jd="0">Auj.</button><button class="btn" data-jd="1" ${n>=0?"disabled":""}>→</button><button class="btn" data-act="copyj">Copier</button></div></div>${listHTML(a)||'<div class="empty"><b>Journée vierge.</b></div>'}`};
-V.search=()=>`<div class="hdr"><div><h1>Chercher</h1><div class="sub">Mots, @personne, #espace, est:retard, est:attente, est:fait, type:decision</div></div></div><div class="cap"><textarea id="sq" rows="1" placeholder="Chercher…"></textarea></div>${searchChips()}<div id="sres"></div>`;
+V.search=()=>`<div class="hdr"><div><h1>Rechercher</h1><div class="sub">Mots, @personne, #espace, est:retard, est:attente, est:fait, type:decision</div></div></div><div class="cap"><textarea id="sq" rows="1" placeholder="Chercher…"></textarea></div>${searchChips()}<div id="sres"></div>`;
 V.meeting=()=>`<div class="hdr"><div><h1>Mode réunion</h1><div class="sub">Note librement. À la fin : décisions, actions et mail de suivi.</div></div></div>
  <input class="fld" id="mt" placeholder="Titre : ex. Point Fournisseur caméras R+6" style="margin-bottom:8px">
  <select class="fld" id="msp" style="margin-bottom:10px"><option value="">Projet : aucun</option>${spaces().filter(s=>s.kind!=="archive").map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select>
@@ -2162,9 +2165,9 @@ V.settings=()=>{const a=items();
 function render(){
  const ae=document.activeElement;const keep=ae&&ae.id&&$("#view").contains(ae)?{id:ae.id,v:ae.value,s:ae.selectionStart,e:ae.selectionEnd}:null;
  const oldAns=U.view==="ask"?$("#ans"):null;
- renderSide();$("#view").innerHTML=stateBanner()+(V[U.view]||V.today)();
+ renderSide();const nh=stateBanner()+(V[U.view]||V.today)();const garde=typeof k51Put==="function"&&k51Put($("#view"),nh,ae);if(!garde)$("#view").innerHTML=nh;
  if(oldAns&&U.askMode==="q"){const na=$("#ans");if(na)na.replaceWith(oldAns)}
- if(keep){const el=document.getElementById(keep.id);if(el){if(el.value!==undefined&&keep.v!==undefined)el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.e)}catch(e){}}}
+ if(keep&&!garde){const el=document.getElementById(keep.id);if(el){if(el.value!==undefined&&keep.v!==undefined)el.value=keep.v;el.focus();try{el.setSelectionRange(keep.s,keep.e)}catch(e){}}}
  bindView();selBar();if(U.focus)drawFocus();applyLook();$("#view").classList.toggle("wide",U.view==="cal");
  {const nT=items().filter(i=>open_(i)&&i.due&&diffD(i.due)<=0&&i.status!=="someday"&&i.status!=="inbox").length;const t=(nT?`(${nT}) `:"")+"Kennach";if(document.title!==t)document.title=t}
  if(ST.mode==="db"||ST.mode==="local"){const ib=counts().inbox;if(U.lastInbox>0&&ib===0){celebrate();toast("Boîte à zéro. Bravo "+KNAME()+" ✨")}U.lastInbox=ib}
@@ -2174,7 +2177,7 @@ function bindView(){
  if(ci){const upd=()=>{ci.style.height="auto";ci.style.height=ci.scrollHeight+"px";const v=ci.value.trim();$("#capchips").innerHTML=v?chipsFor(parseCapture(v.split("\n")[0])):""};if(!ci.value&&U.capDraft)ci.value=U.capDraft;upd();
   ci.addEventListener("input",()=>{U.capDraft=ci.value;upd()});
   ci.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();const ok=saveCapture(ci.value);if(ok){ci.value="";U.capDraft="";upd()}}})}
- const sq=$("#sq");if(sq){if(U.sq!=null){U.sqv=U.sq;U.sq=null}if(U.sqv&&!sq.value)sq.value=U.sqv;if(!sq.dataset.b){sq.dataset.b=1;const run=()=>{U.sqv=sq.value;$("#sres").innerHTML=listHTML(search(sq.value))||(sq.value?'<div class="empty">Aucun résultat.</div>':"")};sq.addEventListener("input",run);run();if(document.activeElement!==sq&&!("ontouchstart" in window))sq.focus()}}
+ const sq=$("#sq");if(sq){if(U.sq!=null){U.sqv=U.sq;U.sq=null}if(U.sqv&&!sq.value)sq.value=U.sqv;if(sq.k51run)sq.k51run();if(!sq.dataset.b){sq.dataset.b=1;const run=sq.k51run=()=>{U.sqv=sq.value;$("#sres").innerHTML=listHTML(search(sq.value))||(sq.value?'<div class="empty">Aucun résultat.</div>':"")};sq.addEventListener("input",run);run();if(document.activeElement!==sq&&!("ontouchstart" in window))sq.focus()}}
  const vq=$("#veq");if(vq)vq.addEventListener("input",()=>{U.veqDraft=vq.value});
  const aq=$("#askq");if(aq){aq.addEventListener("input",()=>{U.askQ=aq.value});aq.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();U.askMode==="a"?assist(aq.value):ask(aq.value)}})}
  document.querySelectorAll("[data-pk2]").forEach(el=>el.addEventListener("change",()=>{if(U.plan&&U.plan.acts[+el.dataset.pk2]){U.plan.acts[+el.dataset.pk2].on=el.checked;render()}}));
@@ -3157,7 +3160,7 @@ function pushRecent(q){q=String(q||"").trim();if(q.length<2)return;const r=[q,..
 
 /* 8. aide raccourcis */
 function helpSheet(){$("#drawer").innerHTML=`<div class="dh"><b>Raccourcis</b><button class="x" data-act="close">${I.x}</button></div><div class="db"><div class="keys">
- ${[["Ctrl/⌘ K","Palette : tout faire"],["C","Capturer"],["/","Chercher"],["G puis T / B / V / A / C / J","Aujourd'hui / Boîte / À venir / Attente / Carnet / Journal"],["Ctrl/⌘ S","Enregistrer la note"],["Ctrl/⌘ Entrée","Fermer la note"],["Ctrl/⌘ Z","Annuler la dernière action"],["Échap","Fermer"],["?","Cette aide"],["Clic droit / appui long","Actions rapides sur une ligne"]].map(([k,l])=>`<div><kbd>${k}</kbd><span>${l}</span></div>`).join("")}</div></div>`;
+ ${[["Ctrl/⌘ K","Palette : tout faire"],["C","Nouvelle note"],["/","Rechercher"],["G puis T / B / V / A / C / J","Accueil / À ranger / À venir / En attente / Projets / Journal"],["Ctrl/⌘ S","Enregistrer la note"],["Ctrl/⌘ Entrée","Fermer la note"],["Ctrl/⌘ Z","Annuler la dernière action"],["Échap","Fermer"],["?","Cette aide"],["Clic droit / appui long","Actions rapides sur une ligne"]].map(([k,l])=>`<div><kbd>${k}</kbd><span>${l}</span></div>`).join("")}</div></div>`;
  $("#drawer").classList.add("on");$("#scrim").classList.add("on")}
 
 /* 9-14. Google / Outlook */
@@ -3521,7 +3524,7 @@ V.fiches=()=>{if(U.fi.files===null)fiLoadCache();const a=fiAcc();
  if(a&&!U.fi.busy&&!U.fi.err&&(U.fi.files===null||!U.fi.at||Date.now()-new Date(U.fi.at)>15*60e3))setTimeout(()=>fiRefresh(false),0);
  if(U.fi.open)return fiDetail();
  const head=`<div class="hdr"><div><h1>Fiches</h1><div class="sub">${a?`Dossier « ${esc(fiFolder())} » · ${esc(a.email)}${U.fi.at?" · à jour "+hm(new Date(U.fi.at)):""}`:"Tes fiches de travail, à jour à chaque session."}</div></div><div class="act">${a?`<button class="btn" data-act="firef" ${U.fi.busy?"disabled":""}>${U.fi.busy?"…":"↻"}</button>`:""}</div></div>`;
- if(!a)return head+`<div class="card"><b>Brancher tes fiches</b><p class="cardsub">Kennach lit ton dossier de fiches dans Google Drive (lecture seule) : chaque sujet avec son résumé, le détail et les journaux de session.</p><div class="frow"><button class="btn pri" data-nav="settings">Réglages › Comptes connectés</button></div><p class="cardsub" style="margin-top:8px">Sur le compte qui contient le dossier, allume « 📁 Fiches ».</p></div>`;
+ if(!a)return head+`<div class="card"><b>Brancher tes fiches</b><p class="cardsub">Kennach lit ton dossier de fiches dans Google Drive (lecture seule) : chaque sujet avec son résumé, le détail et les journaux de session.</p><div class="frow"><button class="btn pri" data-nav="settings">Réglages › Comptes connectés</button></div><p class="cardsub" style="margin-top:8px">Sur le compte qui contient le dossier, allume l'option Fiches.</p></div>`;
  if(U.fi.err&&!U.fi.files)return head+`<div class="banner err">${esc(U.fi.err==="no_acc"?"Aucun compte avec « Fiches »":U.fi.err)}</div>`;
  if(!U.fi.files)return head+skel();
  const G=fiGroups();const q=nn(U.fi.q);const nNew=G.reduce((s,g)=>s+g.items.filter(fiSeen).length,0);
@@ -3837,7 +3840,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="50";
+const KVER="51";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -3889,7 +3892,7 @@ function openComposer(o={}){
  <textarea id="cmpb" class="cmp-b" placeholder="Écris ici, comme dans ton cahier…">${esc(it?it.body||"":(o.text||""))}</textarea>
  <div class="cmp-tools"><button class="tool" data-cmp="check">${ICN.check} Case à cocher</button><button class="tool" data-cmp="list">• Liste</button><button class="tool ${U.cmp.task?"on":""}" data-cmp="task">${ICN.target} C'est une tâche</button><label class="tool cmp-date">${ICN.cal}<span id="cmpdl">${U.cmp.due?fmtDue(U.cmp.due):"Date"}</span><input type="date" id="cmpdate" value="${U.cmp.due?ymd(new Date(U.cmp.due)):""}"></label>${CAP.dict?`<button class="tool" data-cmp="mic">🎙 Dicter</button>`:""}</div></div>`;
  cmpChips();d.classList.add("on");$("#scrim").classList.add("on");
- setTimeout(()=>{const f=it?$("#cmpb"):$("#cmpt");f&&f.focus();cmpGrow()},120)}
+ setTimeout(cmpGrow,120)/* (v51) le curseur se pose une seule fois, à la fin de l'ouverture (sa_v43) */}
 function cmpChips(){const el=$("#cmpsp");if(!el)return;const c=U.cmp;let R=recentSpaces(7);if(c.space&&sp(c.space)){R=R.filter(s=>s.id!==c.space);R.unshift(sp(c.space))}
  el.innerHTML=`<button class="tool ${!c.space?"on":""}" data-cmpsp="">Sans projet</button>${R.map(s=>`<button class="tool ${c.space===s.id?"on":""}" data-cmpsp="${s.id}"><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</button>`).join("")}<button class="tool" data-cmpsp="__new">+ Nouveau</button>`}
 function cmpGrow(){const b=$("#cmpb");if(!b)return;b.style.height="auto";b.style.height=Math.max(b.scrollHeight,innerWidth<=820?260:340)+"px"}
@@ -3931,7 +3934,7 @@ V.notes=()=>{const q=nn(U.nq);const all=[...ST.items.values()].filter(i=>!i.dele
  <div class="pick nfil"><button class="tool ${!U.nsp?"on":""}" data-nsp="">Toutes</button>${recentSpaces(12).map(s=>`<button class="tool ${U.nsp===s.id?"on":""}" data-nsp="${s.id}"><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</button>`).join("")}</div>
  ${all.length?`<div class="ngrid">${all.slice(0,200).map(card).join("")}</div>`:`<div class="empty"><b>${q||U.nsp?"Rien trouvé.":"Pas encore de note."}</b>${q||U.nsp?"":"Touche « Écrire » pour commencer."}</div>`}`};
 function fmtRel(d){if(!d)return"";const m=Math.round((Date.now()-new Date(d))/60000);if(m<1)return"à l'instant";if(m<60)return"il y a "+m+" min";const h=Math.round(m/60);if(h<24)return"il y a "+h+" h";const j=Math.round(h/24);if(j===1)return"hier";if(j<7)return"il y a "+j+" jours";return fmtDate(d)}
-document.addEventListener("input",e=>{if(e.target&&e.target.id==="nq"){U.nq=e.target.value;const p=e.target.selectionStart;render();const n=$("#nq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}}});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="nq"){U.nq=e.target.value;const p=e.target.selectionStart;render();const n=$("#nq");if(n&&n!==document.activeElement){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}}});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-nsp],[data-act=sidemore]");if(!t)return;if(t.dataset.act==="sidemore"){e.stopImmediatePropagation();U.sideMore=!U.sideMore;try{localStorage.setItem("k_sidemore",U.sideMore?"1":"")}catch(_){}return render()}U.nsp=t.dataset.nsp;render()},true);
 try{U.sideMore=!!localStorage.getItem("k_sidemore")}catch(e){}
 /* --- [I21-I30] Aujourd'hui : écrire d'abord, dernières notes ensuite --- */
@@ -4182,8 +4185,7 @@ function cmp18Layout(isNew){const d=$("#drawer");const b=$("#cmpb"),sp=$("#cmpsp
  const anchor=$("#cmppv")||b;if(sp&&anchor.parentNode)anchor.after(sp);
  const tpl=$("#cmptpl"),menu=d.querySelector(".cmp-menu");
  if(tpl&&menu){const btns=[...tpl.querySelectorAll("[data-tpl]")];if(btns.length){const g=document.createElement("div");g.className="cmp-mtpl";g.innerHTML=`<div class="cmp-mlbl">Modèles</div>`;btns.forEach(x=>g.appendChild(x));menu.appendChild(g)}tpl.remove()}
- if(isNew){try{b.focus({preventScroll:true})}catch(_){b.focus()}setTimeout(()=>{if(U.cmp&&document.activeElement!==b&&$("#cmpb")===b)try{b.focus({preventScroll:true})}catch(_){}},150)}
- else if(kCoarse()){b.readOnly=true;setTimeout(()=>{if(document.activeElement===b)b.blur();b.readOnly=false},220)}}
+}
 {const _oc18=openComposer;openComposer=function(o={}){_oc18(o);if(!U.cmp)return;cmp18Layout(!o.id)}}
 /* sans titre : à la fin, la 1re ligne devient le titre et sort du texte (sauf liste ou case à cocher) */
 {const _cs18=cmpSave;cmpSave=function(f){if(f&&U.cmp){const t=$("#cmpt"),b=$("#cmpb");if(t&&b&&!t.value.trim()){const L=b.value.replace(/^\s+/,"").split("\n");const first=(L[0]||"").trim();
@@ -4852,11 +4854,11 @@ function k27Lists(){const v=$("#view");if(!v)return;
 try{if(typeof gsPaint==="function"){const _gp27=gsPaint;gsPaint=function(){const r=_gp27.apply(this,arguments);try{k27Lists();k27Dedupe();k27Typo($("#view"))}catch(e){}return r}}}catch(e){}
 /* ===== tâche 8 : autres écrans ===== */
 /* [B214] palette : mêmes noms que la barre, plus de syntaxe dans le champ */
-try{const RN={cap:"Écrire…","nav:inbox":"À ranger","nav:tri":"Trier ce qui est à ranger","nav:tasks":"Tâches","nav:waiting":"En attente","nav:carnet":"Projets","nav:meeting":"Réunion","nav:decisions":"Décisions","nav:review":"Revue de la semaine",newspace:"Nouveau projet",mdpick:"Choisir mes priorités du jour"};CMDS.forEach(c=>{if(RN[c[1]])c[0]=RN[c[1]]})}catch(e){}
+try{const RN={"nav:today":"Accueil","nav:journal":"Journal","nav:mails":"Mails",cap:"Écrire…","nav:inbox":"À ranger","nav:tri":"Trier ce qui est à ranger","nav:tasks":"Tâches","nav:waiting":"En attente","nav:carnet":"Projets","nav:meeting":"Réunion","nav:decisions":"Décisions","nav:review":"Revue de la semaine",newspace:"Nouveau projet",mdpick:"Choisir mes priorités du jour"};CMDS.forEach(c=>{if(RN[c[1]])c[0]=RN[c[1]]})}catch(e){}
 try{V_TITLE.inbox="· À ranger";V_TITLE.carnet="· Projets";V_TITLE.space="· Projet";V_TITLE.waiting="· En attente"}catch(e){}
 function k27PalFix(){const q=$("#palq");if(q&&/est:|@|#/.test(q.placeholder))q.placeholder="Chercher ou agir…";
  /* [B267] une icône de l'appli devant chaque ligne (plus de « → » ni de ▤ pour un dossier d'achat) */
- const PIC=[[/^Aujourd/,"today"],[/^Notes?\b|Note du jour/,"notes"],[/^Tâches/,"tasks"],[/^Projets|Nouveau projet/,"projects"],[/^Réunion/,"meeting"],[/^Achats|dossier/i,"achats"],[/^Fiches/,"fiches"],[/^Calendrier/,"cal"],[/^À venir/,"upcoming"],[/^Journal/,"journal"],[/^Décisions/,"decision"],[/^Revue/,"review"],[/^Réglages|^État/,"settings"],[/^En attente/,"waiting"],[/^Chercher/,"search"],[/^À ranger|^Trier/,"inbox"],[/^Écrire/,"pen"],[/priorités/,"todo"],[/^Modèle/,"notes"]];
+ const PIC=[[/^Aujourd|^Accueil/,"today"],[/^Notes?\b|Note du jour/,"notes"],[/^Tâches/,"tasks"],[/^Projets|Nouveau projet/,"projects"],[/^Réunion/,"meeting"],[/^Achats|dossier/i,"achats"],[/^Fiches/,"fiches"],[/^Calendrier/,"cal"],[/^À venir/,"upcoming"],[/^Journal/,"journal"],[/^Décisions/,"decision"],[/^Revue/,"review"],[/^Réglages|^État/,"settings"],[/^En attente/,"waiting"],[/^Chercher/,"search"],[/^À ranger|^Trier/,"inbox"],[/^Écrire/,"pen"],[/priorités/,"todo"],[/^Modèle/,"notes"]];
  document.querySelectorAll("#pal .pr").forEach(b=>{if(b.dataset.k27)return;b.dataset.k27="1";let ic=null;const tn=[...b.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());const first=b.firstElementChild;
   if(tn&&/^\s*[○▤]\s/.test(tn.nodeValue)){const title=b.textContent.replace(/^\s*[○▤]\s*/,"").replace(b.querySelector("small")?b.querySelector("small").textContent:"","").trim();const isA=items().some(i=>i.type==="achat"&&(i.title||"")===title);ic=isA?"achats":/○/.test(tn.nodeValue)?"tasks":"notes";tn.nodeValue=tn.nodeValue.replace(/^\s*[○▤]\s*/,"")}
   else if(tn&&/^\s*→\s*/.test(tn.nodeValue)){tn.nodeValue=tn.nodeValue.replace(/^\s*→\s*/,"");const lab=b.textContent.trim();const f=PIC.find(([re])=>re.test(lab));ic=f?f[1]:"chev"}
@@ -5901,7 +5903,7 @@ function k43Retag(b,kind,lvl){let n;
  [...b.childNodes].forEach(c=>{if(!(c.nodeType===1&&c.classList.contains("k43cb")))n.appendChild(c)});
  if(!n.textContent.trim()&&!n.querySelector("br"))n.appendChild(document.createElement("br"));b.replaceWith(n);return n}
 /* remet la page d'aplomb après une frappe : morceaux isolés → paragraphe, cases, numéros, vide */
-function k43Fix(){const ed=K43.ed;if(!ed)return;let n=ed.firstChild,run=null;
+function k43Fix(){const ed=K43.ed;if(!ed)return;const r0=document.activeElement===ed&&k43Range(),n0=r0&&r0.startContainer,o0=r0?r0.startOffset:0,c0=!!r0&&r0.collapsed;let n=ed.firstChild,run=null;
  while(n){const nx=n.nextSibling;const blockish=n.nodeType===1&&/^(P|H[1-6]|DIV|TABLE|FIGURE|PRE|UL|OL|BLOCKQUOTE)$/.test(n.tagName);
   if(!blockish){if(n.nodeType===3&&!n.nodeValue.length){n.remove()}else{if(!run){run=document.createElement("p");ed.insertBefore(run,n)}run.appendChild(n)}}
   else{run=null;if(n.tagName==="DIV"&&!n.classList.contains("k43li")){const p=document.createElement("p");while(n.firstChild)p.appendChild(n.firstChild);n.replaceWith(p)}
@@ -5915,7 +5917,9 @@ function k43Fix(){const ed=K43.ed;if(!ed)return;let n=ed.firstChild,run=null;
    if(k==="ol"){cnt[l]=cnt[l]?cnt[l]+1:(+b.dataset.start||1);cnt.length=l+1;b.dataset.n=cnt[l]}else if(l===0)cnt.length=0;
    if(!b.textContent.trim()&&!b.querySelector("br"))b.appendChild(document.createElement("br"))}
   else{cnt.length=0;b.querySelectorAll(".k43cb").forEach(x=>x.remove());if(/^(P|H[1-3])$/.test(b.tagName)&&!b.textContent&&!b.querySelector("br,img"))b.appendChild(document.createElement("br"))}}
- if(!ed.firstElementChild)ed.innerHTML="<p><br></p>"}
+ if(!ed.firstElementChild)ed.innerHTML="<p><br></p>"
+ /* (v51) iPhone : après un effacement complet le curseur restait hors des blocs, et chaque lettre faisait sa ligne */
+ if(c0){const s=getSelection(),r=k43Range();if(!r||r.startContainer===ed){if(n0!==ed&&ed.contains(n0)){const q=document.createRange();q.setStart(n0,Math.min(o0,n0.nodeType===3?n0.nodeValue.length:n0.childNodes.length));q.collapse(true);s.removeAllRanges();s.addRange(q)}else{const b=ed.children[Math.min(o0,ed.children.length-1)];b&&k43Put(b,null)}}}}
 /* page → zone de texte (et donc brouillon, compteurs, sauvegarde) */
 function k43Sync(force){if(!k43Live())return;const ed=K43.ed,b=K43.b;k43Fix();const m=k43ToMd(ed);
  if(m!==b.value){K43.sync=1;try{b.value=m}finally{K43.sync=0}b.dispatchEvent(new Event("input",{bubbles:true}))}
@@ -6035,7 +6039,8 @@ const K43MQ=matchMedia("(max-width:820px)");
 function k43Place(){const ed=K43.ed;const tb=ed&&ed.isConnected&&document.querySelector("#drawer .k43tb");if(!tb)return;const tools=document.querySelector("#drawer .cmp-tools");
  if(K43MQ.matches&&tools){if(tb.parentNode!==tools)tools.prepend(tb)}else if(tb.nextElementSibling!==ed)ed.before(tb)}
 K43MQ.addEventListener&&K43MQ.addEventListener("change",k43Place);
-{const _oc43=openComposer;openComposer=function(){const r=_oc43.apply(this,arguments);try{const d=$("#drawer");d&&d.classList.remove("k43on");k43Open($("#cmpb"));k43Place()}catch(e){console.error(e)}return r}}
+{const _oc43=openComposer;openComposer=function(){const r=_oc43.apply(this,arguments);try{const d=$("#drawer");d&&d.classList.remove("k43on");k43Open($("#cmpb"));k43Place();
+ /* (v51) nouvelle note : curseur dans le texte tout de suite ; ancienne : au clavier seulement (au doigt, on lit d'abord) */const b=$("#cmpb");if(b&&U.cmp&&(U.cmp.isNew||!kCoarse())){b.focus({preventScroll:true});if(U.cmp.isNew&&K43.ed&&K43.ed.lastElementChild&&K43.ed.isConnected)k43Put(K43.ed.lastElementChild,null)}}catch(e){console.error(e)}return r}}
 {const _pv43=cmpPreview;cmpPreview=function(on){if(on&&k43Live()){if(U.cmp)U.cmp.preview=false;return}return _pv43.apply(this,arguments)}}
 document.addEventListener("input",e=>{if(e.target!==K43.ed&&!(K43.ed&&K43.ed.contains(e.target)))return;let f=false;if(e.inputType==="insertText"&&e.data===" ")f=k43Auto();k43Sync(f||!/^(insertText|deleteContentBackward|deleteContentForward|insertCompositionText)$/.test(e.inputType||""))});
 document.addEventListener("beforeinput",e=>{if(!K43.ed||!K43.ed.contains(e.target))return;const t=e.inputType;
@@ -6316,6 +6321,41 @@ function k50Land(c){if(!c||!c.isNew||!c.id||U.cmp||$("#drawer").classList.contai
 /* Échap, à côté, retour du téléphone : closeDrawer seul. On attend la fin du geste ; une page choisie entre-temps gagne. */
 {const _cd50=closeDrawer;closeDrawer=function(){const c=U.cmp;const r=_cd50.apply(this,arguments);if(c&&!U.k50nav){clearTimeout(U.k50t);U.k50t=setTimeout(()=>k50Land(c),0)}return r}}
 {const _nv50=nav;nav=function(){clearTimeout(U.k50t);const o=U.k50nav;U.k50nav=true;try{return _nv50.apply(this,arguments)}finally{U.k50nav=o}}}
+
+
+/* ---------- v51 « Le curseur reste » (docs/superpowers/specs/2026-12-23-v51-curseur-design.md) ---------- */
+/* 1. redessiner la page sans détruire le champ où on écrit : ce champ et ses parents restent en place, tout le reste est remplacé.
+   Faux = pas de champ à garder (ou page changée) : l'appelant remplace tout. */
+const K51_CHAMPS=["k39in","k31add","sq","nq","mbody","mt"];
+function k51Put(v,html,ae){if(!ae||!K51_CHAMPS.includes(ae.id)||!v.contains(ae)||U.view!==U.lastView)return false;
+ const t=document.createElement("template");t.innerHTML=html;const nf=t.content.getElementById(ae.id);if(!nf)return false;
+ const path=(e,top)=>{const L=[];for(;e&&e!==top;e=e.parentNode)L.unshift(e);return L};const A=path(ae,v),B=path(nf,t.content);
+ if(A.length!==B.length||A.slice(0,-1).some((x,i)=>x.tagName!==B[i].tagName))return false;
+ let po=v,pn=t.content;A.forEach((a,i)=>{const b=B[i];[...po.childNodes].forEach(x=>{if(x!==a)x.remove()});
+  const L=[...pn.childNodes],k=L.indexOf(b);a.before(...L.slice(0,k));a.after(...L.slice(k+1));
+  if(a!==ae){[...a.attributes].forEach(x=>{if(!b.hasAttribute(x.name))a.removeAttribute(x.name)});[...b.attributes].forEach(x=>{if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value)})}
+  po=a;pn=b});return true}
+
+/* 2. toute la page blanche s'écrit : à côté du texte, dessous, dans la marge */
+const k51Vide=t=>!!t&&k43Live()&&!!U.cmp&&(t.id==="cmpfoot"||!!(t.matches&&t.matches("#drawer.compose .cmp-db")));
+/* au doigt : le clavier ne se referme pas entre deux touchers */
+document.addEventListener("mousedown",e=>{if(kCoarse()&&k51Vide(e.target))e.preventDefault()});
+document.addEventListener("click",e=>{if(!k51Vide(e.target))return;const s=getSelection();if(s&&!s.isCollapsed)return;/* on vient de sélectionner du texte */
+ const ed=K43.ed,ti=$("#cmpt"),r=ed.getBoundingClientRect();
+ if(ti&&e.clientY<ti.getBoundingClientRect().bottom){ti.focus();try{ti.setSelectionRange(ti.value.length,ti.value.length)}catch(x){}return}
+ const last=ed.lastElementChild,x=Math.min(Math.max(e.clientX,r.left+2),r.right-2);let c=null;
+ if(last&&e.clientY<=last.getBoundingClientRect().bottom){const y=Math.max(e.clientY,r.top+8);if(document.caretPositionFromPoint){const q=document.caretPositionFromPoint(x,y);if(q){c=document.createRange();c.setStart(q.offsetNode,q.offset)}}else if(document.caretRangeFromPoint)c=document.caretRangeFromPoint(x,y)}
+ ed.focus({preventScroll:true});if(c&&ed.contains(c.startContainer)){c.collapse(true);s.removeAllRanges();s.addRange(c)}else if(last)k43Put(last,null)});
+/* 3. ⋯ refermé sans rien choisir : au clavier, on continue d'écrire là où on était */
+document.addEventListener("toggle",e=>{const d=e.target;if(!d||d.open||!d.matches||!d.matches("#drawer.compose details.cmp-more")||kCoarse()||!k43Live())return;const a=document.activeElement;if(a&&a!==document.body&&!d.contains(a))return;
+ const r=K43.sel,ed=K43.ed;ed.focus({preventScroll:true});if(r&&ed.contains(r.startContainer)){const s=getSelection();s.removeAllRanges();s.addRange(r)}},true);
+/* 4. page d'une tâche ou d'une réunion : cliquer dans le blanc garde le curseur où il est ; au clavier, sans curseur, on écrit à la fin du texte */
+const k51Fiche=t=>!!t&&!!t.matches&&(t.id==="edstat"||t.matches("#drawer:not(.compose) .db"))&&!!$("#edb");
+document.addEventListener("mousedown",e=>{const a=document.activeElement;if(!a||(a.id!=="edb"&&a.id!=="edt"))return;const t=e.target;
+ /* au doigt, le navigateur vise parfois un texte voisin : tout ce qui n'est pas un contrôle compte comme du blanc */
+ if(k51Fiche(t)||(kCoarse()&&t.closest&&t.closest("#drawer:not(.compose) .db")&&!t.closest("button,a,input,textarea,select,label,summary,[contenteditable],[role=button]")))e.preventDefault()});
+document.addEventListener("click",e=>{if(!k51Fiche(e.target)||kCoarse())return;const a=document.activeElement,s=getSelection();if((a&&a!==document.body&&$("#drawer").contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(s&&!s.isCollapsed))return;
+ const b=$("#edb");b.focus({preventScroll:true});try{b.setSelectionRange(b.value.length,b.value.length)}catch(x){}});
 
 document.body.classList.add("sa");
 boot();
