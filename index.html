@@ -822,7 +822,7 @@ html body.sa code,html body.sa .mdv code{font-family:ui-monospace,"SF Mono",Cons
  html body.sa #side>.capbtn{grid-column:11;justify-self:end}
  /* le panneau de Plus : Récentes puis les autres rubriques */
  html body.sa #side>.k56p{position:absolute;top:70px;right:36px;width:320px;max-height:min(640px,calc(100vh - 96px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:18px;background:var(--pa);box-shadow:var(--float)}
- html body.sa #side>.k56p{display:flex;flex-direction:column}html body.sa .k56p>.k39rec{order:2}html body.sa .k56p>*{flex:none}html body.sa #side>.k56p:not(.on){display:none}
+ html body.sa #side>.k56p{display:flex;flex-direction:column}html body.sa .k56p>*{flex:none}html body.sa #side>.k56p:not(.on){display:none}
  html body.sa .k56p .nav{height:44px;border-radius:10px;padding:0 12px;color:var(--text)}
  html body.sa .k56p .sec{padding:12px 12px 6px}
  html body.sa .wrap{max-width:1000px;padding:20px 36px 96px;margin:0 auto}
@@ -1621,8 +1621,8 @@ html body.sa .k39n .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white
 html body.sa #side .k39brand{cursor:pointer}
 html body.sa .k39hdr{display:none}
 html body.sa .sidemore{display:block}
-html body.sa .k41plus-t{display:block}
-html body.sa #side [data-act="k41sheet"]{display:none}
+/* v57 : ☰ ne montre que trois pages ; Récentes est dans Notes, les autres pages dans le ⋯ de leur rubrique (K57P, sa_v57.js) */
+html body.sa #side .k56p>:is(.k39rec,.k41plus-t),html body.sa #side .sidemore>:not([data-nav="cal"],[data-nav="achats"],[data-nav="settings"]){display:none}
 #k39veil{display:none}
 @media(max-width:820px){
  html body.sa #side{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:min(84vw,320px);z-index:62;overflow-y:auto;transform:translateX(-104%);transition:transform .28s var(--sheet);padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:none}
@@ -1633,7 +1633,6 @@ html body.sa #side [data-act="k41sheet"]{display:none}
  html body.sa.k39dr #k39veil{display:block;position:fixed;inset:0;z-index:61;background:var(--scrim)}
  html body.sa #side :is(.lbl,.sec,.ct,.brand span){display:revert}
  html body.sa .k56p .nav{justify-content:flex-start;text-align:left;flex:none}
- html body.sa #side .sidemore [data-act="k41sheet"]{display:flex}
  html body.sa #mtop{gap:10px;padding-left:12px;padding-right:12px}
  html body.sa #mtop .k50s{margin-left:auto}
  html body.sa #mtop .k39burger,html body.sa #mtop .k50s{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:transparent;border:0;color:var(--text)}
@@ -1783,6 +1782,19 @@ html body.sa .k43tb{display:flex;align-items:center;gap:2px;position:sticky;top:
 html body.sa .k43tb::-webkit-scrollbar{display:none}
 html body.sa .k43b{flex:none;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:var(--text-2);cursor:pointer;transition:background-color .14s cubic-bezier(.22,1,.36,1),color .14s cubic-bezier(.22,1,.36,1),transform .12s cubic-bezier(.22,1,.36,1)}
 html body.sa .k43b:active{transform:scale(.96)}
+/* le micro n'est dans la barre que pendant la dictée, pour l'arrêter ; sinon il est dans « … » */
+html body.sa .k43b[data-k43="mic"]:not(.on){display:none}
+html body.sa .k57m{position:fixed;z-index:91;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:min(348px,calc(100vw - 16px));box-sizing:border-box;padding:8px;border-radius:16px;background:var(--pa);box-shadow:var(--float)}
+html body.sa .k57m button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--text);font:400 14px/18px var(--f-ui);text-align:left;cursor:pointer}
+html body.sa .k57m .k43bt,html body.sa .k57m svg{flex:none;width:20px;text-align:center}
+html body.sa .k57m .k43bt{font:600 13px/1 var(--f-ui)}
+@media (hover:hover) and (pointer:fine){html body.sa .k57m button:hover{background:var(--surface-2)}}
+html body.sa .k57b{min-height:44px}
+html body.sa .k57all{margin-top:14px}
+/* Notes, l'essentiel : le titre et une ligne ; l'extrait est dans « Voir tout » */
+html body.sa .k57l :is(.ncard-s,.k34fin,.kkind){display:none}
+/* le titre de la section suffit */
+html body.sa .k46s[data-k46="pages"] .card>b{display:none}
 html body.sa .k43b.on{background:var(--sel);color:var(--text)}
 html body.sa .k43b .k43bt{font:600 13px/1 var(--f-ui);letter-spacing:-.01em}
 @media (hover:hover) and (pointer:fine){html body.sa .k43b:hover{background:var(--sel);color:var(--text)}}
@@ -3909,7 +3921,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="56";
+const KVER="57";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -5559,7 +5571,9 @@ function k37Notes(){if(U.nsp&&!k37Sp().some(s=>s.id===U.nsp))U.nsp=null;/* v38 :
  all.sort(U.nsort==="az"?(a,b)=>String(a.title||"").localeCompare(String(b.title||""),"fr"):(a,b)=>dt(b)-dt(a));
  const L=k37Sp();const narch=[...ST.items.values()].filter(i=>i.archived&&!i.deletedAt&&(i.type!=="task"||k52Ecrit(i))).length;
  const left=(()=>{const o=[U.k35fin,U.nsp,U.narch];U.k35fin=true;U.nsp=null;U.narch=false;try{return k37NoteList().length}finally{[U.k35fin,U.nsp,U.narch]=o}})();/* v38 : même compte que la liste montrée */
- const menu=k37Menu("notes",[{items:[{attrs:'data-nsort="1"',label:U.nsort==="az"?"Trier par date":"Trier de A à Z"},left||U.k35fin?{attrs:"data-k35fin",label:U.k35fin?"Tout voir":`À finir (${left})`}:null,narch||U.narch?{attrs:'data-narch="1"',label:U.narch?"Retour aux notes":`Archives (${narch})`}:null]}]);
+ const ess=k57Ess(all.length);
+ const menu=k37Menu("notes",[{items:[ess?null:{attrs:'data-nsort="1"',label:U.nsort==="az"?"Trier par date":"Trier de A à Z"},left||U.k35fin?{attrs:"data-k35fin",label:U.k35fin?"Tout voir":`À finir (${left})`}:null,narch||U.narch?{attrs:'data-narch="1"',label:U.narch?"Retour aux notes":`Archives (${narch})`}:null]},...k57MenuNotes()]);
+ if(ess)return k57Notes(all,menu);
  const what=[U.narch?"Archives":"",U.k35fin?"À finir":"",U.nsort==="az"?"de A à Z":""].filter(Boolean);
  const sub=`${all.length} note${all.length>1?"s":""}${what.length?" · "+what.join(" · "):""}`;
  let body="";if(!all.length)body=`<div class="empty"><b>${U.nq||U.nsp||U.k35fin||U.narch?"Rien trouvé.":"Pas encore de note."}</b>${U.nq||U.nsp||U.k35fin||U.narch?"":"Touche « Écrire » pour commencer."}</div>`;
@@ -5715,11 +5729,11 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const K39_BURGER='<svg class="k27i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg>';
 const K39_T={tasks:"Tâches",carnet:"Projets",notes:"Notes",search:"Rechercher",settings:"Réglages",cal:"Calendrier",waiting:"En attente",inbox:"À ranger",achats:"Achats",fiches:"Fiches",meeting:"Réunion",journal:"Journal",decisions:"Décisions",review:"Revue",upcoming:"À venir",trash:"Corbeille"};
 function k39Title(){if(U.view==="today")return "";if(U.view==="space"){const s=sp(U.space);return s?s.name:"Projet"}return K39_T[U.view]||String(V_TITLE[U.view]||"").replace(/^·\s*/,"")}
-function k39Mtop(){const m=$("#mtop");if(!m)return;const t=k39Title();m.innerHTML=`<button class="k39burger" data-act="k39menu" aria-label="Mes notes" title="Mes notes">${K39_BURGER}</button>${t?`<b class="k39mt">${esc(t)}</b>`:""}<button class="k50s" data-nav="search" aria-label="Rechercher" title="Rechercher">${k27Icon("search")}</button>`}
+function k39Mtop(){const m=$("#mtop");if(!m)return;const t=k39Title();m.innerHTML=`<button class="k39burger" data-act="k39menu" aria-label="Menu" title="Menu">${K39_BURGER}</button>${t?`<b class="k39mt">${esc(t)}</b>`:""}<button class="k50s" data-nav="search" aria-label="Rechercher" title="Rechercher">${k27Icon("search")}</button>`}
 function k39Bnav(){const b=$("#bnav");if(!b)return;const n=k39NowN();const it=(v,ic,l)=>`<button class="k39t ${U.view===v||(v==="carnet"&&U.view==="space")?"on":""}" data-nav="${v}" aria-label="${l}" title="${l}">${k27Icon(ic)}${v==="tasks"&&n?'<i class="k39dot" aria-hidden="true"></i>':""}</button>`;
  b.classList.add("k39b");b.innerHTML=it("today","today","Accueil")+it("notes","notes","Notes")+it("tasks","tasks","Tâches")+it("carnet","projects","Projets")+`<button class="k39add" data-act="k40new" aria-label="Nouvelle note" title="Nouvelle note">${k27Icon("plus")}</button>`}
 {const _rs39b=renderSide;renderSide=function(){const r=_rs39b.apply(this,arguments);try{k39Mtop();k39Bnav()}catch(e){console.error(e)}return r}}
-function k39Drawer(open){let v=$("#k39veil");if(!v){v=document.createElement("div");v.id="k39veil";document.body.appendChild(v)}document.body.classList.toggle("k39dr",!!open);const s=$("#side");if(s){if(open){s.setAttribute("role","dialog");s.setAttribute("aria-label","Mes notes")}else{s.removeAttribute("role")}}}
+function k39Drawer(open){let v=$("#k39veil");if(!v){v=document.createElement("div");v.id="k39veil";document.body.appendChild(v)}document.body.classList.toggle("k39dr",!!open);const s=$("#side");if(s){if(open){s.setAttribute("role","dialog");s.setAttribute("aria-label","Menu")}else{s.removeAttribute("role")}}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-act="k39menu"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();k39Drawer(!document.body.classList.contains("k39dr"))},true);
 /* window : avant les actions en capture sur document (data-open s'arrête net) */
 window.addEventListener("click",e=>{if(e.target&&e.target.id==="k39veil"){e.preventDefault();k39Drawer(false);return}
@@ -6090,7 +6104,7 @@ function k43Cmd(k){if(!k43Live())return;const ed=K43.ed;if(!k43Range()&&K43.sel&
  if(k==="check")return k43SetKind("cl");
  const f={table:typeof k43TblNew==="function"&&k43TblNew,image:typeof k43ImgPick==="function"&&k43ImgPick,link:typeof k43Link==="function"&&k43Link,mic:typeof k43Mic==="function"&&k43Mic}[k];f&&f()}
 function k43Paint(){if(!k43Live())return;const r=k43Range();const b=r&&k43BlockOf(r.startContainer);const kd=k43Kind(b);
- document.querySelectorAll(".k43tb .k43b").forEach(x=>{const k=x.dataset.k43;let on=false;try{on=k==="bold"||k==="italic"?!!r&&document.queryCommandState(k):k===kd||(k==="check"&&kd==="cl")}catch(e){}x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+ document.querySelectorAll(".k43tb .k43b").forEach(x=>{const k=x.dataset.k43;if(k==="mic")return;/* v57 : allumé et éteint par la dictée seule */let on=false;try{on=k==="bold"||k==="italic"?!!r&&document.queryCommandState(k):k===kd||(k==="check"&&kd==="cl")}catch(e){}x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 /* ouverture : une page par zone de texte */
 let k43Imgs=null,k43TblEnter=null;
 function k43Open(b){if(!b||b._k43||!k43Ok())return;b._k43=1;
@@ -6142,7 +6156,7 @@ document.addEventListener("click",e=>{const cb=e.target.closest&&e.target.closes
  const t=e.target.closest&&e.target.closest(".k43tb [data-k43]");if(t){e.preventDefault();k43Cmd(t.dataset.k43);k43Paint()}});
 document.addEventListener("selectionchange",()=>{const r=k43Range();if(r){K43.sel=r.cloneRange();k43Paint()}});
 /* la barre reste ouverte quand le focus passe dans la rangée d'outils (sinon elle se cache, la rangée bouge et le toucher tombe à côté) */
-const k43Keep=t=>!!K43.ed&&(t===K43.ed||!!(t&&t.closest&&t.closest("#drawer .cmp-tools,.k43tb,.k43lk,.k43tm,.k43tmenu")));
+const k43Keep=t=>!!K43.ed&&(t===K43.ed||!!(t&&t.closest&&t.closest("#drawer .cmp-tools,.k43tb,.k43lk,.k43tm,.k43tmenu,.k57m")));
 document.addEventListener("focusin",e=>{if(K43.ed&&e.target===K43.ed)document.body.classList.add("k43foc");else if(!k43Keep(e.target))document.body.classList.remove("k43foc")});
 document.addEventListener("focusout",e=>{if(e.target===K43.ed)setTimeout(()=>{if(!k43Keep(document.activeElement))document.body.classList.remove("k43foc")},120)});
 /* les boutons du bas (« À faire », « Échéance »…) visent la ligne du curseur */
@@ -6670,7 +6684,7 @@ function k56Side(){const S=$("#side"),mt=S&&S.querySelector(":scope>.moret");if(
  let p=S.querySelector(":scope>.k56p");if(!p){p=document.createElement("div");p.className="k56p";mt.after(p)}
  S.querySelectorAll(":scope>:is(.k39rec,.k41plus-t,.sidemore)").forEach(e=>p.appendChild(e));
  const ord=[".k39rec",".k41plus-t",".sidemore"].map(q=>p.querySelector(q)).filter(Boolean);if(ord.some((e,i)=>p.children[i]!==e))ord.forEach(e=>p.appendChild(e));
- const on=!!U.sideMore;p.classList.toggle("on",on);mt.setAttribute("aria-expanded",String(on));mt.setAttribute("aria-label",on?"Fermer le menu":"Récentes et autres rubriques");mt.title=mt.getAttribute("aria-label");
+ const on=!!U.sideMore;p.classList.toggle("on",on);mt.setAttribute("aria-expanded",String(on));mt.setAttribute("aria-label",on?"Fermer le menu":"Menu");mt.title=mt.getAttribute("aria-label");
  const s=S.querySelector(':scope>[data-nav="search"]');if(s)s.setAttribute("aria-label","Rechercher")}
 {const _k=k39Side;k39Side=function(){const r=_k.apply(this,arguments);try{k56Side()}catch(e){console.error(e)}return r}}
 {const _r=renderSide;renderSide=function(){const r=_r.apply(this,arguments);try{k56Side()}catch(e){console.error(e)}return r}}
@@ -6810,7 +6824,7 @@ function k56Pick(){const ed=K43.ed;if(!ed)return;k56PickFin();const r0=k43Range(
  const peint=()=>{const q=k28Norm(inp.value).trim().split(/\s+/).filter(Boolean);L=T.filter(i=>{const t=k28Norm(i.title);return q.every(w=>t.includes(w))}).slice(0,q.length?20:6);n=0;
   box.innerHTML=L.length?L.map((i,k)=>`<button type="button" role="option" tabindex="-1" aria-selected="${k===0}" class="${k===0?"on":""}" data-k="${k}"><b>${esc(i.title)}</b>${sp(i.space)?`<span>${esc(sp(i.space).name)}</span>`:""}</button>`).join(""):"<p>Aucune note ne porte ce nom.</p>";place()};
  const bouge=d=>{if(!L.length)return;n=(n+d+L.length)%L.length;[...box.children].forEach((e,k)=>{e.classList.toggle("on",k===n);e.setAttribute("aria-selected",String(k===n))});box.children[n].scrollIntoView({block:"nearest"})};
- const place=()=>{const tb=document.querySelector("#drawer .k43tb"),t=tb&&tb.getBoundingClientRect(),h=x.offsetHeight,w=x.offsetWidth,bt=document.querySelector('.k43tb [data-k43="note"]'),bl=bt?bt.getBoundingClientRect().left:t?t.left:8;if(!t)return;
+ const place=()=>{const tb=document.querySelector("#drawer .k43tb"),t=tb&&tb.getBoundingClientRect(),h=x.offsetHeight,w=x.offsetWidth,bt=document.querySelector('.k43tb [data-k43="plus"]'),bl=bt?bt.getBoundingClientRect().left:t?t.left:8;if(!t)return;
   x.style.left=Math.round(Math.max(8,Math.min(innerWidth-w-8,bl-12)))+"px";x.style.top=Math.round(innerWidth<=820?Math.max(8,(t.top||innerHeight-60)-h-8):t.bottom+6)+"px"};
  const ferme=k56PickFin=()=>{x.remove();document.removeEventListener("pointerdown",dehors,true)},dehors=e=>{if(!x.contains(e.target))ferme()};
  const remet=()=>{ed.focus({preventScroll:true});if(r){const s=getSelection();s.removeAllRanges();s.addRange(r)}};
@@ -6829,6 +6843,60 @@ K43BTN.push(["note","Relier une note",K43SV(K27I.k56lien)],["voix","Enregistrer 
 if(!K41SR)K43BTN.splice(K43BTN.findIndex(b=>b[0]==="mic"),1); /* pas de dictée ici : pas de micro inutile */
 {const _c=k43Cmd;k43Cmd=function(k){const r=_c.apply(this,arguments);if(k43Live()){if(k==="note")k56Pick();else if(k==="voix")k56Rec()}return r}}
 try{k56Side();render()}catch(e){console.error(e)}
+
+/* ---------- v57 « Simple » (docs/superpowers/plans/2026-12-24-v57-simple.md) : moins de choses à l'écran, rien de supprimé ---------- */
+
+/* 1. où vit chaque page rangée : ☰ ne garde que Calendrier, Achats, Réglages (le reste est caché dans sa_cahier.css) */
+const K57P={meeting:"notes",decisions:"notes",inbox:"notes",waiting:"tasks",ordre:"tasks",upcoming:"cal",journal:"cal",fiches:"settings",review:"settings",mails:"settings",import:"settings",etat:"settings",trash:"settings"};
+const K57T={notes:"Notes",tasks:"Tâches",cal:"Calendrier",settings:"Réglages"};
+function k57Side(){const S=$("#side"),more=S&&S.querySelector(".sidemore");if(!more)return;
+ ["settings","achats","cal"].forEach(v=>{const n=more.querySelector(`[data-nav="${v}"]`);if(n&&more.firstElementChild!==n)more.prepend(n)});
+ const pa=K57P[U.view],mt=S.querySelector(":scope>.moret");if(!pa)return;
+ S.querySelectorAll(`.nav[data-nav="${pa}"]`).forEach(e=>e.classList.add("on"));document.querySelectorAll(`#bnav [data-nav="${pa}"]`).forEach(e=>e.classList.add("on"));
+ if(mt)mt.classList.toggle("on",pa==="cal"||pa==="settings")}
+{const _p=k27SidePlus;k27SidePlus=function(){const r=_p.apply(this,arguments);try{k57Side()}catch(e){console.error(e)}return r}}
+{const _k=k39Side;k39Side=function(){const r=_k.apply(this,arguments);try{k57Side()}catch(e){console.error(e)}return r}}
+{const _r=renderSide;renderSide=function(){const r=_r.apply(this,arguments);try{k57Side()}catch(e){console.error(e)}return r}}
+/* une page rangée dit d'où elle vient */
+function k57Retour(){const v=$("#view"),pa=K57P[U.view];if(!v||!pa||v.querySelector('.k27back,[data-fiopen=""]'))return;
+ v.insertAdjacentHTML("afterbegin",`<button type="button" class="k27back k57b" data-nav="${pa}">${K43SV('<path d="m15 18-6-6 6-6"/>')}<span>${K57T[pa]}</span></button>`)}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{k57Retour()}catch(e){console.error(e)}return r}}
+
+/* 2. Calendrier et Réglages montrent leurs pages rangées */
+{const _c=V.cal;V.cal=function(){const m=k37Menu("cal",[{items:[{attrs:'data-nav="upcoming"',label:"À venir"},{attrs:'data-nav="journal"',label:"Journal du jour"}]}]);return _c.apply(this,arguments).replace(/(<div class="hdr">[\s\S]*?<div class="act">[\s\S]*?)(<\/div><\/div>)/,(x,a,b)=>a+m+b)}}
+K46S.unshift(["pages","Autres pages",/^(Aller à)/]);
+{const _s=V.settings;V.settings=function(){const il=v=>!!document.querySelector(`#side .sidemore [data-nav="${v}"]`);
+ const L=[["fiches","Fiches"],["review","Revue de la semaine"],["mails","Mails"],["import","À importer"]].filter(([v])=>v==="review"||il(v));
+ return _s.apply(this,arguments).replace('<div class="card">',()=>`<div class="card"><b>Aller à</b><div class="frow">${L.map(([v,l])=>`<button class="btn" data-nav="${v}">${l}</button>`).join("")}</div></div><div class="card">`)}}
+
+/* 3. Notes : les épinglées, les dernières, et un seul bouton pour le reste */
+const K57N={pin:6,rec:8,peu:12};
+const k57Ess=n=>!U.k57all&&!U.nsp&&!U.k35fin&&!U.narch&&!(U.nq||"").trim()&&U.nsort!=="az"&&n>K57N.peu;
+function k57MenuNotes(){const n=counts().inbox;return [{items:[{attrs:'data-nav="meeting"',label:"Réunion"},{attrs:'data-nav="decisions"',label:"Décisions"},n?{attrs:'data-nav="inbox"',label:`À ranger (${n})`}:null]}]}
+function k57Notes(all,menu){const P=all.filter(i=>i.pinned),R=all.filter(i=>!i.pinned).slice(0,K57N.rec),grp=(t,L)=>L.length?`<div class="grp">${t}</div><div class="ngrid k57l">${L.map(k37NoteCard).join("")}</div>`:"";
+ return `<div class="hdr k31h k37h"><div><h1>Notes</h1></div><div class="act">${menu}</div></div>
+ <div class="k37bar"><input class="fld" id="nq" placeholder="Chercher dans mes notes…" value="${esc(U.nq||"")}" aria-label="Chercher dans mes notes"></div>${grp("Épinglées",P.slice(0,K57N.pin))}${grp("Dernières notes",R)}<button type="button" class="k56all k57all" data-k57all>Voir tout (${all.length})</button>`}
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-k57all]")))return;e.preventDefault();U.k57all=true;render();const m=$("#main")||document.scrollingElement;if(m)m.scrollTop=0});
+{const _n=nav;nav=function(v){U.k57all=false;if(v==="notes"){U.nsp=null;U.k35fin=false;U.narch=false;U.nsort="recent";U.nq=""}return _n.apply(this,arguments)}}
+
+/* 4. barre d'écriture : cinq boutons et « … », qui dit le nom de chaque outil */
+const K57B=["bold","ul","check","image","voix","mic"],K57M=["h1","h2","italic","ol","table","note","link","mic"];
+const K57ALL=new Map(K43BTN.map(b=>[b[0],b]));
+K57ALL.get("image")[1]="Photo ou image";K57ALL.get("link")[1]="Lien web";
+K57ALL.set("plus",["plus","Plus d'outils",k27Icon("dots")]);
+K43BTN.splice(0,K43BTN.length,...[...K57B,"plus"].map(k=>K57ALL.get(k)).filter(Boolean));
+let k57Fin=()=>{};
+function k57Menu(){if(document.querySelector(".k57m"))return k57Fin();const bt=document.querySelector('#drawer .k43tb [data-k43="plus"]');if(!bt)return;const cl=document.activeElement===bt;
+ const x=document.createElement("div");x.className="k57m";x.setAttribute("role","group");x.setAttribute("aria-label","Plus d'outils");
+ x.innerHTML=K57M.map(k=>K57ALL.get(k)).filter(Boolean).map(([k,l,i])=>`<button type="button" data-k57="${k}">${i}<span>${l.replace(/ \(Ctrl.*\)/,"")}</span></button>`).join("");document.body.appendChild(x);
+ const t=bt.getBoundingClientRect();x.style.left=Math.round(Math.max(8,Math.min(innerWidth-x.offsetWidth-8,t.left-8)))+"px";x.style.top=Math.round(K43MQ.matches?Math.max(8,t.top-x.offsetHeight-10):t.bottom+6)+"px";bt.setAttribute("aria-expanded","true");
+ const dehors=e=>{if(!x.contains(e.target)&&!bt.contains(e.target))k57Fin()},touche=e=>{if(e.key!=="Escape")return;e.preventDefault();e.stopImmediatePropagation();k57Fin();if(K43.ed)K43.ed.focus({preventScroll:true})};
+ k57Fin=()=>{x.remove();bt.setAttribute("aria-expanded","false");document.removeEventListener("pointerdown",dehors,true);window.removeEventListener("keydown",touche,true);k57Fin=()=>{}};
+ x.addEventListener("mousedown",e=>e.preventDefault());x.addEventListener("click",e=>{const b=e.target.closest("[data-k57]");if(!b)return;k57Fin();k43Cmd(b.dataset.k57);k43Paint()});
+ document.addEventListener("pointerdown",dehors,true);window.addEventListener("keydown",touche,true);if(cl)x.firstElementChild.focus()}
+{const _c=k43Cmd;k43Cmd=function(k){if(k==="plus")return k57Menu();return _c.apply(this,arguments)}}
+{const _c=closeDrawer;closeDrawer=function(){k57Fin();return _c.apply(this,arguments)}}
+try{k57Side();render()}catch(e){console.error(e)}
 
 document.body.classList.add("sa");
 boot();
