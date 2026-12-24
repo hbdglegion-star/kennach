@@ -4,8 +4,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#E1D9D0",
- "theme_color": "#14384C",
+ "background_color": "#F5F4F2",
+ "theme_color": "#F5F4F2",
  "lang": "fr",
  "description": "Ton carnet. Écrire, retrouver, avancer.",
  "icons": [
