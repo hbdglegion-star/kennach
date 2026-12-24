@@ -196,7 +196,7 @@ window.KNAME=function(){var u=window.KUSER;return((u&&u.displayName)||"").split(
 (function(){
  var CFG={"apiKey": "AIzaSyCurP9oMfM-_t7XOh4B5xquVZVjL57m52E", "authDomain": "kennach-daab8.firebaseapp.com", "projectId": "kennach-daab8", "storageBucket": "kennach-daab8.firebasestorage.app", "messagingSenderId": "210665520465", "appId": "1:210665520465:web:705912482e9d6b891f2770"};
  var ok=!!window.firebase;var auth=null,fs=null;
- if(ok){try{firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}try{fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}}catch(e){ok=false}}
+ if(ok){try{firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}try{fs.enablePersistence({synchronizeTabs:true}).catch(function(e){window.KPERSIST=e&&e.code||"erreur"})}catch(e){window.KPERSIST="erreur"}}catch(e){ok=false}}
  var ready;var userP=new Promise(function(r){ready=r});
  function box(){var b=document.getElementById("klogin");if(b)return b;b=document.createElement("div");b.id="klogin";
   b.innerHTML='<div class="bx"><div class="lg">K</div><h1>Kennach</h1><p>Ton carnet. Partout, même hors connexion.</p><button id="kgo"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Se connecter avec Google</button><button id="kms" '+(localStorage.getItem("k_ms_on")?"":"hidden")+' style="margin-top:10px;background:#2f2f2f;color:#fff"><svg width="18" height="18" viewBox="0 0 23 23"><path fill="#f35325" d="M1 1h10v10H1z"/><path fill="#81bc06" d="M12 1h10v10H12z"/><path fill="#05a6f0" d="M1 12h10v10H1z"/><path fill="#ffba08" d="M12 12h10v10H12z"/></svg>Se connecter avec Microsoft</button><div class="er" id="ker"></div>'+(function(){try{var u=localStorage.getItem("k_lastuser");return u?'<p class="klast">Dernière connexion : <b>'+u.replace(/[<>&"]/g,"")+'</b></p>':""}catch(e){return""}})()+'<small>Tes notes restent privées : seul ton compte y a accès.</small></div>';
@@ -1035,7 +1035,7 @@ html body.sa .calcta{padding:0 0 16px!important}
 html body.sa .calcta .btn,html body.sa .calcta button{background:var(--pri);color:var(--on-pri);border:0}
 /* menus ⋯ (groupes v21, petit menu v24) */
 html body.sa .cmp-menu,html body.sa details.kmore .kmore-m{background:var(--surface)!important;border:1px solid var(--border-2);border-radius:14px;box-shadow:var(--float)!important;padding:6px!important}
-html body.sa #drawer .cmp-menu{display:grid!important;gap:2px;min-width:260px}
+html body.sa #drawer .cmp-menu{display:grid!important;grid-template-columns:minmax(0,1fr);gap:2px;min-width:260px}html body.sa .cmp-menu .k33aut-l .tool{white-space:normal;text-align:left;min-width:0;height:auto;min-height:40px}
 html body.sa .k21-g{display:grid;gap:2px;padding:4px 0;border-top:1px solid var(--border)}
 html body.sa .k21-g:first-child{border-top:0}
 html body.sa .k21-t{padding:6px 10px 2px}
@@ -1820,6 +1820,30 @@ html body.sa .k43lk{position:fixed;z-index:92;display:flex;gap:6px;width:320px;m
 html body.sa .k43lk input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg);color:var(--text);font:400 15px/20px var(--f-ui)}
 html body.sa .k43lk button{height:36px;padding:0 12px;border:0;border-radius:8px;background:var(--pri);color:var(--on-pri);font:600 14px/1 var(--f-ui);cursor:pointer}
 html body.sa .k43ed .k43dict{color:var(--text-2);background:var(--sel);border-radius:4px}
+/* v55 : passage trouvé, suite d'une liste, attente, annuler au téléphone, versions précédentes */
+html body.sa .k55x{margin-top:2px;font:400 15px/22px var(--f-ui);color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+html body.sa .item>.body{position:relative;isolation:isolate}html body.sa .item>.body::after{content:"";position:absolute;inset:-10px 0;z-index:-1}html body.sa .item>.ic+.body::after{left:-8px} /* toute la hauteur de la ligne se touche */
+html body.sa .k55fl{margin:0 0 12px}
+html body.sa .k55more{display:flex;margin:16px auto 0;min-height:44px}
+html body.sa .k55att{font:400 13px/18px var(--f-ui);color:var(--text-2)}
+html body.sa .k55rb{flex:none;margin-left:8px;min-height:44px}
+html body.sa .k55w{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;max-width:720px;box-sizing:border-box;margin:0 auto 12px;font:400 14px/20px var(--f-ui);color:var(--text-2)}
+html body.sa .k55w>span{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+html body.sa .k55w .tool{min-height:44px}
+html body.sa .k55rv{position:relative;cursor:pointer}
+html body.sa .k55rv input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+html body.sa .k55rv:focus-within{outline:2px solid var(--pri);outline-offset:2px}
+@media(max-width:820px){html body.sa .k55w>span{flex-basis:100%}}
+html body.sa .k55u{display:none}
+@media(max-width:820px){html body.sa .cmp-top:has(.k55u:not([hidden])){gap:3px}html body.sa .cmp-top:has(.k55u:not([hidden])) #cmpach{font-size:0;gap:0;width:44px;min-width:44px;padding:0;justify-content:center}} /* place pour annuler : l'icône suffit */
+@media(max-width:820px){html body.sa .k55u:not([hidden]){display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--text-2);cursor:pointer}}
+html body.sa .k55u svg{width:20px;height:20px}
+html body.sa .k55vs{max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+html body.sa .drawer .dh:has([data-k55vb]){justify-content:flex-start;gap:8px}html body.sa .dh [data-k55vb]{margin:0;order:0}html body.sa .dh:has([data-k55vb]) b{flex:1;text-align:left}html body.sa .k55vs>.sub{margin:0 0 16px}
+html body.sa .k55v{padding:20px 0;border-top:1px solid var(--border)}
+html body.sa .k55v h3{margin:0 0 8px;font:600 14px/20px var(--f-ui);letter-spacing:0;color:var(--text)}
+html body.sa .k55v .mdv{max-height:320px;overflow:auto;overflow-wrap:anywhere}
+html body.sa .k55v .btn{margin-top:12px;min-height:44px}
 </style>
 </head>
 <body>
@@ -1912,7 +1936,7 @@ function onDbErr(e){
 }
 const P=(col,id)=>`data/users/${ST.uid}/kennach/${col}/${id}`;
 const clean=o=>{const x={...o};delete x.id;return JSON.parse(JSON.stringify(x))};
-function putItem(it){it.updatedAt=nowIso();ST.items.set(it.id,it);schedule();return dbWrite(P("items",it.id),r=>r.set(clean(it)))}
+function putItem(it){k55Put(it);it.updatedAt=nowIso();ST.items.set(it.id,it);schedule();return dbWrite(P("items",it.id),r=>r.set(clean(it)))}
 function patchItem(id,ch){const it=ST.items.get(id);if(!it)return;const prev={...it};const n={...it,...ch};
  if(ch.status==="waiting"&&!n.waitingSince)n.waitingSince=nowIso();
  if(ch.status&&ch.status!=="waiting"){n.waitingOn=ch.waitingOn??(ch.status==="waiting"?n.waitingOn:null)}
@@ -1936,7 +1960,7 @@ async function boot(){
  const done=k=>{ST.loaded.add(k);if(ST.loaded.size>=4&&(ST.mode==="loading"||ST.mode==="slow")){clearTimeout(slow);ST.mode="db";afterLoad()}schedule()};
  const err=e=>{clearTimeout(slow);ST.err=e&&e.code;if(e&&e.code==="revoked")ST.mode="readonly";else if(ST.mode!=="db")ST.mode="error";schedule()};
  ST.root.onSnapshot(s=>{ST.settings=s.exists?{...s.data()}:{};applyTheme();done("settings");if(typeof mergeImports==="function")mergeImports()},err);
- const sub=(col,map)=>ST.root.collection(col).limit(1000).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));ST[map]=m;done(col)},err);
+ const sub=(col,map)=>ST.root.collection(col).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));if(map==="items")k55Sync(m);ST[map]=m;if(map==="items")k55Page();done(col)},err);
  sub("items","items");sub("spaces","spaces");sub("people","people");subShared();
 }
 let purged=false;
@@ -2063,7 +2087,7 @@ function row(i,opt={}){
  return `<div class="rowx"><div class="swbg"><span>✓ ${i.status==="inbox"?"Ranger":"Terminer"}</span><span>Reporter →</span></div>
  <div class="item ${i.done?"done":""} ${U.selMode&&U.selSet.has(i.id)?"picked":""}" data-id="${i.id}">
  ${U.selMode?`<button class="selb ${U.selSet.has(i.id)?"on":""}" data-selt="${i.id}" aria-label="Sélectionner">${U.selSet.has(i.id)?"✓":""}</button>`:isTask?`<button class="chk ${i.prio?"p1":""} ${i.done?"done":""}" data-chk="${i.id}" aria-label="Terminer">${I.check}</button>`:`<span class="ic">${ic}</span>`}
- <div class="body" ${U.selMode?`data-selt="${i.id}"`:`data-open="${i.id}"`}><div class="ttl">${esc(i.title||"(sans titre)")}</div>${m.length?`<div class="meta">${m.join("")}</div>`:""}${sug}</div></div></div>`;
+ <div class="body" ${U.selMode?`data-selt="${i.id}"`:`data-open="${i.id}"`} role="button" tabindex="0"><div class="ttl">${esc(i.title||"(sans titre)")}</div>${m.length?`<div class="meta">${m.join("")}</div>`:""}${sug}</div></div></div>`;
 }
 const listHTML=(arr,opt)=>arr.length?`<div class="list">${arr.map(i=>row(i,opt)).join("")}</div>`:"";
 const byDue=(a,b)=>(b.prio||0)-(a.prio||0)||(a.due&&b.due?new Date(a.due)-new Date(b.due):a.due?-1:b.due?1:0)||new Date(b.createdAt)-new Date(a.createdAt);
@@ -2088,7 +2112,7 @@ V.today=()=>{
  const tod=a.filter(i=>open_(i)&&i.due&&diffD(i.due)===0).sort(byDue);
  const pin=a.filter(i=>open_(i)&&i.pinned&&!(i.due&&diffD(i.due)<=0));
  const oldWait=a.filter(i=>i.status==="waiting"&&i.waitingSince&&-diffD(i.waitingSince)>=3);
- const noNext=spaces().filter(s=>s.kind==="project"&&!a.some(i=>i.space===s.id&&i.type==="task"&&i.status==="todo"));
+ const noNext=spaces().filter(s=>s.kind==="project"&&!a.some(i=>i.space===s.id&&i.type==="task"&&(i.status==="todo"||i.status==="waiting")));
  const reviewDay=reviewToday();
  const d=new Date();const c=counts();
  const doneT=a.filter(i=>i.doneAt&&diffD(i.doneAt)===0&&i.type==="task").length;const tot=doneT+late.length+tod.length;
@@ -2231,7 +2255,7 @@ function bindView(){
  if(ci){const upd=()=>{ci.style.height="auto";ci.style.height=ci.scrollHeight+"px";const v=ci.value.trim();$("#capchips").innerHTML=v?chipsFor(parseCapture(v.split("\n")[0])):""};if(!ci.value&&U.capDraft)ci.value=U.capDraft;upd();
   ci.addEventListener("input",()=>{U.capDraft=ci.value;upd()});
   ci.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();const ok=saveCapture(ci.value);if(ok){ci.value="";U.capDraft="";upd()}}})}
- const sq=$("#sq");if(sq){if(U.sq!=null){U.sqv=U.sq;U.sq=null}if(U.sqv&&!sq.value)sq.value=U.sqv;if(sq.k51run)sq.k51run();if(!sq.dataset.b){sq.dataset.b=1;const run=sq.k51run=()=>{U.sqv=sq.value;$("#sres").innerHTML=listHTML(search(sq.value))||(sq.value?'<div class="empty">Aucun résultat.</div>':"")};sq.addEventListener("input",run);run();if(document.activeElement!==sq&&!("ontouchstart" in window)&&k52Libre())sq.focus()}}
+ const sq=$("#sq");if(sq){if(U.sq!=null){U.sqv=U.sq;U.sq=null}if(U.sqv&&!sq.value)sq.value=U.sqv;if(sq.k51run)sq.k51run();if(!sq.dataset.b){sq.dataset.b=1;const run=sq.k51run=()=>{U.sqv=sq.value;$("#sres").innerHTML=k55Res(sq.value)};sq.addEventListener("input",run);run();if(document.activeElement!==sq&&!("ontouchstart" in window)&&k52Libre())sq.focus()}}
  const vq=$("#veq");if(vq)vq.addEventListener("input",()=>{U.veqDraft=vq.value});
  const aq=$("#askq");if(aq){aq.addEventListener("input",()=>{U.askQ=aq.value});aq.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();U.askMode==="a"?assist(aq.value):ask(aq.value)}})}
  document.querySelectorAll("[data-pk2]").forEach(el=>el.addEventListener("change",()=>{if(U.plan&&U.plan.acts[+el.dataset.pk2]){U.plan.acts[+el.dataset.pk2].on=el.checked;render()}}));
@@ -2602,7 +2626,7 @@ document.addEventListener("click",e=>{
  if(a==="help")return helpSheet();
  if(a==="calon"||a==="calreload"){if(a==="calon")putSettings({calOn:true});GCAL.err=null;const b=today0();b.setDate(1);b.setMonth(b.getMonth()+(U.view==="cal"?U.calM:0));loadCal(b,true);return}
  if(a==="caloff"){putSettings({calOn:false});GCAL.by={};return}
- if(a==="lateall"){const L=items().filter(i=>open_(i)&&i.due&&diffD(i.due)<0&&i.status!=="someday");const prev=L.map(i=>({...i}));L.forEach(i=>{const d=today0();const o=new Date(i.due);d.setHours(o.getHours(),o.getMinutes());patchItem(i.id,{due:iso(d)})});return toast(L.length+" tâche(s) mises à aujourd'hui",()=>prev.forEach(p=>putItem(p)))}
+ if(a==="lateall"){const L=items().filter(i=>open_(i)&&i.due&&diffD(i.due)<0&&i.status!=="someday");const prev=L.map(i=>({...i}));L.forEach(i=>{patchItem(i.id,k55Move(i,today0()))});return toast(L.length+" tâche(s) mises à aujourd'hui",()=>prev.forEach(p=>putItem(p)))}
  if(a==="archsp"){const s0=sp(U.space);if(!s0)return;const prev={...s0};putSpace({...s0,kind:"archive"});return toast("Projet archivé ✓",()=>putSpace(prev))}
  if(a==="ppoint")return copy(personPoint(U.person),"Point copié : colle-le où tu veux");
  if(a==="dlnote"){U.flush&&U.flush();const it=ST.items.get(U.sel);if(!it)return;return saveFile((it.title||"note").replace(/[\\/:*?"<>|]+/g," ").trim().slice(0,60)+".md",itemMd(it),"text/markdown")}
@@ -2928,7 +2952,7 @@ V.veille=()=>{
 /* ---------- revue hebdo ---------- */
 V.review=()=>{const a=items();const c=counts();const wk=day(-7);
  const done=a.filter(i=>i.doneAt&&new Date(i.doneAt)>=wk),cap=a.filter(i=>new Date(i.createdAt)>=wk),dec=a.filter(i=>i.type==="decision"&&new Date(i.createdAt)>=wk);
- const noNext=spaces().filter(s=>s.kind==="project"&&!a.some(i=>i.space===s.id&&i.type==="task"&&i.status==="todo"));
+ const noNext=spaces().filter(s=>s.kind==="project"&&!a.some(i=>i.space===s.id&&i.type==="task"&&(i.status==="todo"||i.status==="waiting")));
  const oldWait=a.filter(i=>i.status==="waiting");
  const steps=[["Boîte à zéro",c.inbox?c.inbox+" élément(s) à trier":"✓ Vide","tri"],["Retards",c.late?c.late+" à faire, reporter ou abandonner":"✓ Aucun","today"],["Attentes",oldWait.length?oldWait.length+" relance(s) possible(s)":"✓ Rien","waiting"],["Projets sans prochaine action",noNext.length?noNext.map(s=>s.name).join(", "):"✓ Tous ont une action","carnet"]];
  return `<div class="hdr"><div><h1>Revue de la semaine</h1><div class="sub">15 minutes, idéalement le vendredi</div></div></div>
@@ -3156,7 +3180,7 @@ document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.clo
 document.addEventListener("dragend",e=>{document.querySelectorAll(".dragging").forEach(x=>x.classList.remove("dragging"))});
 document.addEventListener("dragover",e=>{const z=e.target.closest&&e.target.closest("[data-drop]");if(z){e.preventDefault();z.classList.add("over")}});
 document.addEventListener("dragleave",e=>{const z=e.target.closest&&e.target.closest("[data-drop]");if(z)z.classList.remove("over")});
-document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest("[data-drop]");if(!z)return;e.preventDefault();z.classList.remove("over");const id=e.dataTransfer.getData("text/plain");const it=ST.items.get(id);if(!it)return;const st=z.dataset.drop;if(it.status===st)return;const prev={...it};patchItem(id,{status:st});if(st==="done")spawnNext(it);toast("Déplacé : "+{todo:"À faire",waiting:"En attente",someday:"Un jour",done:"Fait"}[st],()=>putItem(prev))});
+document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest("[data-drop]");if(!z)return;e.preventDefault();z.classList.remove("over");const id=e.dataTransfer.getData("text/plain");const it=ST.items.get(id);if(!it)return;const st=z.dataset.drop;if(it.status===st)return;const prev={...it};patchItem(id,{status:st});const nx=st==="done"?spawnNext(it):null;toast("Déplacé : "+{todo:"À faire",waiting:"En attente",someday:"Un jour",done:"Fait"}[st],()=>{putItem(prev);if(nx)hardDelete("items",nx.id)})});
 
 /* ---------- statistiques ---------- */
 function statsHTML(){const a=[...ST.items.values()];const days=[];for(let k=29;k>=0;k--){const d=day(-k),e=day(-k+1);days.push({d,n:a.filter(i=>i.doneAt&&new Date(i.doneAt)>=d&&new Date(i.doneAt)<e).length,c:a.filter(i=>new Date(i.createdAt)>=d&&new Date(i.createdAt)<e).length})}
@@ -3894,7 +3918,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="54";
+const KVER="55";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -3954,10 +3978,13 @@ function cmpSave(final){const c=U.cmp;if(!c)return;const t=($("#cmpt")||{}).valu
  if(!t.trim()&&!b.trim()){if(c.id&&final&&ST.items.get(c.id)&&!ST.items.get(c.id).title){hardDelete("items",c.id);c.id=null}return}
  const title=t.trim()||b.trim().split("\n")[0].replace(/^[-*•]\s+(\[[ xX]\]\s*)?/,"").slice(0,120);
  const base=c.id&&ST.items.get(c.id)?ST.items.get(c.id):newItem({src:"ecrire"});
- const upd={...base,title,body:b,type:c.task||c.due?"task":(base.type==="task"&&!c.task?"note":base.type||"note"),status:base.status==="done"?"done":"todo",space:c.space||null,due:c.due||null};
+ const ty=c.task||c.due?"task":base.type==="task"?"note":base.type||"note";/* v55 : En attente et Un jour restent ce qu'ils sont */
+ const upd={...base,title,body:b,type:ty,status:base.status==="done"?"done":base.status==="waiting"&&base.type===ty?"waiting":base.status==="someday"&&base.type===ty&&(!c.due||c.due===base.due)?"someday":"todo",space:c.space||null,due:c.due||null};
  if(upd.type!=="task"&&base.type==="task")upd.type="note";
  if(c.task||c.due)upd.type="task";
- putItem(upd);c.id=upd.id;const st=$("#cmpst");if(st)st.textContent="Enregistré ✓"}
+ if(base.status==="waiting"&&upd.status!=="waiting")upd.waitingOn=null;
+ if(!ST.items.has(upd.id)||["title","body","type","status","space","due"].some(k=>(upd[k]||"")!==(base[k]||"")))putItem(upd);/* v55 : rien changé, rien enregistré */
+ c.id=upd.id;const st=$("#cmpst");if(st)st.textContent="Enregistré ✓"}
 document.addEventListener("input",e=>{const t=e.target;if(!U.cmp||!t||(t.id!=="cmpt"&&t.id!=="cmpb"))return;if(t.id==="cmpb")cmpGrow();const st=$("#cmpst");if(st)st.textContent="…";clearTimeout(U.cmp.t);U.cmp.t=setTimeout(()=>cmpSave(false),500)});
 document.addEventListener("keydown",e=>{const t=e.target;if(!U.cmp)return;
  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();e.stopImmediatePropagation();cmpClose();return}
@@ -4032,7 +4059,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
  if(t.matches("#cmppv [data-cb]")){const ix=+t.dataset.cb;const L=b.value.split("\n");if(L[ix]){L[ix]=L[ix].replace(/\[( |x|X)\]/,m=>m==="[ ]"?"[x]":"[ ]");b.value=L.join("\n");cmpSave(false);cmpPreview(true);cmpFoot()}return}
  const a=t.dataset.cmp;
  if(a==="preview")return cmpPreview(!c.preview);
- if(a==="done"){cmpSave(false);const it=ST.items.get(c.id);if(!it)return;const d=it.status!=="done";putItem({...it,status:d?"done":"todo",done:d,doneAt:d?nowIso():null});t.classList.toggle("on",d);toast(d?"Tâche faite ✓":"Tâche rouverte");return}
+ if(a==="done"){cmpSave(false);const it=ST.items.get(c.id);if(!it)return;const d=it.status!=="done";putItem({...it,status:d?"done":it.waitingOn?"waiting":"todo",done:d,doneAt:d?nowIso():null});const nx=d?spawnNext(it):null;t.classList.toggle("on",d);toast(d?"Tâche faite ✓"+(nx?" · prochaine le "+fmtDate(nx.due):""):"Tâche rouverte");return}
  if(a==="pin"){cmpSave(false);const it=ST.items.get(c.id);if(!it)return toast("Écris d'abord quelque chose.");putItem({...it,pinned:!it.pinned});t.classList.toggle("on",!it.pinned);return}
  if(a==="share"){cmpSave(false);const txt=(ti.value?ti.value+"\n\n":"")+b.value;try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({title:ti.value||"Note",text:txt});return}}catch(_){return}copy(txt,"Note copiée");return}
  if(a==="print"){cmpSave(false);const w=window.open("","_blank");if(!w)return toast("Autorise les fenêtres pour le PDF.");w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(ti.value||"Note")}</title><style>body{font-family:Manrope,-apple-system,Segoe UI,sans-serif;max-width:680px;margin:48px auto;color:#1A150F;line-height:1.7;font-size:14px}h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px;margin:0 0 6px}.m{color:#7C705C;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #C9A96E;padding-bottom:12px;margin-bottom:22px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}<\/style><\/head><body><h1>${esc(ti.value||"Note")}</h1><div class="m">${esc([c.space&&sp(c.space)?sp(c.space).name:"",fmtDate(new Date())].filter(Boolean).join(" · "))}</div>${md(b.value)}<script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close();return}
@@ -5377,7 +5404,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 /* ---------- T3 [B329] page Projet simple ---------- */
 /* v37 : k34Space archivé dans patch/old/v37-retires.js */
 document.addEventListener("keydown",e=>{const t=e.target;if(!t||!t.matches||!t.matches("[data-k34next]")||e.key!=="Enter"||e.isComposing)return;e.preventDefault();const title=t.value.trim();if(!title)return;
- putItem(newItem({type:"task",status:"todo",title:title.slice(0,200),space:t.dataset.k34next}));render();toast("Prochaine action ajoutée")},true);
+ putItem(newItem({type:"task",status:"todo",title:title.slice(0,200),space:t.dataset.k34next}));if(U.k34v)delete U.k34v[t.dataset.k34next];t.value="";render();toast("Prochaine action ajoutée")},true);
 
 /* ---------- T4 [B330] recherche : tout sur un nom ---------- */
 function k34Who(q){const raw=String(q||"").replace(/(^|\s)(est|type):\S+/g," ").replace(/[@#]/g," ").trim();const k=k28Norm(raw).trim();if(k.length<2)return "";
@@ -5525,7 +5552,7 @@ const K37_CMP=true;
 function k37Menu(id,groups){const G=groups.map(g=>({...g,items:(g.items||[]).filter(Boolean)})).filter(g=>g.items.length);if(!G.length)return "";
  return `<details class="kmore k37m" data-k37m="${esc(id)}"><summary class="btn k37m-b" aria-label="Plus d'options" title="Plus d'options">⋯</summary><div class="kmore-m k37m-l">${G.map(g=>`<div class="k37m-g${g.danger?" k37m-del":""}">${g.t?`<div class="k37m-t">${esc(g.t)}</div>`:""}${g.items.map(i=>`<button class="tool" ${i.attrs}>${esc(i.label)}</button>`).join("")}</div>`).join("")}</div></details>`}
 const k37Sp=()=>spaces().filter(s=>s.kind!=="archive"&&!s.archived);
-const k37Hl=s=>{s=String(s??"");const q=U.nq||"";if(q.length<2)return esc(s);const r=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");/* v38 : surligner le texte brut puis échapper chaque morceau (avant, « 39 » coupait &#39;) */return s.split(r).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join("")};
+const k37Hl=s=>(U.nq||"").trim().length<2?esc(String(s??"")):k55Hl(s,k55NT(),U.k55nf);/* v55 : mêmes règles que la recherche */
 const k37Snip=b=>k27Snip(String(b||"").split("\n").filter(l=>!/^\s*[-*]\s+\[[ xX]\]/.test(l)).join("\n")).slice(0,120);
 /* étiquette « ce que c'est / pourquoi ça compte » (v22), sans « Note » pour une note */
 function k37Kind(it){const k=kKind(it);const w=kWhy(it);const show=k&&k.k!=="note";if(!show&&!w.length)return "";return `<div class="kkind">${show?`<span class="kk kk-${k.k}">${esc(k.l)}</span>`:""}${w.map(x=>`<span class="kw kw-${x.k}">${esc(x.l)}</span>`).join("")}</div>`}
@@ -5533,10 +5560,10 @@ function k37Kind(it){const k=kKind(it);const w=kWhy(it);const show=k&&k.k!=="not
 /* ---------- Notes ---------- */
 /* v50 : note sans titre = le titre est sa première ligne ; l'extrait ne la répète pas */
 function k37Corps(i){const L=String(i.body||"").split("\n"),n=L.findIndex(l=>l.trim());return n>=0&&L[n].trim().replace(/^[-*•]\s+(\[[ xX]\]\s*)?/,"")===String(i.title||"").trim()?L.slice(n+1).join("\n"):i.body||""}
-function k37NoteCard(i,ns){const s=ns===true?null:sp(i.space);const cs=checkStats(i.body||"");const ex=i.body?k37Snip(k37Corps(i)):"";
- return `<div class="ncard${i.pinned?" pin":""}" data-open="${i.id}" data-k37row role="button" tabindex="0">${k37Kind(i)}<div class="ncard-t">${k37Hl(i.title||"(sans titre)")}</div>${ex?`<div class="ncard-s">${k37Hl(ex)}</div>`:""}${cs.t?`<span class="k34fin${cs.d===cs.t?" ok":""}">${cs.d===cs.t?"Terminé":`${cs.t-cs.d} à faire`}</span>`:""}<div class="ncard-m">${s?`<span class="dot" style="background:${s.color}"></span>${esc(s.name)} · `:""}${i.type!=="note"&&T_TYPE[i.type]?T_TYPE[i.type]+(i.type==="task"&&i.status==="done"?" faite":"")+" · ":""}${fmtRel(i.updatedAt||i.createdAt)}</div></div>`}
-function k37NoteList(){const q=nn(U.nq);const ach=new Set((typeof achList==="function"?achList():[]).map(i=>i.id));
- return [...ST.items.values()].filter(i=>!i.deletedAt&&(i.type!=="task"||k52Ecrit(i))&&i.type!=="event"&&i.type!=="achat"&&!ach.has(i.id)&&(U.narch?i.archived:!i.archived)&&(!U.nsp||i.space===U.nsp)&&(!U.k35fin||/\[ \]/.test(i.body||""))&&(!q||nn(i.title+" "+(i.body||"")+" "+((sp(i.space)||{}).name||"")).includes(q)))}
+function k37NoteCard(i,ns){const s=ns===true?null:sp(i.space);const cs=checkStats(i.body||"");const ex=i.body?k37Snip(k37Corps(i)):"";const ps=(U.nq||"").trim().length<2?null:k55Pass(i,k55NT(),U.k55nf);
+ return `<div class="ncard${i.pinned?" pin":""}" data-open="${i.id}"${ps?` data-k55l="${ps.l}"`:""} data-k37row role="button" tabindex="0">${k37Kind(i)}<div class="ncard-t">${k37Hl(i.title||"(sans titre)")}</div>${ps?`<div class="ncard-s">${ps.h}</div>`:ex?`<div class="ncard-s">${k37Hl(ex)}</div>`:""}${cs.t?`<span class="k34fin${cs.d===cs.t?" ok":""}">${cs.d===cs.t?"Terminé":`${cs.t-cs.d} à faire`}</span>`:""}<div class="ncard-m">${s?`<span class="dot" style="background:${s.color}"></span>${esc(s.name)} · `:""}${i.type!=="note"&&T_TYPE[i.type]?T_TYPE[i.type]+(i.type==="task"&&i.status==="done"?" faite":"")+" · ":""}${fmtRel(i.updatedAt||i.createdAt)}</div></div>`}
+function k37NoteList(){const ach=new Set((typeof achList==="function"?achList():[]).map(i=>i.id));
+ return k55Notes([...ST.items.values()].filter(i=>!i.deletedAt&&(i.type!=="task"||k52Ecrit(i))&&i.type!=="event"&&i.type!=="achat"&&!ach.has(i.id)&&(U.narch?i.archived:!i.archived)&&(!U.nsp||i.space===U.nsp)&&(!U.k35fin||/\[ \]/.test(i.body||""))))}
 function k37Notes(){if(U.nsp&&!k37Sp().some(s=>s.id===U.nsp))U.nsp=null;/* v38 : un projet archivé ne filtre plus en cachette */const all=k37NoteList();const dt=i=>new Date(i.updatedAt||i.createdAt);
  all.sort(U.nsort==="az"?(a,b)=>String(a.title||"").localeCompare(String(b.title||""),"fr"):(a,b)=>dt(b)-dt(a));
  const L=k37Sp();const narch=[...ST.items.values()].filter(i=>i.archived&&!i.deletedAt&&(i.type!=="task"||k52Ecrit(i))).length;
@@ -5547,7 +5574,7 @@ function k37Notes(){if(U.nsp&&!k37Sp().some(s=>s.id===U.nsp))U.nsp=null;/* v38 :
  let body="";if(!all.length)body=`<div class="empty"><b>${U.nq||U.nsp||U.k35fin||U.narch?"Rien trouvé.":"Pas encore de note."}</b>${U.nq||U.nsp||U.k35fin||U.narch?"":"Touche « Écrire » pour commencer."}</div>`;
  else{const pins=U.narch?[]:all.filter(i=>i.pinned),rest=all.filter(i=>!pins.includes(i));const grid=a=>`<div class="ngrid">${a.map(k37NoteCard).join("")}</div>`;
   if(pins.length)body+=`<div class="grp">Épinglées</div>${grid(pins)}`;
-  if(U.nsort==="az")body+=grid(rest);else{const now=Date.now();const per=i=>{const d=(now-dt(i))/864e5;return d<1&&dt(i).getDate()===new Date().getDate()?"Aujourd'hui":d<7?"Cette semaine":d<31?"Ce mois-ci":"Plus ancien"};const G={};rest.slice(0,300).forEach(i=>{const k=per(i);(G[k]=G[k]||[]).push(i)});["Aujourd'hui","Cette semaine","Ce mois-ci","Plus ancien"].forEach(k=>{if(G[k])body+=`<div class="grp">${k}</div>${grid(G[k])}`})}}
+  if(U.nsort==="az")body+=grid(rest);else{const now=Date.now();const per=i=>{const d=(now-dt(i))/864e5;return d<1&&dt(i).getDate()===new Date().getDate()?"Aujourd'hui":d<7?"Cette semaine":d<31?"Ce mois-ci":"Plus ancien"};const G={};rest.slice(0,U.k55nl||300).forEach(i=>{const k=per(i);(G[k]=G[k]||[]).push(i)});["Aujourd'hui","Cette semaine","Ce mois-ci","Plus ancien"].forEach(k=>{if(G[k])body+=`<div class="grp">${k}</div>${grid(G[k])}`});if(rest.length>(U.k55nl||300))body+=k55Suite("notes",rest.length-(U.k55nl||300))}}
  return `<div class="hdr k31h k37h"><div><h1>Notes</h1><div class="sub">${sub}</div></div><div class="act">${menu}</div></div>
  <div class="k37bar"><input class="fld" id="nq" placeholder="Chercher dans mes notes…" value="${esc(U.nq||"")}" aria-label="Chercher dans mes notes">${L.length?`<select class="fld k37sp" data-k37sp aria-label="Projet"><option value="">Tous les projets</option>${L.map(s=>`<option value="${s.id}"${U.nsp===s.id?" selected":""}>${esc(s.name)}</option>`).join("")}</select>`:""}</div>${body}`}
 k37Notes.k37=true;V.notes=k37Notes;
@@ -5601,9 +5628,9 @@ function k37Space(){const s=sp(U.space);if(!s)return `<div class="empty"><b>Proj
  const fiche=s.ficheId?((U.fi&&U.fi.files||[]).find(x=>x.id===s.ficheId)):null;
  const menu=k37Menu("space",[{items:[{attrs:'data-act="editspace"',label:"Modifier le projet"},{attrs:`data-spm="${board?"list":"board"}"`,label:board?"Voir en liste":"Voir en tableau"},board?null:{attrs:'data-act="selmode"',label:U.selMode?"Fin de sélection":"Sélectionner"},s.ficheId?{attrs:`data-nav="fiches" data-fiopen2="${esc(s.ficheId)}"`,label:"Fiche : "+(fiche?fiche.name.replace(/^\d\d - /,""):"ouvrir")}:null]},
   {items:[s.kind==="project"?{attrs:'data-act="archsp"',label:!tasks.length&&done.length?"Projet terminé : archiver":"Archiver le projet"}:null]}]);
- const parts=[tasks.length?`<b>${tasks.length} à faire</b>${late?`, dont <span class="k34late">${late} en retard</span>`:""}`:"<b>Rien à faire</b>"];if(done.length)parts.push(`${done.length} faite${done.length>1?"s":""}`);if(notes.length)parts.push(`${notes.length} note${notes.length>1?"s":""}`);if(men)parts.push(`${men} mention${men>1?"s":""} ailleurs`);
+ const af=tasks.filter(i=>i.status!=="waiting"),nw=tasks.length-af.length;const lt=late?`, dont <span class="k34late">${late} en retard</span>`:"";const parts=[af.length?`<b>${af.length} à faire</b>${lt}`:nw?`<b>${esc(k55Att(s.id)||"En attente")}</b>${lt}`:"<b>Rien à faire</b>"];if(af.length&&nw)parts.push(`${nw} en attente`);/* v55 : attendre quelqu'un n'est pas « à faire » */const brou=(U.k34v||{})[s.id]||"";if(done.length)parts.push(`${done.length} faite${done.length>1?"s":""}`);if(notes.length)parts.push(`${notes.length} note${notes.length>1?"s":""}`);if(men)parts.push(`${men} mention${men>1?"s":""} ailleurs`);
  const empty=!its.length&&!men;
- const where=`<div class="k34where"><div class="k34where-t">${parts.join(" · ")}</div>${tasks.length?"":`<input class="fld k34next" data-k34next="${s.id}" placeholder="Prochaine action…" enterkeyhint="done" aria-label="Prochaine action">`}</div>`;
+ const where=`<div class="k34where"><div class="k34where-t">${parts.join(" · ")}</div>${af.length&&!brou?"":`<input class="fld k34next" id="k34next" value="${esc(brou)}" data-k34next="${s.id}" placeholder="Prochaine action…" enterkeyhint="done" aria-label="Prochaine action">`}</div>`;
  const write=`<button class="writebtn" data-act="write" data-space="${s.id}"><span class="wb-ic">${ICN.edit}</span><span class="wb-t">Écrire dans ${esc(s.name)}…</span></button>`;
  const fold=(t,n,inner)=>`<details class="k37fold" data-k37f="${t==="Terminé"?"done":"x"}"><summary class="grp">${t} <span class="n">${n}</span></summary>${inner}</details>`;
  let body="";
@@ -5611,7 +5638,7 @@ function k37Space(){const s=sp(U.space);if(!s)return `<div class="empty"><b>Proj
  else if(board)body=boardHTML(s.id)+(notes.length?`<div class="grp">Notes <span class="n">${notes.length}</span></div><div class="ngrid k37pnotes">${notes.map(i=>k37NoteCard(i,true)).join("")}</div>`:"");
  else{if(tasks.length)body+=`<div class="grp">À faire <span class="n">${tasks.length}</span></div>${listHTML(tasks,{noSpace:1})}`;
   if(notes.length)body+=`<div class="grp">Notes <span class="n">${notes.length}</span></div><div class="ngrid k37pnotes">${notes.map(i=>k37NoteCard(i,true)).join("")}</div>`;
-  if(done.length)body+=fold("Terminé",done.length,listHTML(done.slice(0,30),{noSpace:1}))}
+  if(done.length)body+=fold("Terminé",done.length,listHTML(done.slice(0,U.k55fa||30),{noSpace:1})+(done.length>(U.k55fa||30)?k55Suite("fait",done.length-(U.k55fa||30)):""))}
  if(men)body+=k37Men(s);
  return `${k27Back("Projets","carnet")}<div class="hdr k31h k37h"><div><h1>${k49PieSp(s.id)}${esc(s.name)}</h1>${s.goal?`<div class="sub">${esc(s.goal)}</div>`:""}</div><div class="act">${menu}</div></div>${where}${write}${body}`}
 k37Space.k37=true;V.space=k37Space;
@@ -5731,7 +5758,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 function k39Now(){const D=k39Data();const a=D.a;const late=D.late.filter(i=>i.type!=="task"),tod=D.tod.filter(i=>i.type!=="task"),rem=D.rem,q=D.q,names=D.names;
  const md=myDay();const nm=typeof nextMeeting==="function"&&ST.settings.calOn?nextMeeting():null;
  const pin=a.filter(i=>open_(i)&&i.pinned&&!(i.due&&diffD(i.due)<=0)&&i.type==="task");
- const oldWait=a.filter(i=>i.status==="waiting"&&i.waitingSince&&-diffD(i.waitingSince)>=3);
+ const oldWait=a.filter(i=>k55Due(i));
  const doneT=a.filter(i=>i.type==="task"&&i.status==="done"&&i.doneAt&&diffD(i.doneAt)===0).length;
  const win=!D.late.some(i=>i.type==="task"&&i.status!=="waiting")&&!D.tod.some(i=>i.type==="task"&&i.status!=="waiting")&&doneT?`<div class="k36win"><b>Tout est fait pour aujourd'hui.</b><span>${doneT} tâche${doneT>1?"s":""} bouclée${doneT>1?"s":""}. Le reste peut attendre demain.</span></div>`:"";
  const mdL=md.map(id=>ST.items.get(id)).filter(Boolean);const mdDone=mdL.filter(i=>i.status==="done").length;
@@ -6304,8 +6331,8 @@ async function k46Track(now){if(k46Busy||!k46Sure(ST.items.size))return;k46Busy=
   Object.keys(imgs).forEach(id=>{if(!live.has(id)&&!imgs[id]){imgs[id]=now;mod=true}});
   const old=Object.keys(imgs).filter(id=>imgs[id]&&now-imgs[id]>K46J).slice(0,20);
   if(old.length){/* relecture des notes dans la base juste avant d'effacer : un autre appareil a pu remettre l'image */
-   const s=await ST.root.collection("items").get();const L=s.docs.map(d=>d.data());
-   if(k46Sure(L.length)){const L2=k46Live(L);k46Live(ST.items.values()).forEach(x=>L2.add(x));
+   const s=await ST.root.collection("items").get();const L=s.docs.map(d=>d.data());const vs=await ST.root.collection("versions").get();
+   if(k46Sure(L.length)){const L2=k46Live(L);k46Live(ST.items.values()).forEach(x=>L2.add(x));k46Live(vs.docs.map(d=>({body:d.data().b}))).forEach(x=>L2.add(x));/* v55 : une ancienne version garde ses images */
     for(const id of old){if(L2.has(id))imgs[id]=0;else{await dbWrite(P("images",id),r=>r.delete());K43IMG.delete(id);delete imgs[id]}mod=true}}}
   if(mod)putSettings({...ch,imgs})}
  catch(e){console.error(e)}finally{k46Busy=false}}
@@ -6380,7 +6407,7 @@ function k50Land(c){if(!c||!c.isNew||!c.id||U.cmp||$("#drawer").classList.contai
 /* ---------- v51 « Le curseur reste » (docs/superpowers/specs/2026-12-23-v51-curseur-design.md) ---------- */
 /* 1. redessiner la page sans détruire le champ où on écrit : ce champ et ses parents restent en place, tout le reste est remplacé.
    Faux = pas de champ à garder (ou page changée) : l'appelant remplace tout. */
-const K51_CHAMPS=["k39in","k31add","sq","nq","mbody","mt"];
+const K51_CHAMPS=["k39in","k31add","sq","nq","mbody","mt","k34next"];
 function k51Put(v,html,ae){if(!ae||!K51_CHAMPS.includes(ae.id)||!v.contains(ae)||U.view!==U.lastView)return false;
  const t=document.createElement("template");t.innerHTML=html;const nf=t.content.getElementById(ae.id);if(!nf)return false;
  const path=(e,top)=>{const L=[];for(;e&&e!==top;e=e.parentNode)L.unshift(e);return L};const A=path(ae,v),B=path(nf,t.content);
@@ -6476,6 +6503,197 @@ document.addEventListener("scroll",e=>{const m=e.target;if(!m||m.id!=="main"||in
  else{if(y<k54Ref)k54Ref=y;else if(y-k54Ref>24){k54Ref=y;k54Hide(true)}}},{capture:true,passive:true});
 /* changer de rubrique peut remettre la page à sa place d'avant : ce saut n'est pas un geste */
 {const _n54=nav;nav=function(){k54Mute=Date.now()+400;k54Hide(false);return _n54.apply(this,arguments)}}
+
+/* ---------- v55 « Tout réparer » (docs/superpowers/plans/2026-12-23-v55-tout-reparer.md) ---------- */
+/* 1. hors connexion : chaque écriture part tout de suite chez Firebase, qui la garde et l'envoie dans l'ordre.
+   Une reprise après « indisponible » n'a lieu que si rien de plus récent n'est parti pour ce document : un vieux texte ne repasse jamais sur le nouveau. */
+const k55Seq=new Map();let k55Pend=0;
+dbWrite=function(path,fn){if(ST.mode!=="db")return Promise.resolve();const n=(k55Seq.get(path)||0)+1;k55Seq.set(path,n);if(!ST.pending)k55Pend=Date.now();ST.pending++;setSync();
+ const go=()=>{try{return Promise.resolve(fn(ST.db.doc(path)))}catch(e){return Promise.reject(e)}};
+ return go().catch(e=>{if(e&&e.code==="unavailable")return new Promise(r=>setTimeout(r,800+Math.random()*800)).then(()=>k55Seq.get(path)===n?go():undefined);throw e}).catch(onDbErr).finally(()=>{ST.pending--;setSync();k55St()})};
+const k55Off=()=>navigator.onLine===false||(ST.pending>0&&Date.now()-k55Pend>10000);
+/* état en haut de la note : on ne dit « Enregistré » que si c'est parti */
+function k55St(){const s=$("#cmpst");if(!s||!/^(Enregistré ✓|Hors connexion)/.test(s.textContent))return;const t=k55Off()?"Hors connexion, sera envoyé":"Enregistré ✓";if(s.textContent!==t)s.textContent=t}
+{const _s55=k24Sync;k24Sync=function(){_s55();const t=$("#synctxt");if(t&&navigator.onLine&&k55Off())t.textContent="Envoi en attente";k55St()}}
+/* le navigateur refuse de garder les notes sur l'appareil : on le dit (KPERSIST est posé par sa_head) */
+{const _o55=offBanner;offBanner=function(){_o55();const b=$("#koff");if(b&&window.KPERSIST&&b.lastChild)b.lastChild.nodeValue="Hors connexion · ne ferme pas Kennach avant le retour du réseau"}
+addEventListener("offline",()=>offBanner());}
+{const _a55=afterLoad;afterLoad=function(){const r=_a55.apply(this,arguments);try{if(navigator.storage&&navigator.storage.persist&&!/Firefox/.test(navigator.userAgent))navigator.storage.persist().catch(()=>{})}catch(e){}setTimeout(k55Purge,6000);return r}}
+{const _e55=V.etat;V.etat=()=>{const n=ST.items.size,gros=n>=4000;return _e55().replace('<div class="card">',()=>`<div class="card"><div class="strow"><span class="std ${gros?"wa":"ok"}"></span><div style="flex:1"><b>Notes et tâches</b><div class="sub" style="font-size:13px">${n} en tout, corbeille comprise${gros?". C'est beaucoup : vide la corbeille pour ouvrir plus vite":""}</div></div></div>${window.KPERSIST?`<div class="strow"><span class="std wa"></span><div style="flex:1"><b>Copie sur l'appareil</b><div class="sub" style="font-size:13px">Pas disponible dans ce navigateur : hors connexion, garde Kennach ouvert</div></div></div>`:""}`)}}
+
+/* 2. empreintes : savoir si le texte reçu a été écrit en connaissant le mien */
+const k55Tx=i=>[String(i&&i.title||""),String(i&&i.body||"")];
+function k55H(i){const s=k55Tx(i).join("\u0000");let a=0xdeadbeef,b=0x41c6ce57;for(let k=0;k<s.length;k++){const c=s.charCodeAt(k);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (b>>>0).toString(36)+(a>>>0).toString(36)}
+const K55_TAB=nid("t"),k55Ses=new Map(),k55Own=new Map();
+const k55Mine=()=>{try{return JSON.parse(localStorage.getItem("k_mine")||"{}")||{}}catch(e){return {}}};
+const k55MineSet=m=>{try{const L=Object.entries(m).sort((a,b)=>b[1].at-a[1].at).slice(0,80);localStorage.setItem("k_mine",JSON.stringify(Object.fromEntries(L)))}catch(e){}};
+/* appelé par putItem juste avant de remplacer l'élément (build_sa.py) */
+function k55Put(it){const id=it.id,prev=ST.items.get(id),now=Date.now();const ph=prev?(prev===it?it.kH:k55H(prev)):null,h=k55H(it);
+ const o=k55Own.get(id)||{L:[]};o.t=now;if(prev&&prev.updatedAt)o.L=[...o.L,prev.updatedAt].slice(-40);k55Own.set(id,o);
+ it.kH=h;if(ph===h||ST.mode!=="db")return;
+ let S=k55Ses.get(id);if(!prev){if(U.cmp)k55Ses.set(id,{h,at:now})}
+ else{if(!S||S.h!==ph||now-S.at>600000){if(prev!==it)k55Keep(prev);if(ph)it.kAnc=[...new Set([...(it.kAnc||[]),ph])].slice(-30);S={at:now};k55Ses.set(id,S)}S.h=h}
+ const m=k55Mine();m[id]={h,at:now,tab:K55_TAB};k55MineSet(m);
+ const c=U.cmp;if(c&&c.id===id&&c.k55&&!c.k55in)c.k55.i.x=h}
+{const _h55=hardDelete;hardDelete=function(col,id){if(col==="items"){k55Own.delete(id);k55Ses.delete(id);k55Kept.delete(id);const m=k55Mine();if(m[id]){delete m[id];k55MineSet(m)}try{const L=JSON.parse(localStorage.getItem("k_verdel")||"[]");L.push(id);localStorage.setItem("k_verdel",JSON.stringify(L.slice(-300)))}catch(e){}clearTimeout(U.k55pt);U.k55pt=setTimeout(k55Purge,3000)}return _h55.apply(this,arguments)}}
+/* appelé par la base à chaque arrivée, avant de remplacer ST.items (build_sa.py) */
+function k55Sync(m){const now=Date.now();
+ /* un écho en retard de nos propres écritures ne ramène pas l'ancien état */
+ for(const [id,o] of k55Own){if(now-o.t>5000){k55Own.delete(id);continue}const p=ST.items.get(id),x=m.get(id);if(p&&(x?x.updatedAt!==p.updatedAt&&o.L.includes(x.updatedAt):!o.L.length))m.set(id,p)}
+ const M=k55Mine();let mod=false;
+ for(const id in M){const e=M[id],x=m.get(id);if(now-e.at>14*864e5){delete M[id];mod=true;continue}if(!x||(e.tab!==K55_TAB&&now-e.at<60000))continue;
+  const hx=k55H(x);if(hx===e.h)continue;delete M[id];mod=true;
+  if(x.kH!==hx||(x.kAnc||[]).includes(e.h))continue;/* écrit par une ancienne version de l'appli, ou en connaissant mon texte */
+  const c=U.cmp;if(c&&c.id===id&&c.k55&&c.k55.touched){c.k55.conf=true;continue}/* je suis en train d'écrire dedans : la page garde mon texte (k55Page) */
+  const p=ST.items.get(id);k55Rescue(id,e.h,p&&k55H(p)===e.h?p:null,x)}
+ if(mod)k55MineSet(M)}
+function k55Copy(src,space){const [t,b]=k55Tx(src);if(!t.trim()&&!b.trim())return null;const n=newItem({type:"note",status:"todo",title:(t||"Sans titre")+" (autre version)",body:b,space:space||null,src:"conflit"});putItem(n);
+ toast("« "+(t||"Sans titre").slice(0,40)+" » a changé à deux endroits. Les deux textes sont gardés.",null,"",10000);return n.id}
+async function k55Rescue(id,h,mine,x){if(!mine){try{const s=await ST.db.doc(P("versions",id+"_"+h)).get();const d=s.exists&&s.data();if(d)mine={title:d.t,body:d.b}}catch(e){}}if(!mine)return;
+ const go=()=>ST.mode==="db"?k55Copy(mine,x.space):setTimeout(go,400);go()}
+
+/* 3. la page d'écriture : rien changé = rien enregistré ; changée ailleurs = elle suit, ou les deux textes restent */
+const k55F=()=>({t:($("#cmpt")||{}).value||"",b:($("#cmpb")||{}).value||""});
+const K55_M=["space","due","task"],k55I=it=>({space:it.space||null,due:it.due||null,task:it.type==="task",x:k55H(it)});
+function k55Mark(c){const it=c&&c.id&&ST.items.get(c.id);if(!it||!$("#cmpb"))return;const o=c.k55||{del:!!it.deletedAt};o.s=k55F();o.c={space:c.space||null,due:c.due||null,task:!!c.task};o.i=k55I(it);c.k55=o}
+const k55Dirty=c=>{const f=k55F(),s=c.k55.s;return (f.t!==s.t||f.b!==s.b)&&k55H({title:f.t,body:f.b})!==c.k55.i.x};
+function k55Page(){const c=U.cmp;if(!c||!c.id||!c.k55||c.k55in||!$("#cmpb"))return;const it=ST.items.get(c.id);if(!it)return;const k=c.k55,n=k55I(it);
+ let ui=false;K55_M.forEach(x=>{if(n[x]!==k.i[x]){const v=x==="task"?!!c.task:c[x]||null;if(v===k.c[x]){c[x]=n[x];k.c[x]=n[x];ui=true}k.i[x]=n[x]}});
+ if(ui){cmpChips();const dl=$("#cmpdl"),di=$("#cmpdate");if(dl)dl.textContent=c.due?fmtDue(c.due):"Date";if(di)di.value=c.due?ymd(new Date(c.due)):"";try{k31TaskBar();k31MenuLabel()}catch(e){}}
+ const conf=k.conf;k.conf=false;if(n.x===k.i.x)return;const f=k55F();if(k55H({title:f.t,body:f.b})===n.x){k.i.x=n.x;k.s=f;return}
+ if(conf||k55Dirty(c)){k.i.x=n.x;const old=k.copy&&ST.items.get(k.copy.id);if(old&&k55H(old)===k.copy.h)hardDelete("items",old.id);const id=k55Copy(it,it.space);k.copy=id?{id,h:k55H(ST.items.get(id))}:null;
+  k.s={t:null,b:null};clearTimeout(c.t);c.t=setTimeout(()=>{if(U.cmp===c)cmpSave(false)},300);return}
+ const t=$("#cmpt"),b=$("#cmpb");t.value=it.title||"";b.value=it.body||"";if(k43Live()){K43.hist=[b.value];K43.hi=0;K43.at=0}else cmpGrow();k55U();k.s=k55F();k.i.x=n.x;cmpFoot();toast("Note mise à jour depuis un autre appareil")}
+{const _cs55=cmpSave;cmpSave=function(final){const c=U.cmp;if(!c||!$("#cmpb"))return _cs55.apply(this,arguments);k55Page();const k=c.k55;
+ if(c.id&&k){const f=k55F(),same=f.t===k.s.t&&f.b===k.s.b&&K55_M.every(x=>(c[x]||null)===(k.c[x]||null));
+  if(same&&!(final&&k.touched)&&(f.t.trim()||f.b.trim())){const s=$("#cmpst");if(s&&s.textContent==="…"){s.textContent="Enregistré ✓";k55St()}return}
+  if(!same)k.touched=true;const it=ST.items.get(c.id);if(it&&it.deletedAt&&!k.del&&!same)ST.items.set(c.id,{...it,deletedAt:null})}/* supprimée ailleurs pendant qu'on écrit : elle revient */
+ c.k55in=true;try{return _cs55.apply(this,arguments)}finally{c.k55in=false;if(c.id){const nv=!k;k55Mark(c);if(nv&&c.k55)c.k55.touched=true;if(nv)k55MenuV()}k55St()}}}
+{const _oc55=openComposer;openComposer=function(){const r=_oc55.apply(this,arguments);try{k55Mark(U.cmp);k55WaitBar();k55MenuV();k55UBar()}catch(e){console.error(e)}return r}}
+
+/* 4. versions précédentes : un document par texte, à côté des notes ; un appareil en retard ne peut pas les écraser */
+const k55Kept=new Map();
+function k55Keep(it){const [t,b]=k55Tx(it);if(!it||!it.id||ST.mode!=="db"||!b.trim())return;const h=k55H(it);if(k55Kept.get(it.id)===h)return;k55Kept.set(it.id,h);dbWrite(P("versions",it.id+"_"+h),r=>r.set({i:it.id,t,b,at:it.updatedAt||nowIso()}).catch(e=>{k55Kept.delete(it.id);if(e&&e.code==="unavailable")throw e;console.warn("version non gardée",e)}))}/* une version refusée ne bloque jamais la note */
+/* fin de séance (note fermée, appli en arrière-plan) : le dernier texte est gardé aussi */
+function k55End(){for(const id of [...k55Ses.keys()]){const it=ST.items.get(id);k55Ses.delete(id);if(it&&!it.deletedAt)k55Keep(it)}}
+{const _cd55=closeDrawer;closeDrawer=function(){const r=_cd55.apply(this,arguments);try{k55End()}catch(e){}return r}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)k55End()});window.addEventListener("pagehide",k55End);
+pushVersion=function(cur){return Array.isArray(cur.versions)?cur.versions:[]};/* l'ancien éditeur passe aussi par putItem, donc par k55Put */
+async function k55Vers(id){const s=await ST.root.collection("versions").where("i","==",id).get();return s.docs.map(d=>({k:d.id,...d.data()}))}
+/* note effacée pour de bon : ses anciennes versions partent aussi, dès qu'il y a du réseau */
+async function k55Purge(){if(ST.mode!=="db"||navigator.onLine===false)return;let L=[];try{L=JSON.parse(localStorage.getItem("k_verdel")||"[]")}catch(e){}if(!L.length)return;const left=[];
+ for(const id of L){if(ST.items.has(id))continue;try{(await k55Vers(id)).forEach(v=>dbWrite(P("versions",v.k),r=>r.delete()))}catch(e){left.push(id)}}
+ try{const now=JSON.parse(localStorage.getItem("k_verdel")||"[]").filter(x=>!L.includes(x));localStorage.setItem("k_verdel",JSON.stringify([...left,...now]))}catch(e){}}
+historySheet=async function(id){const it=ST.items.get(id);if(!it)return;U.histId=id;U.k55v=[];const d=$("#drawer");
+ const draw=(L,msg)=>{d.innerHTML=`<div class="dh"><button class="x" data-k55vb aria-label="Retour" title="Retour">${k27Icon("back")}</button><b>Versions précédentes</b></div><div class="db k55vs" data-k55vs="${esc(id)}"><p class="sub">${esc(it.title||"Sans titre")}</p>${msg?`<p class="sub">${msg}</p>`:""}${L.map((v,i)=>`<section class="k55v"><h3>${fmtDate(v.at)} à ${hm(new Date(v.at))}</h3>${v.t&&v.t!==it.title?`<b>${esc(v.t)}</b>`:""}<div class="mdv">${md(v.b)}</div><button class="btn" data-k55vr="${i}">Reprendre cette version</button></section>`).join("")}</div>`;d.classList.add("on");$("#scrim").classList.add("on")};
+ draw([],"Chargement…");let L=(it.versions||[]).map(v=>({t:v.t||"",b:v.b||"",at:v.at}));let ok=true;try{L=[...L,...await k55Vers(id)]}catch(e){ok=false}
+ L.sort((a,b)=>new Date(b.at)-new Date(a.at));const vu=new Set([k55H(it)]);L=L.filter(v=>{const h=k55H({title:v.t,body:v.b});if(vu.has(h))return false;vu.add(h);return true});
+ /* ménage : les 15 dernières, puis une par jour, 60 au plus */
+ const jours=new Set();const gard=L.filter((v,i)=>{const j=String(v.at).slice(0,10);const g=i<15||!jours.has(j);jours.add(j);return g}).slice(0,60);L.filter(v=>v.k&&!gard.includes(v)).forEach(v=>dbWrite(P("versions",v.k),r=>r.delete()));
+ const cur=d.querySelector("[data-k55vs]");if(!cur||cur.dataset.k55vs!==id||!d.classList.contains("on"))return;U.k55v=gard;draw(gard,gard.length?"":ok?"Pas encore d'ancienne version. Kennach en garde une à chaque séance d'écriture.":"Les anciennes versions ne sont pas disponibles hors connexion.")};
+function k55MenuV(){const c=U.cmp,m=document.querySelector("#drawer .cmp-menu");if(!c||!c.id||!m||m.querySelector("[data-k55hist]"))return;const h=`<button class="tool" data-k55hist>${k27Icon("k55clock")}<span>Versions précédentes</span></button>`;const a=m.querySelector(".k33aut-l");if(a)a.insertAdjacentHTML("afterbegin",h);else (m.querySelector(".k33main")||m).insertAdjacentHTML("beforeend",h)}
+Object.assign(K27I,{k55clock:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',k55un:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',k55re:'<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>'});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k55hist],[data-k55vb],[data-k55vr]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ if(t.dataset.k55hist!==undefined){const c=U.cmp;if(!c||!c.id)return;clearTimeout(c.t);cmpSave(true);const id=c.id;U.cmp=null;if(!id)return closeDrawer();$("#drawer").classList.remove("compose","k43on","k31task");k55End();return historySheet(id)}
+ const id=U.histId;if(t.dataset.k55vb!==undefined)return openComposer({id});
+ const v=U.k55v[+t.dataset.k55vr],it=ST.items.get(id);if(!v||!it)return;const av={title:it.title,body:it.body};k55Keep(it);k55Ses.delete(id);putItem({...it,title:v.t,body:v.b});openComposer({id});
+ toast("Version reprise",()=>{const n=ST.items.get(id);if(!n)return;if(U.cmp&&U.cmp.id===id)openComposer({id});putItem({...ST.items.get(id),...av});if(U.cmp&&U.cmp.id===id){U.cmp=null;openComposer({id})}},"",6000)},true);
+
+/* 5. tâches qui se répètent : même jour, même heure, nouveau rappel ; un mois trop court prend son dernier jour, puis on revient au jour prévu */
+function k55Step(d,rep,jour){const x=new Date(d);if(rep==="daily")x.setDate(x.getDate()+1);else if(rep==="weekdays"){do{x.setDate(x.getDate()+1)}while(x.getDay()===0||x.getDay()===6)}else if(rep==="weekly")x.setDate(x.getDate()+7);
+ else if(rep==="monthly"){x.setDate(1);x.setMonth(x.getMonth()+1);x.setDate(Math.min(jour,k55Fin(x)))}return x}
+const k55Fin=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+function k55Jour(due,mem){const d=new Date(due||today0());return mem&&d.getDate()===Math.min(mem,k55Fin(d))?mem:d.getDate()}
+nextDue=function(due,rep,mem){let x=new Date(due||today0());if(!["daily","weekdays","weekly","monthly"].includes(rep))return iso(x);const j=k55Jour(due,mem),lim=day(1);let g=0;do{x=k55Step(x,rep,j)}while(x<lim&&++g<20000);return iso(x)};
+/* décale un rappel d'autant de jours que l'échéance, à la même heure ; un rappel déjà passé ne sonne pas */
+function k55Rem(it,from,to){if(!it.remindAt)return {};const n=diffD(to)-diffD(from),r=new Date(it.remindAt);r.setDate(r.getDate()+n);return +r>Date.now()?{remindAt:iso(r),reminded:false}:{remindAt:null,reminded:false}}
+spawnNext=function(it){if(!it||!it.repeat)return null;const cur=ST.items.get(it.id)||it;const deja=cur.spawned&&ST.items.get(cur.spawned);if(deja&&!deja.deletedAt&&deja.status!=="done")return deja;/* rouverte puis refaite : pas de double */
+ const due=nextDue(it.due,it.repeat,it.repDay);const n=newItem({...clean(it),id:undefined,status:it.waitingOn?"waiting":"todo",done:false,doneAt:null,createdAt:nowIso(),due,repDay:it.repeat==="monthly"?k55Jour(it.due,it.repDay):null,remindAt:null,reminded:false,...k55Rem(it,it.due||today0(),due),
+  waitingSince:it.waitingOn?nowIso():null,relancedAt:null,reviewAt:null,spawned:null,body:String(it.body||"").replace(/\[(x|X)\]/g,"[ ]"),versions:[],src:"recurrence"});
+ delete n.kAnc;delete n.kH;n.id=nid("i");putItem(n);if(cur.id&&ST.items.has(cur.id))putItem({...cur,spawned:n.id});return n};
+/* reporter : l'heure reste, le rappel suit */
+function k55Move(it,j){const d=new Date(j);if(it.due){const o=new Date(it.due);d.setHours(o.getHours(),o.getMinutes(),0,0)}return {due:iso(d),...(it.due?k55Rem(it,it.due,d):{})}}
+postpone=function(id){const it=ST.items.get(id);if(!it)return;const prev={...it};const b=it.due&&diffD(it.due)>=0?new Date(it.due):today0();b.setDate(b.getDate()+1);const ch=k55Move(it,b);patchItem(id,ch);toast("Reporté à "+fmtDue(ch.due).toLowerCase(),()=>putItem(prev))};
+{const _sa55=selAct;selAct=function(k){if((k!=="done"&&k!=="tomorrow")||!U.selSet.size)return _sa55.apply(this,arguments);const ids=[...U.selSet].filter(id=>ST.items.has(id)),prev=ids.map(id=>({...ST.items.get(id)})),nx=[];
+ ids.forEach(id=>{const c=ST.items.get(id);if(k==="tomorrow")patchItem(id,k55Move(c,day(1)));else if(c.status!=="done"){patchItem(id,{status:"done"});const n=spawnNext(c);if(n)nx.push(n.id)}});
+ const s=ids.length>1?"s":"";toast(`${ids.length} élément${s} : ${k==="done"?"terminé"+s:"reporté"+s+" à demain"}`,()=>{prev.forEach(p=>putItem(p));nx.forEach(id=>hardDelete("items",id))});U.selSet.clear();render()}}
+
+/* 6. recherche : « wifi » = « Wi-Fi », pluriels, œ, apostrophes ; une petite faute seulement si rien d'exact ; titres devant */
+const k55N=s=>k28Norm(s).replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[’ʼ`´]/g,"'");
+const k55Re=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function k55Terms(q){return k55N(q).trim().split(/\s+/).filter(Boolean).map(t=>{if(/^(est:|type:|[@~#])/.test(t))return {cle:t};const c=t.replace(/[^\p{L}\p{N}]+/gu,"");const R=[new RegExp(k55Re(t),"u")];
+ const F=c.length>=4?[c]:[],S=[];if(c.length>=5&&/aux$/.test(c))S.push(c.slice(0,-3)+"al",c.slice(0,-3)+"ail");else if(c.length>=5&&/[sx]$/.test(c))S.push(c.slice(0,-1));
+ S.forEach(x=>R.push(new RegExp(k55Re(x),"u")));[...F,...S].forEach(x=>R.push(new RegExp("(^|[^\\p{L}\\p{N}])("+[...x].map(k55Re).join("[ \\-_.'\\/\\u2010-\\u2015]?")+")","u")));return {t,c,R}})}
+/* premier endroit du texte normalisé où le mot se trouve : [début, fin] */
+function k55Find(N,T,flou){for(const r of T.R){const m=r.exec(N);if(m){const a=m.index+(m[2]!==undefined?m[1].length:0);return [a,a+(m[2]!==undefined?m[2]:m[0]).length]}}
+ if(flou&&T.c.length>=5)for(const m of N.matchAll(/[\p{L}\p{N}]+/gu))if(k55Near(T.c,m[0]))return [m.index,m.index+m[0].length];return null}
+/* une faute au plus (lettre en trop, en moins, changée ou deux inversées), sur le mot ou son début */
+function k55One(a,b){if(a===b)return true;const d=a.length-b.length;if(Math.abs(d)>1)return false;let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;if(d===0)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));return d>0?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+function k55Near(t,w){const n=t.length;if(w.length<n-1)return false;for(const l of [n,n-1,n+1])if(l<=w.length&&l>=w.length-2&&k55One(t,w.slice(0,l)))return true;return false}
+const k55IC=new Map();
+function k55Idx(i){const c=k55IC.get(i.id);if(c&&c.o===i)return c;const r={o:i,t:k55N(i.title||""),b:k55N(String(i.body||"").replace(/\(kimg:[\w-]+\)/g,"")),g:k55N((i.tags||[]).join(" "))};if(k55IC.size>20000)k55IC.clear();k55IC.set(i.id,r);return r}
+function k55Cle(i,t){if(t==="est:retard")return open_(i)&&i.due&&diffD(i.due)<0;if(t==="est:attente")return i.status==="waiting";if(t==="est:fait")return i.status==="done";if(t==="est:boite")return i.status==="inbox";
+ if(t.startsWith("type:"))return norm(T_TYPE[i.type]).startsWith(t.slice(5))||i.type===t.slice(5);
+ if(t[0]==="@"||t[0]==="~")return [...(i.people||[]),i.waitingOn].filter(Boolean).some(p=>{const q=pp(p);return q&&norm(q.name+" "+(q.alias||"")).includes(t.slice(1))});
+ if(t[0]==="#")return (i.space&&sp(i.space)&&norm(sp(i.space).name).includes(t.slice(1)))||(i.tags||[]).some(x=>norm(x).includes(t.slice(1)));return norm(i.title+" "+(i.body||"")).includes(t)}
+function k55Filter(L,q,projet){const T=k55Terms(q);if(!T.length)return {L,T,flou:false};
+ const go=f=>L.filter(i=>{const x=k55Idx(i),s=projet&&i.space&&sp(i.space)?k55N(sp(i.space).name):"";return T.every(t=>t.cle?k55Cle(i,t.cle):k55Find(x.t,t,f)||k55Find(x.b,t,f)||k55Find(x.g,t,f)||(s&&k55Find(s,t,f)))});
+ let r=go(false),flou=false;if(!r.length&&T.some(t=>t.c&&t.c.length>=5)){r=go(true);flou=r.length>0}return {L:r,T,flou}}
+search=function(q,tout){const r=k55Filter(items(),String(q||""));U.k55fl=r.flou;if(!r.T.length)return [];const m=r.T.filter(t=>!t.cle),n=new Map(r.L.map(i=>[i.id,m.filter(t=>k55Find(k55Idx(i).t,t,r.flou)).length]));
+ r.L.sort((a,b)=>(open_(b)-open_(a))||(n.get(b.id)-n.get(a.id))||new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt));return tout?r.L:r.L.slice(0,50)};
+/* surligne les mots trouvés ; max = longueur montrée autour du premier */
+function k55Hl(txt,T,flou,max){txt=String(txt??"");let N="";const map=[];for(let i=0;i<txt.length;){const ch=String.fromCodePoint(txt.codePointAt(i)),n=k55N(ch);for(let j=0;j<n.length;j++)map.push(i);N+=n;i+=ch.length}map.push(txt.length);
+ const R=[];T.filter(t=>!t.cle).forEach(t=>{let o=0,x,g=0;while(g++<20&&(x=k55Find(N.slice(o),t,flou))&&x[1]>x[0]){let e=map[o+x[1]];while(e<txt.length&&k55N(txt[e])==="")e++;R.push([map[o+x[0]],e]);o+=x[1]}});R.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+ const f=R.length?R[0][0]:0,a=max&&f>max/2?f-Math.round(max/3):0,z=max?Math.min(txt.length,a+max):txt.length;let h="",l=a;R.forEach(([s,e])=>{if(s<l||e>z)return;h+=esc(txt.slice(l,s))+"<mark>"+esc(txt.slice(s,e))+"</mark>";l=e});return (a?"… ":"")+h+esc(txt.slice(l,z))+(z<txt.length?" …":"")}
+/* la ligne de la note où le plus de mots cherchés se trouvent */
+function k55Pass(i,T,flou){const M=T.filter(t=>!t.cle);if(!i||!M.length||!i.body)return null;let best=null,n=0;const L=String(i.body).split("\n");for(let k=0;k<L.length&&n<M.length;k++){if(!L[k].trim()||/^!\[/.test(L[k]))continue;const x=k55N(L[k]);const c=M.filter(t=>k55Find(x,t,flou)).length;if(c>n){n=c;best=k}}
+ if(best==null)return null;const s=k26Disp(L[best]).trim();return s===String(i.title||"").trim()?null:{l:best,h:k55Hl(s,M,flou,170)}}
+const k55Suite=(k,n)=>`<button class="btn k55more" data-k55more="${k}">Voir la suite (${n})</button>`;
+function k55Res(q){if(q!==U.k55q){U.k55q=q;U.k55n=50}const L=search(q,true),flou=U.k55fl,T=k55Terms(q);if(!L.length)return q.trim()?'<div class="empty">Aucun résultat.</div>':"";
+ const t=document.createElement("template");t.innerHTML=listHTML(L.slice(0,U.k55n));t.content.querySelectorAll(".item[data-id]").forEach(e=>{const b=e.querySelector(".body"),p=b&&k55Pass(ST.items.get(e.dataset.id),T,flou);if(!p)return;b.dataset.k55l=p.l;const x=document.createElement("div");x.className="k55x";x.innerHTML=p.h;b.querySelector(".ttl").after(x)});
+ return (flou?`<p class="sub k55fl">Rien d'exact. Voilà ce qui s'en approche.</p>`:"")+t.innerHTML+(L.length>U.k55n?k55Suite("sq",L.length-U.k55n):"")}
+{const _k36=k36Search;k36Search=function(){const r=_k36.apply(this,arguments);if(U.view==="search")document.querySelectorAll("#sres .k55x").forEach(x=>{const m=x.parentNode.querySelector(".k36ex");if(!m)return;const it=ST.items.get(x.closest(".item").dataset.id),cs=checkStats(it&&it.body||"");if(cs.t)m.textContent=cs.d===cs.t?"Terminé":`${cs.t-cs.d} à faire`;else m.remove()});return r}}
+/* Notes : le même moteur, avec le nom du projet */
+function k55Notes(L){const r=k55Filter(L,U.nq||"",true);U.k55nf=r.flou;const q=k55N(U.nq||"").trim();if(!/\s/.test(q))return r.L;
+ const P=r.L.filter(i=>{const x=k55Idx(i);return x.t.includes(q)||x.b.includes(q)||(i.space&&sp(i.space)&&k55N(sp(i.space).name).includes(q))});return P.length?P:r.L}/* plusieurs mots : la phrase exacte d'abord, sinon tous les mots */
+const k55NT=()=>{const q=U.nq||"";if(U.k55tq!==q){U.k55tq=q;U.k55t=k55Terms(q)}return U.k55t};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k55more]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();const k=t.dataset.k55more;
+ if(k==="sq"){U.k55n+=50;const s=$("#sq");s&&s.dispatchEvent(new Event("input",{bubbles:true}))}else if(k==="notes"){U.k55nl=(U.k55nl||300)+300;render()}else if(k==="fait"){U.k55fa=(U.k55fa||30)+50;render();const d=document.querySelector('[data-k37f="done"]');if(d)d.open=true}},true);
+{const _n55=nav;nav=function(){U.k55nl=300;U.k55fa=30;return _n55.apply(this,arguments)}}
+/* toucher un résultat : la note s'ouvre sur le passage ; au doigt, le clavier ne s'ouvre pas */
+window.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#view [data-open][data-k55l]");if(!t||e.target.closest(".chk,[data-chk],button.tool,[data-tag]")||ST.settings.classicEd)return;const it=ST.items.get(t.dataset.open);if(!it||it.type==="achat")return;e.preventDefault();e.stopImmediatePropagation();if(U.view==="search")pushRecent(U.sqv);openComposer({id:it.id});const l=+t.dataset.k55l;setTimeout(()=>k55Go(it.id,l),160)},true);
+function k55Go(id,line){if(!U.cmp||U.cmp.id!==id||!k43Live())return;const ed=K43.ed,L=k43Units(ed);let n=0,i=0;for(;i<L.length;i++){n+=L[i].split("\n").length;if(n>line)break}const b=ed.children[Math.min(i,ed.children.length-1)];if(!b)return;
+ if(!kCoarse())k43Put(b,null);const s=k28Scroller(ed);if(s){const r=b.getBoundingClientRect(),o=s===document.scrollingElement?{top:0,height:innerHeight}:s.getBoundingClientRect();s.scrollTop+=r.top-o.top-o.height/3}
+ try{b.animate([{backgroundColor:"rgba(20,56,76,.18)"},{backgroundColor:"rgba(20,56,76,0)"}],{duration:1600,easing:"ease-out"})}catch(e){}}
+
+/* 7. annuler et rétablir, au téléphone, seulement après une modification */
+function k55UBar(){const t=document.querySelector("#drawer.compose .cmp-top"),s=$("#cmpst");if(!t||!s||t.querySelector(".k55u"))return;s.insertAdjacentHTML("afterend",`<button type="button" class="k55u" data-k55u="-1" aria-label="Annuler" title="Annuler" hidden>${k27Icon("k55un")}</button><button type="button" class="k55u" data-k55u="1" aria-label="Rétablir" title="Rétablir" hidden>${k27Icon("k55re")}</button>`);k55U()}
+function k55U(){const a=document.querySelector('[data-k55u="-1"]'),b=document.querySelector('[data-k55u="1"]');if(!a||!b)return;const l=k43Live();a.hidden=!(l&&K43.hi>0);b.hidden=!(l&&K43.hi<K43.hist.length-1)}
+{const _p55=k43Push;k43Push=function(){const r=_p55.apply(this,arguments);k55U();return r}}
+{const _u55=k43Undo;k43Undo=function(){const r=_u55.apply(this,arguments);k55U();return r}}
+document.addEventListener("mousedown",e=>{if(e.target.closest&&e.target.closest("[data-k55u]"))e.preventDefault()},true);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k55u]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();const foc=document.activeElement===K43.ed;k43Undo(+t.dataset.k55u);if(!foc&&K43.ed&&kCoarse())K43.ed.blur()},true);
+
+/* 8. En attente : à relancer 3 jours après l'attente ou la dernière relance, ou à la date choisie */
+function k55Due(i){if(i.deletedAt||i.status!=="waiting")return false;if(i.reviewAt)return diffD(i.reviewAt)<=0;const d=i.relancedAt||i.waitingSince;return !!d&&-diffD(d)>=3}
+const k55Rel=d=>{const n=-diffD(d);return n<=0?"aujourd'hui":n===1?"hier":`il y a ${n} j`};
+const k55D=d=>{const x=new Date(d);return x.getDate()+" "+["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][x.getMonth()]};
+const k55Note=i=>[i.relancedAt?"relancé "+k55Rel(i.relancedAt):"",i.reviewAt?"à revoir le "+k55D(i.reviewAt):""].filter(Boolean).join(" · ");
+function k55Relance(id){const it=ST.items.get(id);if(!it)return;const p={relancedAt:it.relancedAt||null,reviewAt:it.reviewAt||null};putItem({...it,relancedAt:nowIso(),reviewAt:null});toast("Relancé. À revoir dans 3 jours",()=>{const n=ST.items.get(id);if(n)putItem({...n,...p});k55WaitBar()});k55WaitBar()}
+function k55WaitBar(){const c=U.cmp,o=$("#k55w");if(o)o.remove();const it=c&&c.id&&ST.items.get(c.id),t=$("#cmpt");if(!it||it.status!=="waiting"||!t||!$("#drawer").classList.contains("compose"))return;const w=it.waitingOn&&pp(it.waitingOn),n=it.waitingSince?Math.max(0,-diffD(it.waitingSince)):null,s=k55Note(it);
+ t.insertAdjacentHTML("afterend",`<div class="k55w" id="k55w"><span>En attente${w?" de "+esc(w.alias||w.name):""}${n==null?"":n?` depuis ${n} j`:" depuis aujourd'hui"}${s?" · "+esc(s):""}</span><button class="tool" data-k55rel="${esc(it.id)}">Relancé</button><label class="tool k55rv"><span>${it.reviewAt?"Changer la date":"Revoir le…"}</span><input type="date" id="k55rd" aria-label="Revoir le" value="${it.reviewAt?ymd(new Date(it.reviewAt)):""}"></label></div>`)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-k55rel]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();if(U.cmp)cmpSave(false);k55Relance(t.dataset.k55rel)},true);
+document.addEventListener("change",e=>{if(!e.target||e.target.id!=="k55rd"||!U.cmp)return;cmpSave(false);const it=ST.items.get(U.cmp.id);if(!it)return;const v=e.target.value;putItem({...it,reviewAt:v?iso(new Date(v+"T09:00:00")):null});k55WaitBar();toast(v?"À revoir le "+k55D(v+"T09:00:00"):"Date retirée : à revoir après 3 jours")});
+function k55Rows(){const v=$("#view");if(!v||!["tasks","waiting","space","carnet"].includes(U.view))return;v.querySelectorAll(".item[data-id]").forEach(e=>{const it=ST.items.get(e.dataset.id);if(!it||it.status!=="waiting")return;const s=k55Note(it),m=e.querySelector(".k35w,.m.waitc");
+  if(s&&m&&!m.dataset.k55){m.dataset.k55="1";m.append(" · "+s)}
+  const g=e.closest(".list")&&e.closest(".list").previousElementSibling;if(k55Due(it)&&!U.selMode&&!e.querySelector("[data-k55rel]")&&(U.view==="waiting"||(g&&g.matches(".grp.waitc"))))e.insertAdjacentHTML("beforeend",`<button class="tool k55rb" data-k55rel="${esc(it.id)}">Relancé</button>`)})}
+/* 9. projet qui n'attend que quelqu'un : on dit qui */
+function k55Att(id){const T=items().filter(i=>i.space===id&&i.type==="task"&&open_(i));if(T.some(i=>i.status==="todo"))return "";const W=T.filter(i=>i.status==="waiting");if(!W.length)return "";const n=[...new Set(W.map(i=>i.waitingOn&&pp(i.waitingOn)).filter(Boolean).map(p=>p.alias||p.name))];return "En attente"+(n.length?" de "+n.join(", "):" d'une réponse")}
+{const _c55=V.carnet;V.carnet=function(){return _c55.apply(this,arguments).replace(/<span class="warnpill" data-addnext="([^"]+)">[\s\S]*?<\/span>/g,(m,id)=>{const a=k55Att(id);return a?`<span class="k55att">${esc(a)}</span>`:m})}}
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.k34next)(U.k34v=U.k34v||{})[t.dataset.k34next]=t.value},true);
+{const _r55=render;render=function(){const r=_r55.apply(this,arguments);try{k55Rows()}catch(e){console.error(e)}return r}}
+/* 10. une ligne de liste est un bouton : iPhone, clavier et lecteur d'écran la voient comme telle */
+document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.key===" ")&&t&&t.matches&&t.matches('.item>.body[role="button"]')){e.preventDefault();t.click()}});
 
 document.body.classList.add("sa");
 boot();
