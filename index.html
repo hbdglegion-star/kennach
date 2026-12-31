@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kennach</title>
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self' 'sha256-wsAkI85CU9agTqKeZZ3q0A3ITdjj877N2maFl0AYJZE=' 'sha256-dmumWqRdRHadJ/IEG4f9j4Zej+nYPR+Mg46CZkU/stI=' 'sha256-/uayrwlD4NoLiSxvmDnS3rvxXNx/9b25K3YPr4T35Vk=' https://apis.google.com https://accounts.google.com; connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://accounts.google.com https://apis.google.com https://graph.microsoft.com https://login.microsoftonline.com">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self' 'sha256-wsAkI85CU9agTqKeZZ3q0A3ITdjj877N2maFl0AYJZE=' 'sha256-dmumWqRdRHadJ/IEG4f9j4Zej+nYPR+Mg46CZkU/stI=' 'sha256-83vGwC7xtz9u5yGHft41jRpHEUIAYGOejsVve+VrswE=' https://apis.google.com https://accounts.google.com; connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://accounts.google.com https://apis.google.com https://graph.microsoft.com https://login.microsoftonline.com">
 <meta name="theme-color" content="#E9E7E2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2753,7 +2753,7 @@ document.addEventListener("click",e=>{
  if(a==="exportmd")return copy(spaces().map(s=>`# ${s.name} (${T_KIND[s.kind]})\n\n`+items().filter(i=>i.space===s.id).map(itemMd).join("\n")).join("\n\n")+"\n\n# Sans projet\n\n"+items().filter(i=>!i.space).map(itemMd).join("\n"),"Markdown copié.");
 });
 document.addEventListener("keydown",e=>{
- const tag=document.activeElement?.tagName;const typing=/INPUT|TEXTAREA|SELECT/.test(tag);
+ const tag=document.activeElement?.tagName;const typing=/INPUT|TEXTAREA|SELECT/.test(tag)||!!document.activeElement?.isContentEditable;
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();return $("#pal").classList.contains("on")?closePal():openPal()}
  if(e.key==="Escape"&&U.focus){U.focus=null;drawFocus();return}
  if(e.key==="Escape"&&U.selMode&&!$("#drawer").classList.contains("on")){U.selMode=false;U.selSet.clear();return render()}
@@ -3454,7 +3454,7 @@ U.lastUndo=null;
 document.addEventListener("keydown",e=>{const mod=e.metaKey||e.ctrlKey;const k=e.key.toLowerCase();
  if(mod&&k==="s"&&U.sel&&$("#drawer").classList.contains("on")){e.preventDefault();U.flush&&U.flush();const s=$("#edstat");if(s)s.textContent="Enregistré ✓ "+hm(new Date());return}
  if(mod&&e.key==="Enter"&&U.sel&&$("#drawer").classList.contains("on")){e.preventDefault();e.stopImmediatePropagation();closeDrawer();return}
- const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");if(typing)return;
+ const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")||!!document.activeElement?.isContentEditable;if(typing)return;
  if(mod&&k==="z"&&!e.shiftKey&&U.lastUndo){e.preventDefault();const f=U.lastUndo;U.lastUndo=null;f();toast("Annulé");return}
  if(e.key==="?"&&!mod){e.preventDefault();helpSheet()}
 },true);
@@ -4024,7 +4024,7 @@ const PLUR=[[/(\b1|\b0) élément\(s\)/g,"$1 élément"],[/élément\(s\)/g,"él
 /* [42] pluriels aussi dans les messages */
 {const _t9=toast;toast=function(msg,undo,cls,ms){let s=String(msg);s=s.replace(/\b([01]) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2").replace(/\b(\d+) ([a-zéèêàçûô]+)\(s\)/gi,"$1 $2s").replace(/\(s\)/g,"s");return _t9(s,undo,cls,ms)}}
 /* version visible (pour vérifier la mise à jour) */
-const KVER="59";
+const KVER="60";
 {const _rs12=renderSide;renderSide=function(){_rs12();const b=$("#side .brand span");if(b&&!$("#side .kver"))b.insertAdjacentHTML("afterend",`<span class="kver">v${KVER}</span>`)}}
 {const _vs12=V.settings;V.settings=()=>_vs12().replace("<b>Système</b>",`<b>Système</b> <span class="kver">version ${KVER}</span>`)}
 
@@ -7147,6 +7147,12 @@ function k59Ranger(id,space){const it=ST.items.get(id);if(!it)return;const s=spa
  const prev={...it};patchItem(id,{space:space||""});toast(s?"Rangée dans "+s.name:"Sortie de son projet",()=>putItem(prev))}
 
 try{render()}catch(e){console.error(e)}
+
+/* ---------- v60 : écrire « ? » dans une note n'ouvre plus l'aide (registre 576) ---------- */
+/* L'aide prenait la place de la note dans le tiroir : avant de l'afficher, on ferme proprement ce qui est ouvert (la note est enregistrée). */
+{const _h=helpSheet;helpSheet=function(){const d=$("#drawer");if(d&&d.classList.contains("on")&&(U.cmp||U.sel||U.ach))closeDrawer();return _h.apply(this,arguments)}}
+/* registre 577 : pendant qu'elle se referme, une note garde ses boutons à l'écran ; un clic dessus cherchait une note qui n'est plus ouverte. Un tiroir fermé ne répond plus. */
+document.addEventListener("click",e=>{const d=$("#drawer");if(d&&!d.classList.contains("on")&&e.target instanceof Element&&d.contains(e.target)){e.stopPropagation();e.preventDefault()}},true);
 
 document.body.classList.add("sa");
 boot();
